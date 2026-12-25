@@ -165,6 +165,11 @@
         font-style: normal;
         transition: width 0.25s;
       }
+      .go i svg {
+        width: 16px;
+        height: 16px;
+        display: block;
+      }
       .go:hover {
         background: #cd9dfd;
         border-radius: 3px 14px;
@@ -244,15 +249,12 @@
       }
       .stage {
         position: relative;
-        margin: 56px var(--x) 0;
-        border: 1px solid #ffffff1f;
-        border-radius: 14px;
+        margin: 56px 0 0;
         overflow: hidden;
         background: #000;
-        box-shadow: inset 0 1px 0 #ffffff14;
-        height: 680px;
-        -webkit-mask-image: linear-gradient(#000 86%, #0006);
-        mask-image: linear-gradient(#000 86%, #0006);
+        height: 720px;
+        -webkit-mask-image: linear-gradient(to bottom, #000 0%, #000 58%, transparent 100%);
+        mask-image: linear-gradient(to bottom, #000 0%, #000 58%, transparent 100%);
       }
       .stage iframe {
         display: block;
@@ -260,9 +262,6 @@
         height: 100%;
         border: 0;
         transform-origin: 0 0;
-            width: 1440px;
-    height: 835.11px;
-    transform: scale(0.886111);
       }
       details {
         display: none;
@@ -336,7 +335,7 @@
         }
         .stage {
           margin-top: 40px;
-          height: 640px;
+          height: 720px;
         }
       }
       @media (prefers-reduced-motion: reduce) {
@@ -361,7 +360,7 @@
       </nav>
       <div class="end">
         <a class="log" href="#login">Log in</a
-        ><a class="go" href="#start"><span>Start free trial</span><i aria-hidden="true">→</i></a>
+        ><a class="go" href="#start"><span>Start free trial</span><i aria-hidden="true"><svg viewBox="0 0 24 24" fill="none"><path stroke="currentColor" stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M5 12H18.0587M12.1229 5L18.8261 11.5875C19.058 11.8153 19.058 12.1847 18.8261 12.4125L12.1229 19"/></svg></i></a>
         <details>
           <summary>Menu</summary>
           <nav>
@@ -382,7 +381,7 @@
         </div>
         <div class="side" id="start">
           <div class="row">
-            <a class="go" href="#start"><span>Start free trial</span><i aria-hidden="true">→</i></a
+            <a class="go" href="#start"><span>Start free trial</span><i aria-hidden="true"><svg viewBox="0 0 24 24" fill="none"><path stroke="currentColor" stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M5 12H18.0587M12.1229 5L18.8261 11.5875C19.058 11.8153 19.058 12.1847 18.8261 12.4125L12.1229 19"/></svg></i></a
             ><a class="alt fr" href="app.html">Test it out</a>
           </div>
           <p class="friction">No credit card required. Get setup in minutes.</p>
@@ -405,7 +404,7 @@
         app.style.width = d + "px";
         app.style.height = "860px";
         app.style.transform = "scale(" + s + ")";
-        stage.style.height = 860 * s + 2 + "px";
+        stage.style.height = "720px";
       }
       addEventListener("resize", fit);
       fit();
