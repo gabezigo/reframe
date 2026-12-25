@@ -30,7 +30,6 @@
 html, body { margin: 0; min-height: 100%; background: #000; }
 a { color: inherit; }
 
-
   html {
     background: var(--color-canvas);
     color: var(--color-ink);
@@ -89,11 +88,13 @@ a { color: inherit; }
 }
 
 .hero {
-  padding: 0 40px 64px;
+  position: relative;
+  padding: 0 0 80px;
 }
 
 .hero-copy {
-  padding-top: 88px;
+  max-width: 760px;
+  padding: 88px 40px 0;
 }
 
 .hero-copy h1 {
@@ -174,26 +175,57 @@ a { color: inherit; }
   font-size: 12px;
 }
 
-.frame {
-  margin-top: 88px;
-  height: min(46vw, 520px);
-  overflow: hidden;
-  border-radius: 12px;
-  border: 1px solid #ffffff1c;
-  background: #000;
+.stage {
+  position: relative;
+  margin-top: 72px;
+  height: 920px;
 }
 
-.frame img {
+.stage-glow {
+  position: absolute;
+  z-index: 0;
+  left: 50%;
+  top: -300px;
+  width: 100%;
+  height: 560px;
+  transform: translateX(-50%);
+  background: radial-gradient(
+    ellipse 75% 60% at 50% 78%,
+    #d8b4feaa 0%,
+    #c084fc66 24%,
+    #7c3aed22 48%,
+    transparent 72%
+  );
+  filter: blur(18px);
+  pointer-events: none;
+}
+
+.stage iframe {
+  position: relative;
+  z-index: 1;
   display: block;
   width: 100%;
   height: 100%;
-  object-fit: cover;
-  object-position: left top;
+  border: 0;
+  background: #000;
+  -webkit-mask-image: linear-gradient(
+    to bottom,
+    transparent 0,
+    #000 72px,
+    #000 calc(100% - 28px),
+    transparent 100%
+  );
+  mask-image: linear-gradient(
+    to bottom,
+    transparent 0,
+    #000 72px,
+    #000 calc(100% - 28px),
+    transparent 100%
+  );
 }
 
 @media (max-width: 760px) {
-  .site-nav,
-  .hero {
+  .site-nav {
     padding-left: 20px;
     padding-right: 20px;
   }
@@ -203,7 +235,7 @@ a { color: inherit; }
   }
 
   .hero-copy {
-    padding-top: 48px;
+    padding: 48px 20px 0;
   }
 
   .hero-copy h1 {
@@ -220,9 +252,9 @@ a { color: inherit; }
     margin-top: 32px;
   }
 
-  .frame {
-    margin-top: 56px;
-    height: 240px;
+  .stage {
+    margin-top: 48px;
+    height: 680px;
   }
 }
 
@@ -231,6 +263,6 @@ a { color: inherit; }
 </style>
 </head>
 <body>
-<div class="page"><header class="site-nav"><a class="wordmark" href="/" aria-label="ReFrame home"><svg class="mark" viewBox="0 0 32 32" aria-hidden="true"><path d="M2 2v28h28L2 2Zm7 10 15 15H9V12Z" fill="currentColor" fill-rule="evenodd"></path><path d="M2 20h28v2H2z" fill="#161719"></path></svg>ReFrame</a><a class="btn btn-primary nav-cta" href="#start">Start free trial</a></header><main class="hero"><div class="hero-copy"><h1>The developer platform for teams and agents.</h1><p class="lede">Build and launch software faster so your team can focus on what matters.</p><div class="cta-row"><a class="btn btn-primary" id="start" href="#start">Start free trial →</a><a class="btn btn-secondary" href="/app.html">Test it out</a></div><p class="friction">No credit card required. Get setup in minutes.</p></div><div class="frame"><img src="/product.png" alt="ReFrame workspace, on the Build stage for enforcing usage limits."></div></main></div>
+<div class="page"><header class="site-nav"><a class="wordmark" href="/" aria-label="ReFrame home"><svg class="mark" viewBox="0 0 32 32" aria-hidden="true"><path d="M2 2v28h28L2 2Zm7 10 15 15H9V12Z" fill="currentColor" fill-rule="evenodd"></path><path d="M2 20h28v2H2z" fill="#161719"></path></svg>ReFrame</a><a class="btn btn-primary nav-cta" href="#start">Start free trial</a></header><main class="hero"><div class="hero-copy"><h1>The developer platform for teams and agents.</h1><p class="lede">Build and launch software faster so your team can focus on what matters.</p><div class="cta-row"><a class="btn btn-primary" id="start" href="#start">Start free trial →</a><a class="btn btn-secondary" href="/app.html">Test it out</a></div><p class="friction">No credit card required. Get setup in minutes.</p></div><div class="stage"><div class="stage-glow" aria-hidden="true"></div><iframe src="/app.html" title="ReFrame workspace"></iframe></div></main></div>
 </body>
 </html>
