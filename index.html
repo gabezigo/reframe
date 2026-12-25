@@ -6,120 +6,594 @@
 <meta name="theme-color" content="#000000">
 <title>ReFrame</title>
 <meta name="description" content="The developer platform for teams and agents. Build and launch software faster so your team can focus on what matters.">
+<meta property="og:title" content="ReFrame">
+<meta property="og:description" content="The developer platform for teams and agents. Build and launch software faster so your team can focus on what matters.">
+<meta property="og:image" content="/og.jpg">
+<meta name="twitter:card" content="summary_large_image">
+<link rel="icon" href="/favicon.svg" type="image/svg+xml">
 <link rel="preconnect" href="https://fonts.googleapis.com">
 <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
-<link href="https://fonts.googleapis.com/css2?family=DM+Mono:wght@400;500&family=DM+Sans:opsz,wght@9..40,500;9..40,600&display=swap" rel="stylesheet">
+<link href="https://fonts.googleapis.com/css2?family=DM+Mono:wght@400;500&family=DM+Sans:ital,opsz,wght@0,9..40,400;0,9..40,500;0,9..40,600&display=swap" rel="stylesheet">
 <style>
-:root{color-scheme:dark;--accent:#c084fc;--ink:#e2e2e5;--bright:#f3f1f4;--secondary:#b0b0b7;--muted:#8a8a92;--faint:#777780;--line:#ffffff14;--line-strong:#ffffff22;--sans:"DM Sans",Inter,ui-sans-serif,system-ui,sans-serif;--mono:"DM Mono",ui-monospace,Menlo,monospace}
-*{box-sizing:border-box}html,body{margin:0;background:#000;color:var(--ink);font-family:var(--sans);-webkit-font-smoothing:antialiased}
-button{font:inherit;color:inherit;cursor:pointer}
-.nav{display:flex;align-items:center;justify-content:space-between;height:64px;padding:0 24px}
-.word{display:flex;align-items:center;gap:10px;color:var(--bright);font-weight:500;letter-spacing:-.03em;font-size:15px;text-decoration:none}
-.mark{width:22px;height:22px;color:var(--accent);display:block}
-.btn{display:inline-flex;align-items:center;justify-content:center;gap:8px;min-height:44px;padding:0 16px;border-radius:8px;font-size:14px;font-weight:500;letter-spacing:-.01em;border:1px solid transparent;text-decoration:none}
-.btn svg{width:15px;height:15px}
-.primary{background:var(--accent);color:#1a1027}
-.primary:hover{background:#d0a4fd}
-.secondary{background:transparent;color:var(--bright);border-color:var(--line-strong)}
-.secondary:hover{background:#ffffff0c}
-.hero{padding:28px 24px}
-.copy{max-width:740px;padding-top:36px}
-h1{margin:0;color:var(--bright);font-weight:500;font-size:clamp(40px,5.1vw,68px);line-height:1.02;letter-spacing:-.048em;text-wrap:balance}
-.lede{margin:18px 0 0;max-width:34rem;color:var(--secondary);font-size:18px;line-height:1.45}
-.row{display:flex;flex-wrap:wrap;gap:10px;margin-top:28px}
-.friction{margin:14px 0 0;color:var(--faint);font-family:var(--mono);font-size:12px}
-.stage{margin-top:48px;height:clamp(292px,32vw,408px);overflow:hidden;border-radius:13px;border:1px solid var(--line-strong);background:#0a0a0c;box-shadow:0 30px 70px #000b,inset 0 1px #ffffff0d}
-.app{display:grid;grid-template-columns:52px 280px minmax(0,1fr);height:720px}
-.rail{display:flex;flex-direction:column;align-items:center;gap:6px;padding:12px 0;border-right:1px solid var(--line);background:#050505}
-.rail .mark{width:16px;height:16px}
-.ib{width:32px;height:32px;display:grid;place-items:center;color:var(--muted)}
-.ib svg,.rowitem svg{width:16px;height:16px}
-.ib.on{color:var(--accent)}
-.sp{flex:1}
-.list{border-right:1px solid var(--line);background:#080808}
-.head{display:flex;align-items:center;gap:8px;height:48px;padding:0 14px;border-bottom:1px solid var(--line);font-family:var(--mono);font-size:12px;color:var(--secondary)}
-.head b{color:var(--bright);font-weight:500;font-family:var(--sans);font-size:13px}
-.gl{margin:0;padding:14px 14px 6px;color:var(--faint);font-family:var(--mono);font-size:11px}
-.rowitem{display:grid;grid-template-columns:16px 1fr;gap:10px;padding:8px 14px;color:var(--secondary)}
-.rowitem.on{background:#ffffff0c;color:var(--bright)}
-.rowitem small{display:block;margin-top:2px;color:var(--faint);font-size:12px}
-.d{color:#f87171}.w{color:#fdba74}.a{color:var(--accent)}.o{color:#86efac}
-.detail{background:#0a0a0c}
-.body{padding:22px 28px}
-.kicker{display:flex;align-items:center;gap:8px;color:var(--accent);font-family:var(--mono);font-size:12px}
-.kicker svg{width:14px;height:14px}
-.body h2{margin:10px 0 0;font-size:28px;font-weight:500;letter-spacing:-.03em;color:var(--bright)}
-.code{margin:18px 0 0;padding:12px 14px;border-radius:8px;border:1px solid var(--line);background:#070709;color:#d7d4de;font-family:var(--mono);font-size:13px;line-height:1.7;overflow:hidden;white-space:nowrap}
-.kw{color:var(--accent)}
-.note{display:flex;gap:10px;margin-top:18px}
-.av{width:28px;height:28px;flex:none;display:grid;place-items:center;border-radius:50%;background:#1a1520;color:var(--accent);font-size:11px;font-weight:600}
-.note p{margin:0;font-size:14px;line-height:1.45;color:var(--secondary)}
-.note b{color:var(--bright);font-weight:500}
-.note time{margin-left:8px;color:var(--faint);font-family:var(--mono);font-size:11px}
-.crumb{color:var(--faint)}
-@media(max-width:760px){
-.nav,.hero{padding-left:16px;padding-right:16px}
-.nav .btn{display:none}
-.copy{padding-top:12px}
-.lede{font-size:16px}
-.stage{height:340px}
-.app{grid-template-columns:1fr}
-.rail,.list{display:none}
-.body{padding:18px 16px}
-.body h2{font-size:22px}
+:root {
+  --font-sans: "DM Sans", Inter, ui-sans-serif, system-ui, sans-serif;
+  --font-mono: "DM Mono", ui-monospace, "SF Mono", Menlo, monospace;
+  --color-canvas: #000000;
+  --color-ink: #e2e2e5;
+  --color-bright: #f3f1f4;
+  --color-secondary: #b0b0b7;
+  --color-muted: #8a8a92;
+  --color-faint: #777780;
+  --color-line: #ffffff14;
+  --color-line-strong: #ffffff22;
+  --color-surface: #0a0a0c;
+  --color-raised: #111114;
+  --color-accent: #c084fc;
+  --color-accent-ink: #1a1027;
+  --color-success: #86efac;
+  --color-warning: #fdba74;
+  --color-danger: #f87171;
+  --radius-frame: 13px;
+  --radius-control: 8px;
 }
+
+* { box-sizing: border-box; }
+html, body { margin: 0; min-height: 100%; background: #000; color: var(--color-ink); }
+button { font: inherit; color: inherit; background: none; }
+.min-h-screen { min-height: 100vh; }
+.bg-canvas { background: var(--color-canvas); }
+.text-ink { color: var(--color-ink); }
+
+
+  html {
+    background: var(--color-canvas);
+    color: var(--color-ink);
+    -webkit-font-smoothing: antialiased;
+    -moz-osx-font-smoothing: grayscale;
+  }
+
+  body {
+    margin: 0;
+    min-height: 100%;
+    background: var(--color-canvas);
+    font-family: var(--font-sans);
+  }
+
+  button:not(:disabled),
+  [role="button"]:not(:disabled) {
+    cursor: pointer;
+  }
+
+  ::selection {
+    background: #c084fc40;
+    color: var(--color-bright);
+  }
+
+.site-nav {
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  gap: 16px;
+  height: 64px;
+  padding: 0 24px;
+}
+
+.wordmark {
+  display: flex;
+  align-items: center;
+  gap: 10px;
+  color: var(--color-bright);
+  font-weight: 500;
+  letter-spacing: -0.03em;
+  font-size: 15px;
+  text-decoration: none;
+}
+
+.mark {
+  width: 22px;
+  height: 22px;
+  color: var(--color-accent);
+  display: block;
+}
+
+.nav-actions {
+  display: flex;
+  align-items: center;
+  gap: 8px;
+}
+
+.hero {
+  padding: 28px 24px 28px;
+}
+
+.hero-copy {
+  max-width: 740px;
+  padding-top: 20px;
+}
+
+.hero-copy h1 {
+  display: flex;
+  flex-direction: column;
+  margin: 0;
+  color: var(--color-bright);
+  font-weight: 500;
+  font-size: clamp(40px, 5.1vw, 68px);
+  line-height: 1.02;
+  letter-spacing: -0.048em;
+}
+
+.hero-copy p.lede {
+  margin: 18px 0 0;
+  max-width: 34rem;
+  color: var(--color-secondary);
+  font-weight: 400;
+  font-size: 18px;
+  line-height: 1.45;
+  text-wrap: pretty;
+}
+
+.cta-row {
+  display: flex;
+  flex-wrap: wrap;
+  align-items: center;
+  gap: 10px;
+  margin-top: 28px;
+}
+
+.btn {
+  display: inline-flex;
+  align-items: center;
+  justify-content: center;
+  gap: 8px;
+  min-height: 44px;
+  padding: 0 16px;
+  border-radius: var(--radius-control);
+  font-size: 14px;
+  font-weight: 500;
+  letter-spacing: -0.01em;
+  border: 1px solid transparent;
+  transition: background 160ms ease, border-color 160ms ease, transform 160ms ease;
+}
+
+.btn svg {
+  width: 15px;
+  height: 15px;
+}
+
+.btn-primary {
+  background: var(--color-accent);
+  color: var(--color-accent-ink);
+}
+
+.btn-primary:hover {
+  background: #d0a4fd;
+}
+
+.btn-secondary {
+  background: transparent;
+  color: var(--color-bright);
+  border-color: var(--color-line-strong);
+}
+
+.btn-secondary:hover {
+  background: #ffffff0c;
+}
+
+.btn:focus-visible {
+  outline: 2px solid var(--color-accent);
+  outline-offset: 3px;
+}
+
+.btn:active {
+  transform: translateY(1px);
+}
+
+.friction {
+  margin: 14px 0 0;
+  color: var(--color-faint);
+  font-family: var(--font-mono);
+  font-size: 12px;
+  letter-spacing: 0.01em;
+}
+
+.stage-wrap {
+  margin-top: 40px;
+}
+
+.stage {
+  height: 340px;
+  overflow: hidden;
+  border-radius: var(--radius-frame);
+  border: 1px solid var(--color-line-strong);
+  background: #070708;
+  box-shadow: 0 30px 70px #000000b3, inset 0 1px #ffffff0d;
+}
+
+.stage-app {
+  display: grid;
+  grid-template-columns: 52px minmax(0, 1fr);
+  height: 640px;
+  color: var(--color-ink);
+}
+
+.rail {
+  display: flex;
+  flex-direction: column;
+  align-items: center;
+  gap: 6px;
+  padding: 12px 0;
+  border-right: 1px solid var(--color-line);
+  background: #050505;
+}
+
+.rail-btn {
+  width: 32px;
+  height: 32px;
+  display: grid;
+  place-items: center;
+  color: var(--color-muted);
+  border-radius: 8px;
+}
+
+.rail-btn svg {
+  width: 16px;
+  height: 16px;
+}
+
+.rail-btn.on {
+  color: var(--color-accent);
+}
+
+.rail .mark {
+  width: 16px;
+  height: 16px;
+}
+
+.rail-spacer {
+  flex: 1;
+}
+
+.bench {
+  display: flex;
+  flex-direction: column;
+  min-width: 0;
+  background: #070708;
+}
+
+.bench-bar,
+.phases,
+.filebar {
+  display: flex;
+  align-items: center;
+  border-bottom: 1px solid var(--color-line);
+}
+
+.bench-bar {
+  justify-content: space-between;
+  gap: 16px;
+  height: 46px;
+  padding: 0 16px 0 18px;
+  background: #080808;
+}
+
+.crumbs,
+.branch {
+  display: flex;
+  align-items: center;
+  gap: 8px;
+  margin: 0;
+  min-width: 0;
+  color: var(--color-secondary);
+  font-family: var(--font-mono);
+  font-size: 12px;
+  white-space: nowrap;
+}
+
+.crumbs svg {
+  width: 14px;
+  height: 14px;
+  color: var(--color-accent);
+}
+
+.crumbs strong {
+  color: var(--color-bright);
+  font-weight: 500;
+}
+
+.crumb {
+  color: var(--color-faint);
+}
+
+.branch {
+  color: var(--color-faint);
+}
+
+.phases {
+  height: 44px;
+  background: #050505;
+  overflow: hidden;
+}
+
+.phases span {
+  position: relative;
+  flex: 1;
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  height: 100%;
+  color: var(--color-muted);
+  font-size: 13px;
+  letter-spacing: -0.01em;
+  white-space: nowrap;
+}
+
+.phases span + span::before {
+  content: "";
+  position: absolute;
+  left: 0;
+  top: 13px;
+  bottom: 13px;
+  width: 1px;
+  background: var(--color-line-strong);
+}
+
+.phases span.done {
+  color: var(--color-secondary);
+}
+
+.phases span.on {
+  color: var(--color-bright);
+}
+
+.phases span.on::after {
+  content: "";
+  position: absolute;
+  left: 14px;
+  right: 14px;
+  bottom: 0;
+  height: 2px;
+  background: var(--color-accent);
+}
+
+.bench-body {
+  display: grid;
+  grid-template-columns: minmax(220px, 34%) minmax(0, 1fr);
+  min-height: 0;
+  flex: 1;
+}
+
+.brief {
+  padding: 22px 22px 28px;
+  border-right: 1px solid var(--color-line);
+  background: #080808;
+}
+
+.kicker {
+  margin: 0;
+  color: var(--color-accent);
+  font-family: var(--font-mono);
+  font-size: 11px;
+  letter-spacing: 0.12em;
+  text-transform: uppercase;
+}
+
+.brief h2 {
+  margin: 10px 0 0;
+  max-width: 14ch;
+  color: var(--color-bright);
+  font-size: 26px;
+  font-weight: 500;
+  letter-spacing: -0.04em;
+  line-height: 1.12;
+  text-wrap: balance;
+}
+
+.ask {
+  margin: 12px 0 0;
+  max-width: 34ch;
+  color: var(--color-secondary);
+  font-size: 14px;
+  line-height: 1.5;
+  text-wrap: pretty;
+}
+
+.agent {
+  display: flex;
+  align-items: center;
+  gap: 8px;
+  margin: 18px 0 0;
+  color: var(--color-bright);
+  font-size: 13px;
+}
+
+.agent .mark {
+  width: 14px;
+  height: 14px;
+}
+
+.agent em {
+  color: var(--color-faint);
+  font-style: normal;
+  font-family: var(--font-mono);
+  font-size: 11px;
+}
+
+.editor {
+  min-width: 0;
+  background: #050505;
+}
+
+.filebar {
+  height: 40px;
+  gap: 0;
+  padding: 0 8px;
+  background: #080808;
+}
+
+.file {
+  position: relative;
+  display: flex;
+  align-items: center;
+  height: 100%;
+  padding: 0 12px;
+  color: var(--color-muted);
+  font-family: var(--font-mono);
+  font-size: 12px;
+}
+
+.file.on {
+  color: var(--color-bright);
+}
+
+.file.on::after {
+  content: "";
+  position: absolute;
+  left: 10px;
+  right: 10px;
+  bottom: 0;
+  height: 2px;
+  background: var(--color-accent);
+}
+
+.lang {
+  margin-left: auto;
+  padding-right: 8px;
+  color: var(--color-faint);
+  font-family: var(--font-mono);
+  font-size: 11px;
+}
+
+.diff {
+  padding: 8px 0 4px;
+}
+
+.ln {
+  display: grid;
+  grid-template-columns: 42px minmax(0, 1fr);
+  align-items: center;
+  min-height: 26px;
+  color: #d7d4de;
+  font-family: var(--font-mono);
+  font-size: 13px;
+  line-height: 26px;
+}
+
+.ln span {
+  color: var(--color-faint);
+  text-align: right;
+  padding-right: 12px;
+  font-size: 11px;
+}
+
+.ln code {
+  overflow: hidden;
+  white-space: pre;
+  font-family: inherit;
+}
+
+.ln.del {
+  background: #f8717114;
+  color: #f0b4b4;
+}
+
+.ln.add {
+  background: #86efac14;
+  color: #d7f5e3;
+}
+
+.kw {
+  color: var(--color-accent);
+}
+
+.note {
+  display: flex;
+  gap: 10px;
+  align-items: flex-start;
+  margin: 8px 16px 0;
+  padding-top: 14px;
+  border-top: 1px solid var(--color-line);
+}
+
+.avatar {
+  width: 28px;
+  height: 28px;
+  flex: none;
+  display: grid;
+  place-items: center;
+  border-radius: 50%;
+  background: #1a1520;
+  color: var(--color-accent);
+  font-size: 11px;
+  font-weight: 600;
+}
+
+.note p {
+  margin: 0;
+  font-size: 14px;
+  line-height: 1.45;
+  color: var(--color-secondary);
+}
+
+.note strong {
+  color: var(--color-bright);
+  font-weight: 500;
+}
+
+.note time {
+  margin-left: 8px;
+  color: var(--color-faint);
+  font-family: var(--font-mono);
+  font-size: 11px;
+}
+
+@media (max-width: 760px) {
+  .site-nav,
+  .hero {
+    padding-left: 16px;
+    padding-right: 16px;
+  }
+
+  .hero-copy {
+    padding-top: 12px;
+  }
+
+  .nav-actions {
+    display: none;
+  }
+
+  .hero-copy p.lede {
+    font-size: 16px;
+  }
+
+  .stage {
+    height: 372px;
+  }
+
+  .stage-app {
+    grid-template-columns: 1fr;
+  }
+
+  .rail,
+  .brief,
+  .branch,
+  .lang {
+    display: none;
+  }
+
+  .phases span {
+    font-size: 11px;
+  }
+}
+
+@media (prefers-reduced-motion: reduce) {
+  .btn {
+    transition: none;
+  }
+}
+
 </style>
 </head>
 <body>
-<header class="nav">
-  <a class="word" href="/">
-    <svg class="mark" viewBox="0 0 32 32" aria-hidden="true"><path d="M2 2v28h28L2 2Zm7 10 15 15H9V12Z" fill="currentColor" fill-rule="evenodd"/><path d="M2 20h28v2H2z" fill="#161719"/></svg>
-    ReFrame
-  </a>
-  <a class="btn primary" href="#start">Start free trial
-    <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><path d="M5 12h14M13 6l6 6-6 6"/></svg>
-  </a>
-</header>
-<main class="hero">
-  <div class="copy">
-    <h1>The developer platform for teams and agents.</h1>
-    <p class="lede">Build and launch software faster so your team can focus on what matters.</p>
-    <div class="row">
-      <a class="btn primary" id="start" href="#start">Start free trial
-        <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><path d="M5 12h14M13 6l6 6-6 6"/></svg>
-      </a>
-      <a class="btn secondary" href="#test">Test it out</a>
-    </div>
-    <p class="friction">No credit card required. Get setup in minutes.</p>
-  </div>
-  <div class="stage" aria-hidden="true">
-    <div class="app">
-      <aside class="rail">
-        <span class="ib on"><svg class="mark" viewBox="0 0 32 32"><path d="M2 2v28h28L2 2Zm7 10 15 15H9V12Z" fill="currentColor" fill-rule="evenodd"/><path d="M2 20h28v2H2z" fill="#161719"/></svg></span>
-        <span class="ib on"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><path d="M4 10.5 12 4l8 6.5V20a1 1 0 0 1-1 1h-5v-6H10v6H5a1 1 0 0 1-1-1z"/></svg></span>
-        <span class="sp"></span>
-      </aside>
-      <section class="list">
-        <div class="head"><b>What’s left</b></div>
-        <p class="gl">Stuck</p>
-        <div class="rowitem"><svg class="d" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><circle cx="12" cy="12" r="9"/><path d="M12 8v5M12 16h.01"/></svg><span>One test is failing<small>Elena Brooks</small></span></div>
-        <p class="gl">Waiting on someone</p>
-        <div class="rowitem on"><svg class="w" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><circle cx="12" cy="12" r="9"/><path d="M12 7v6l4 2"/></svg><span>Priya hasn’t reviewed this<small>Priya Shah</small></span></div>
-        <div class="rowitem"><svg class="a" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><path d="M6 3v12M18 9a6 6 0 0 0-6-6H6M18 15a6 6 0 0 1-6 6H6"/></svg><span>Not on the test site yet<small>Marcus Webb</small></span></div>
-        <p class="gl">Done</p>
-        <div class="rowitem"><svg class="o" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><path d="M20 6 9 17l-5-5"/></svg><span>The code is written<small>Daniel Roth</small></span></div>
-      </section>
-      <section class="detail">
-        <div class="head"><span>Build</span><span class="crumb">/</span><b>LIM-284</b></div>
-        <div class="body">
-          <p class="kicker"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><path d="M6 3v12M18 9a6 6 0 0 0-6-6H6M18 15a6 6 0 0 1-6 6H6"/></svg>main</p>
-          <h2>403 or 402 at the plan limit?</h2>
-          <pre class="code"><span class="kw">if</span> (used >= limit) <span class="kw">return</span> 403 PLAN_LIMIT_REACHED</pre>
-          <div class="note"><span class="av">D</span><p><b>Daniel Roth</b><time>52m</time><br>Keeping 403. Our clients already handle it.</p></div>
-        </div>
-      </section>
-    </div>
-  </div>
-</main>
+<div class="min-h-screen bg-canvas text-ink"><header class="site-nav"><a class="wordmark" href="/" aria-label="ReFrame home"><svg class="mark" viewBox="0 0 32 32" aria-hidden="true"><path d="M2 2v28h28L2 2Zm7 10 15 15H9V12Z" fill="currentColor" fill-rule="evenodd"></path><path d="M2 20h28v2H2z" fill="#161719"></path></svg>ReFrame</a><div class="nav-actions"><button type="button" class="btn btn-primary">Start free trial<svg xmlns="http://www.w3.org/2000/svg" width="24" height="24" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" class="lucide lucide-arrow-right" aria-hidden="true"><path d="M5 12h14"></path><path d="m12 5 7 7-7 7"></path></svg></button></div></header><main class="hero"><div class="hero-copy"><h1><span>The developer platform</span><span>for teams and agents.</span></h1><p class="lede">Build and launch software faster so your team can focus on what matters.</p><div class="cta-row"><button type="button" class="btn btn-primary">Start free trial<svg xmlns="http://www.w3.org/2000/svg" width="24" height="24" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" class="lucide lucide-arrow-right" aria-hidden="true"><path d="M5 12h14"></path><path d="m12 5 7 7-7 7"></path></svg></button><button type="button" class="btn btn-secondary">Test it out</button></div><p class="friction">No credit card required. Get setup in minutes.</p></div><div class="stage-wrap"><div class="stage" aria-hidden="true"><div class="stage-app"><aside class="rail"><span class="rail-btn on"><svg class="mark" viewBox="0 0 32 32" aria-hidden="true"><path d="M2 2v28h28L2 2Zm7 10 15 15H9V12Z" fill="currentColor" fill-rule="evenodd"></path><path d="M2 20h28v2H2z" fill="#161719"></path></svg></span><span class="rail-btn"><svg xmlns="http://www.w3.org/2000/svg" width="24" height="24" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" class="lucide lucide-house" aria-hidden="true"><path d="M15 21v-8a1 1 0 0 0-1-1h-4a1 1 0 0 0-1 1v8"></path><path d="M3 10a2 2 0 0 1 .709-1.528l7-5.999a2 2 0 0 1 2.582 0l7 5.999A2 2 0 0 1 21 10v9a2 2 0 0 1-2 2H5a2 2 0 0 1-2-2z"></path></svg></span><span class="rail-btn on"><svg xmlns="http://www.w3.org/2000/svg" width="24" height="24" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" class="lucide lucide-inbox" aria-hidden="true"><polyline points="22 12 16 12 14 15 10 15 8 12 2 12"></polyline><path d="M5.45 5.11 2 12v6a2 2 0 0 0 2 2h16a2 2 0 0 0 2-2v-6l-3.45-6.89A2 2 0 0 0 16.76 4H7.24a2 2 0 0 0-1.79 1.11z"></path></svg></span><span class="rail-spacer"></span><span class="rail-btn"><svg xmlns="http://www.w3.org/2000/svg" width="24" height="24" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" class="lucide lucide-settings" aria-hidden="true"><path d="M12.22 2h-.44a2 2 0 0 0-2 2v.18a2 2 0 0 1-1 1.73l-.43.25a2 2 0 0 1-2 0l-.15-.08a2 2 0 0 0-2.73.73l-.22.38a2 2 0 0 0 .73 2.73l.15.1a2 2 0 0 1 1 1.72v.51a2 2 0 0 1-1 1.74l-.15.09a2 2 0 0 0-.73 2.73l.22.38a2 2 0 0 0 2.73.73l.15-.08a2 2 0 0 1 2 0l.43.25a2 2 0 0 1 1 1.73V20a2 2 0 0 0 2 2h.44a2 2 0 0 0 2-2v-.18a2 2 0 0 1 1-1.73l.43-.25a2 2 0 0 1 2 0l.15.08a2 2 0 0 0 2.73-.73l.22-.39a2 2 0 0 0-.73-2.73l-.15-.08a2 2 0 0 1-1-1.74v-.5a2 2 0 0 1 1-1.74l.15-.09a2 2 0 0 0 .73-2.73l-.22-.38a2 2 0 0 0-2.73-.73l-.15.08a2 2 0 0 1-2 0l-.43-.25a2 2 0 0 1-1-1.73V4a2 2 0 0 0-2-2z"></path><circle cx="12" cy="12" r="3"></circle></svg></span></aside><div class="bench"><div class="bench-bar"><p class="crumbs"><svg xmlns="http://www.w3.org/2000/svg" width="24" height="24" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" class="lucide lucide-git-branch" aria-hidden="true"><line x1="6" x2="6" y1="3" y2="15"></line><circle cx="18" cy="6" r="3"></circle><circle cx="6" cy="18" r="3"></circle><path d="M18 9a9 9 0 0 1-9 9"></path></svg><span>polaris/platform</span><span class="crumb">/</span><strong>LIM-284</strong></p><p class="branch">feat/workspace-limits</p></div><div class="phases"><span class="done">Plan</span><span class="on">Build</span><span class="">Fix</span><span class="">Test</span><span class="">Review</span><span class="">Deploy</span><span class="">Release</span></div><div class="bench-body"><aside class="brief"><p class="kicker">Build</p><h2>403 or 402 at the plan limit?</h2><p class="ask">At 100 of 100, the branch returns 403. Would 402 read better to API clients?</p><p class="agent"><svg class="mark" viewBox="0 0 32 32" aria-hidden="true"><path d="M2 2v28h28L2 2Zm7 10 15 15H9V12Z" fill="currentColor" fill-rule="evenodd"></path><path d="M2 20h28v2H2z" fill="#161719"></path></svg><span>Build agent</span><em>On the branch</em></p></aside><section class="editor"><div class="filebar"><span class="file on">quota.ts</span><span class="file">errors.ts</span><span class="lang">TypeScript</span></div><div class="diff"><div class="ln"><span>9</span><code><span class="kw">if</span> (used &gt;= limit) {</code></div><div class="ln del"><span>10</span><code> return 402</code></div><div class="ln add"><span>10</span><code> return 403</code></div><div class="ln"><span>11</span><code>}</code></div></div><div class="note"><span class="avatar">D</span><p><strong>Daniel Roth</strong><time>52m</time><br>Keeping 403. Our clients already handle it.</p></div></section></div></div></div></div></div></main></div>
 </body>
 </html>
