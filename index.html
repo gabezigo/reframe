@@ -219,19 +219,13 @@
         z-index: 0;
         pointer-events: none;
         background-image:
-          linear-gradient(rgba(255, 255, 255, 0.012) 1px, transparent 1px),
-          linear-gradient(90deg, rgba(255, 255, 255, 0.012) 1px, transparent 1px),
-          linear-gradient(rgba(192, 132, 252, 0.028) 1px, transparent 1px),
-          linear-gradient(90deg, rgba(192, 132, 252, 0.028) 1px, transparent 1px);
+          linear-gradient(rgba(255, 255, 255, 0.05) 1px, transparent 1px),
+          linear-gradient(90deg, rgba(255, 255, 255, 0.05) 1px, transparent 1px),
+          linear-gradient(rgba(192, 132, 252, 0.1) 1px, transparent 1px),
+          linear-gradient(90deg, rgba(192, 132, 252, 0.1) 1px, transparent 1px);
         background-size: 8px 8px, 8px 8px, 64px 64px, 64px 64px;
-        -webkit-mask-image:
-          linear-gradient(#000 0%, #000 6%, transparent 34%),
-          radial-gradient(ellipse 72% 60% at 50% 16%, #000 0%, transparent 70%);
-        -webkit-mask-composite: source-in;
-        mask-image:
-          linear-gradient(#000 0%, #000 6%, transparent 34%),
-          radial-gradient(ellipse 72% 60% at 50% 16%, #000 0%, transparent 70%);
-        mask-composite: intersect;
+        -webkit-mask-image: linear-gradient(#000 0%, #000 28%, transparent 62%);
+        mask-image: linear-gradient(#000 0%, #000 28%, transparent 62%);
       }
       .intro,
       .stage-wrap {
@@ -423,6 +417,10 @@
       </div>
     </header>
     <main>
+      <span class="brace tl" aria-hidden="true"></span>
+      <span class="brace tr" aria-hidden="true"></span>
+      <span class="brace bl" aria-hidden="true"></span>
+      <span class="brace br" aria-hidden="true"></span>
       <section class="intro">
         <div>
           <h1>The developer platform <br />for teams and agents.</h1>
@@ -440,10 +438,6 @@
       </section>
       <div class="stage-wrap">
         <div class="stage"><iframe src="app.html" title="ReFrame workspace"></iframe></div>
-        <span class="brace tl" aria-hidden="true"></span>
-        <span class="brace tr" aria-hidden="true"></span>
-        <span class="brace bl" aria-hidden="true"></span>
-        <span class="brace br" aria-hidden="true"></span>
       </div>
     </main>
     <script>
