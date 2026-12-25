@@ -104,6 +104,8 @@ dialog{width:min(360px,calc(100vw - 32px));background:#151518;color:var(--text);
 .column .group-bar{color:#d8d8d8;border-bottom:1px solid rgba(255,255,255,.10)}
 .column .group-bar:last-child{border-bottom:0}
 
+
+#workspace:not(:has(.rf-home)) :is(.bw-shell,.j-workspace,.f-workspace,.rv-workspace,.ws-frame,.y-inbox,.y-list,.y-detail,.L-p){border-radius:0!important}
 </style>
 <style>
 /* Workspace: independent of the approved navigation treatment. */
@@ -1005,7 +1007,7 @@ body{font-optical-sizing:auto}
 #workspace:not(:has(.rf-home)){background:#08090a;padding:8px 8px 8px 0}
 #workspace:is(.canvas)>:is(.bw-shell,.j-workspace,.f-workspace,.rv-workspace){
  background:linear-gradient(118deg,#1b1c1f 0%,#141518 23%,#111215 51%,#101114 100%) fixed;
- box-shadow:inset 0 1px #ffffff06,0 2px 9px #0004;border:1px solid #ffffff20;border-radius:13px;overflow:hidden
+ box-shadow:inset 0 1px #ffffff06,0 2px 9px #0004;border:1px solid #ffffff20;border-radius:0;overflow:hidden
 }
 #workspace :is(.j-header,.f-top,.rv-top,.studio .bw-top){background:#ffffff01;border-bottom:1px solid #ffffff14;height:49px;padding:0 19px}
 #workspace :is(.j-brief,.j-stage,.j-layout,.f-scroll,.f-doc,.rv-surface){background:transparent}
@@ -2002,7 +2004,7 @@ fRender(true);
 <style>
 .shell .sidebar.min{width:auto!important;min-width:0}.sidebar.min>:not(#rail){display:none!important}
 .T{display:inline-grid;place-items:center;width:28px;height:28px;flex:none;padding:0;border:0;border-radius:6px;background:none;color:#8d8682;cursor:pointer}.T:hover{color:#f7f3ef;background:#ffffff12}.T svg{width:16px!important;height:16px!important}.T.off{color:#55515a}.T.flip svg{transform:scaleX(-1)}
-#workspace:not(:has(.rf-home)){padding:8px!important;background:#000!important}
+#workspace:not(:has(.rf-home)){padding:0!important;background:#000!important}
 .L .L-main{display:flex!important;gap:8px;height:100%}
 .L .L-main>*{border:1px solid #ffffff1a!important;border-radius:10px;background:#0a0a0c;min-width:0}
 .L .L-side{width:28%;min-width:270px;flex:none;padding:0 16px 14px}.L .Q{flex:1;display:flex;flex-direction:column;overflow:hidden}.L .Q>.L-doc{flex:1;min-height:0;overflow:auto}.L .N-rail{width:250px;flex:none;padding:0 16px 100px}
