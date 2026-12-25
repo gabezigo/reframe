@@ -247,9 +247,13 @@
         color: var(--mute);
         font: 12px var(--mono);
       }
-      .stage {
+      .stage-wrap {
         position: relative;
         margin: 56px 0 0;
+      }
+      .stage {
+        position: relative;
+        margin: 0;
         height: 720px;
         overflow: hidden;
         background: #000;
@@ -259,6 +263,20 @@
         -webkit-mask-image: linear-gradient(to bottom, #000 0 82%, transparent 100%);
         mask-image: linear-gradient(to bottom, #000 0 82%, transparent 100%);
       }
+      .brace {
+        position: absolute;
+        z-index: 4;
+        width: 40px;
+        height: 40px;
+        pointer-events: none;
+        border-top: 2px solid #c084fc;
+        border-left: 2px solid #c084fc;
+        filter: drop-shadow(0 0 5px #c084fc);
+      }
+      .brace.tl { top: 0; left: 0; }
+      .brace.tr { top: 0; right: 0; transform: rotate(90deg); }
+      .brace.bl { bottom: 0; left: 0; transform: rotate(-90deg); }
+      .brace.br { bottom: 0; right: 0; transform: rotate(180deg); }
       .stage iframe {
         display: block;
         width: 100%;
@@ -335,8 +353,10 @@
         .row {
           flex-wrap: wrap;
         }
-        .stage {
+        .stage-wrap {
           margin-top: 40px;
+        }
+        .stage {
           height: 720px;
         }
       }
@@ -389,7 +409,13 @@
           <p class="friction">No credit card required. Get setup in minutes.</p>
         </div>
       </section>
-      <div class="stage"><iframe src="app.html" title="ReFrame workspace"></iframe></div>
+      <div class="stage-wrap">
+        <div class="stage"><iframe src="app.html" title="ReFrame workspace"></iframe></div>
+        <span class="brace tl" aria-hidden="true"></span>
+        <span class="brace tr" aria-hidden="true"></span>
+        <span class="brace bl" aria-hidden="true"></span>
+        <span class="brace br" aria-hidden="true"></span>
+      </div>
     </main>
     <script>
       const stage = document.querySelector(".stage"),
