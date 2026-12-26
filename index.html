@@ -305,6 +305,66 @@
         height: 100%;
         border: 0;
       }
+      .trust {
+        position: relative;
+        z-index: 1;
+        display: flex;
+        align-items: center;
+        gap: 56px;
+        margin: 72px 0 0;
+        padding: 36px var(--x) 40px;
+        border-top: 1px solid #ffffff0a;
+      }
+      .trust p {
+        margin: 0;
+        flex: none;
+        color: var(--mute);
+        font: 12px var(--mono);
+        letter-spacing: 0.02em;
+        white-space: nowrap;
+      }
+      .trust ul {
+        list-style: none;
+        display: flex;
+        flex: 1;
+        align-items: center;
+        justify-content: space-between;
+        gap: 28px;
+        margin: 0;
+        padding: 0;
+        min-width: 0;
+      }
+      .trust li {
+        display: flex;
+        align-items: center;
+        gap: 9px;
+        color: #c6c6cb;
+        font-size: 15.5px;
+        font-weight: 500;
+        letter-spacing: -0.02em;
+        line-height: 1;
+      }
+      .trust svg {
+        display: block;
+        width: 15px;
+        height: 15px;
+        flex: none;
+        color: #a6a6ad;
+      }
+      @media (max-width: 900px) {
+        .trust {
+          flex-direction: column;
+          align-items: flex-start;
+          gap: 22px;
+          padding-block: 28px;
+        }
+        .trust ul {
+          width: 100%;
+          flex-wrap: wrap;
+          justify-content: flex-start;
+          gap: 18px 28px;
+        }
+      }
       details {
         display: none;
       }
@@ -434,6 +494,35 @@
       <div class="stage-wrap">
         <div class="stage"><iframe src="app.html" title="ReFrame workspace"></iframe></div>
       </div>
+      <section class="trust" aria-label="Teams on ReFrame">
+        <p>Trusted by teams at</p>
+        <ul>
+          <li>
+            <svg viewBox="0 0 16 16" aria-hidden="true"><path fill="currentColor" d="M1 7.2h14v1.6H1zM7.2 1h1.6v14H7.2z"/></svg>
+            Halyard
+          </li>
+          <li>
+            <svg viewBox="0 0 16 16" aria-hidden="true"><path fill="currentColor" d="M1 3h14v1.6H1zM1 11.4h14V13H1zM4 6.7h8v2.6H4z"/></svg>
+            Northspan
+          </li>
+          <li>
+            <svg viewBox="0 0 16 16" aria-hidden="true"><path fill="currentColor" d="M1 10.5h6V14H1zM9 6h6v4H9zM5 2h6v4H5z"/></svg>
+            Ashlar
+          </li>
+          <li>
+            <svg viewBox="0 0 16 16" aria-hidden="true"><path fill="currentColor" d="M1 8.2 8 2l7 6.2-1.2 1.3L8 4.6 2.2 9.5zM3 11h10v1.6H3z"/></svg>
+            Kestrel
+          </li>
+          <li>
+            <svg viewBox="0 0 16 16" aria-hidden="true"><path fill="none" stroke="currentColor" stroke-width="1.5" d="M8 1.8a6.2 6.2 0 1 0 0 12.4 6.2 6.2 0 0 0 0-12.4zM8 1.8v12.4"/></svg>
+            Meridian
+          </li>
+          <li>
+            <svg viewBox="0 0 16 16" aria-hidden="true"><path fill="currentColor" d="M8 1.5 14.5 13H1.5zM8 5.2 4.4 11.4h7.2z" fill-rule="evenodd"/></svg>
+            Caldera
+          </li>
+        </ul>
+      </section>
     </main>
     <script>
       const stage = document.querySelector(".stage"),
