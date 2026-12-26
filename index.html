@@ -29,7 +29,7 @@
       }
       body {
         margin: 0;
-        background: #000;
+        background: #0a0a0c;
         color: var(--ink);
         font-family: "DM Sans", system-ui, sans-serif;
         -webkit-font-smoothing: antialiased;
@@ -52,7 +52,7 @@
         height: 64px;
         padding: 0 var(--x);
         border-bottom: 1px solid #ffffff0a;
-        background: #000000e6;
+        background: #0a0a0cf2;
         backdrop-filter: blur(12px);
       }
       .logo {
@@ -229,29 +229,13 @@
         background-size: 8px 8px, 8px 8px, 64px 64px, 64px 64px;
         background-position: 0 5px, 0 5px, 0 5px, 0 5px;
         -webkit-mask-image:
-          linear-gradient(to left, #000 32%, transparent 100%),
+          linear-gradient(to left, #000 8%, transparent 36%),
           linear-gradient(#000 0 68%, transparent 100%);
         -webkit-mask-composite: source-in;
         mask-image:
-          linear-gradient(to left, #000 32%, transparent 100%),
+          linear-gradient(to left, #000 8%, transparent 36%),
           linear-gradient(#000 0 68%, transparent 100%);
         mask-composite: intersect;
-      }
-      main::after {
-        content: "";
-        position: absolute;
-        top: 0;
-        right: 0;
-        width: min(1000px, 78vw);
-        height: 620px;
-        z-index: 0;
-        pointer-events: none;
-        background: radial-gradient(
-          ellipse 100% 82% at 100% 0%,
-          rgba(255, 255, 255, 0.26) 0%,
-          rgba(255, 255, 255, 0.09) 34%,
-          transparent 70%
-        );
       }
       .intro,
       .stage-wrap {
