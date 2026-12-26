@@ -242,16 +242,25 @@
         position: absolute;
         top: 0;
         right: 0;
-        width: 72%;
-        height: 620px;
+        width: min(920px, 74vw);
+        height: 560px;
         z-index: 0;
         pointer-events: none;
-        background: radial-gradient(
-          ellipse 100% 90% at 100% 0%,
-          rgba(255, 255, 255, 0.14) 0%,
-          rgba(255, 255, 255, 0.05) 34%,
-          transparent 70%
-        );
+        background:
+          radial-gradient(
+            circle at 88% 10%,
+            #fff 0%,
+            rgba(255, 255, 255, 0.75) 8%,
+            rgba(255, 255, 255, 0.28) 22%,
+            transparent 48%
+          ),
+          radial-gradient(
+            ellipse 130% 100% at 100% 0%,
+            rgba(255, 255, 255, 0.42) 0%,
+            rgba(255, 255, 255, 0.14) 34%,
+            transparent 68%
+          );
+        box-shadow: -80px 40px 140px 40px rgba(255, 255, 255, 0.05);
       }
       .intro,
       .stage-wrap {
