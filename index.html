@@ -335,41 +335,49 @@
         position: relative;
         flex: 1;
         min-width: 0;
-        padding: 22px 28px;
-        background:
-          linear-gradient(#fff, #fff) left top / 16px 1px no-repeat,
-          linear-gradient(#fff, #fff) left top / 1px 16px no-repeat,
-          linear-gradient(#fff, #fff) right top / 16px 1px no-repeat,
-          linear-gradient(#fff, #fff) right top / 1px 16px no-repeat,
-          linear-gradient(#fff, #fff) left bottom / 16px 1px no-repeat,
-          linear-gradient(#fff, #fff) left bottom / 1px 16px no-repeat,
-          linear-gradient(#fff, #fff) right bottom / 16px 1px no-repeat,
-          linear-gradient(#fff, #fff) right bottom / 1px 16px no-repeat;
+        border: 1px solid #ffffff16;
       }
+      .tick {
+        position: absolute;
+        width: 6px;
+        height: 6px;
+        border: 1px solid #ffffff73;
+        border-radius: 1.5px;
+        pointer-events: none;
+      }
+      .tick.tl { top: -4px; left: -4px; }
+      .tick.tr { top: -4px; right: -4px; }
+      .tick.bl { bottom: -4px; left: -4px; }
+      .tick.br { bottom: -4px; right: -4px; }
       .trust ul {
         list-style: none;
-        display: flex;
-        align-items: center;
-        justify-content: space-between;
-        gap: 20px;
+        display: grid;
+        grid-template-columns: repeat(7, minmax(0, 1fr));
         margin: 0;
         padding: 0;
       }
       .trust-brand {
         display: flex;
         align-items: center;
-        gap: 10px;
+        justify-content: center;
+        gap: 8px;
+        min-width: 0;
+        min-height: 96px;
+        padding: 28px 12px;
         color: #fff;
-        flex: none;
+        border-right: 1px solid #ffffff16;
+      }
+      .trust-brand:last-child {
+        border-right: 0;
       }
       .trust-mark {
         flex: none;
-        width: 24px;
-        height: 24px;
+        width: 20px;
+        height: 20px;
       }
       .trust-wordmark {
         display: block;
-        height: 26px;
+        height: 22px;
         width: auto;
       }
       details {
@@ -461,10 +469,16 @@
           width: 100%;
         }
         .trust ul {
-          flex-wrap: wrap;
-          justify-content: flex-start;
-          column-gap: 32px;
-          row-gap: 22px;
+          grid-template-columns: repeat(2, minmax(0, 1fr));
+        }
+        .trust-brand:nth-child(2n) {
+          border-right: 0;
+        }
+        .trust-brand {
+          border-bottom: 1px solid #ffffff16;
+        }
+        .trust-brand:nth-last-child(-n + 2) {
+          border-bottom: 0;
         }
         .trust-mark { width: 22px; height: 22px; }
         .trust-wordmark { height: 24px; }
@@ -524,6 +538,10 @@
       <section class="trust" aria-label="Teams on ReFrame">
         <p class="trust-lead">Trusted by teams at</p>
         <div class="trust-logos">
+          <span class="tick tl" aria-hidden="true"></span>
+          <span class="tick tr" aria-hidden="true"></span>
+          <span class="tick bl" aria-hidden="true"></span>
+          <span class="tick br" aria-hidden="true"></span>
           <ul aria-label="Customer logos">
           <li class="trust-brand" aria-label="UpGrid"><svg class="trust-mark" viewBox="0 0 32 32" aria-hidden="true"><defs><pattern id="dot-brand-0-dots" width="2.6" height="2.6" patternUnits="userSpaceOnUse" x="14.7" y="14.7"><circle cx="1.3" cy="1.3" r="1" fill="currentColor"/></pattern><mask id="dot-brand-0-cut" maskUnits="userSpaceOnUse" x="0" y="0" width="32" height="32"><rect width="32" height="32" fill="black"/><path d="M2 30V20h8V10h10V2h10v28Z" fill="white"/><path d="M10 20h10v10M20 10h10" fill="none" stroke="black" stroke-width="2.4"/></mask></defs><rect width="32" height="32" fill="url(#dot-brand-0-dots)" mask="url(#dot-brand-0-cut)"/></svg><svg viewBox="0 0 85 36" width="85" height="36" class="trust-wordmark" aria-hidden="true" xmlns="http://www.w3.org/2000/svg">
                                       <text x="0" y="26" font-family="system-ui, -apple-system, sans-serif" font-weight="600" font-size="22" letter-spacing="-0.02em" fill="currentColor">UpGrid</text>
