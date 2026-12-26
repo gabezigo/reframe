@@ -374,69 +374,164 @@
         width: auto;
       }
       .benefits {
+        --bv-line: #ffffff1c;
+        --bv-lime: var(--a);
         position: relative;
         z-index: 1;
-        padding: 24px 0 120px;
+        padding: 42px 0 120px;
+        background: #000;
       }
+      .benefits-head { padding: 0 var(--x) 46px; }
       .benefits-kicker {
-        margin: 0 0 22px;
-        padding: 0 var(--x);
+        margin: 0 0 18px;
         color: var(--mute);
-        font: 12px var(--mono);
-        letter-spacing: 0.16em;
+        font: 11px var(--mono);
+        letter-spacing: .14em;
         text-transform: uppercase;
       }
       .benefits h2 {
         margin: 0;
-        padding: 0 var(--x);
-        max-width: 16em;
         font-weight: 500;
-        font-size: clamp(28px, 2.4vw, 36px);
-        line-height: 1.12;
-        letter-spacing: -0.04em;
-        text-wrap: balance;
+        font-size: clamp(32px, 3vw, 46px);
+        line-height: 1.05;
+        letter-spacing: -.052em;
       }
-      .benefits ol {
-        list-style: none;
-        margin: 40px 0 0;
-        padding: 0;
-      }
+      .benefits ol { list-style: none; margin: 0; padding: 0; }
       .benefit {
         display: grid;
-        grid-template-columns: 72px minmax(0, 1fr) 380px;
+        grid-template-columns: minmax(44px, .14fr) minmax(0, .9fr) minmax(360px, 1fr);
         align-items: center;
-        column-gap: 24px;
+        gap: clamp(12px, 2.2vw, 40px);
+        min-height: 234px;
         padding: 22px var(--x);
-        border-top: 1px solid #ffffff14;
+        border-top: 1px solid var(--bv-line);
+        position: relative;
       }
-      .benefit:last-child {
-        border-bottom: 1px solid #ffffff14;
+      .benefit:last-child { border-bottom: 1px solid var(--bv-line); }
+      .benefit::before, .benefit::after {
+        content: ""; position: absolute; top: -1px; height: 5px; width: 5px;
+        border-top: 1px solid #ffffff52; pointer-events: none;
       }
-      .fig {
-        color: var(--a);
-        font: 12px var(--mono);
-        letter-spacing: 0.08em;
+      .benefit::before { left: var(--x); border-left: 1px solid #ffffff52; }
+      .benefit::after { right: var(--x); border-right: 1px solid #ffffff52; }
+      .fig { color: var(--a); font: 11px var(--mono); align-self: center; }
+      .benefit h3 { margin: 0; font-size: clamp(21px, 1.9vw, 30px); font-weight: 500; letter-spacing: -.036em; line-height: 1.14; max-width: 23ch; text-wrap: balance; }
+      .benefit p { margin: 12px 0 0; max-width: 48ch; color: var(--sub); font-size: 15px; line-height: 1.55; }
+      .benefit-visual {
+        margin: 0; width: 100%; max-width: 620px; justify-self: end; height: 188px;
+        position: relative; min-width: 0; display: flex; align-items: center; justify-content: center;
+        background-image: linear-gradient(#ffffff08 1px, transparent 1px),linear-gradient(90deg,#ffffff08 1px,transparent 1px);
+        background-size: 22px 22px; background-position: center; isolation: isolate;
+        font-family: var(--mono); font-size: 10px; color: #b7b7b0;
       }
-      .benefit h3 {
-        margin: 0;
-        font-size: 22px;
-        font-weight: 500;
-        letter-spacing: -0.03em;
-        line-height: 1.2;
-        text-wrap: balance;
+      .benefit-visual::before {
+        content: ""; position: absolute; inset: 0; z-index: -1;
+        background: linear-gradient(90deg,#000,transparent 17%,transparent 86%,#000),linear-gradient(0deg,#000,transparent 24%,transparent 76%,#000);
+        pointer-events: none;
       }
-      .benefit p {
-        margin: 6px 0 0;
-        max-width: 46ch;
-        color: var(--sub);
-        font-size: 15px;
-        line-height: 1.45;
-        text-wrap: balance;
+      .benefit-visual small { font: 9px var(--mono); color: #8b8b83; }
+      .benefit-visual strong { font-family: "DM Sans", system-ui, sans-serif; font-weight: 500; color: #ecece8; }
+      .bv-up, .bv-check { color: #ccff00; }
+      .bv-del { color: #f58d9b; }
+      .bv-dot { display: inline-block; width: 5px; height: 5px; background: #8e8e85; border-radius: 50%; }
+      .bv-buildrail { width: 100%; display: grid; grid-template-columns: minmax(0,1fr) 28px minmax(0,1fr) 28px minmax(0,.72fr); align-items: center; }
+      .bv-work { position: relative; padding: 13px 11px; background: linear-gradient(135deg,#13140f,#0a0a09 60%); border: 1px solid #ffffff23; min-height: 94px; display: flex; flex-direction: column; gap: 8px; min-width: 0; }
+      .bv-corner { position:absolute; left:-1px; top:-1px; width:8px; height:8px; border-left: 1px solid #909084; border-top: 1px solid #909084; }
+      .bv-work strong { font-size: 13px; line-height: 1.18; }
+      .bv-request-meta { display:flex; align-items:center; gap:6px; font-size:9px; white-space:nowrap; }
+      .bv-pr .bv-request-meta .bv-check { margin-left:auto; }
+      .bv-track { height:1px; background:#ffffff48; display:flex; justify-content:space-around; align-items:center; }
+      .bv-track i { width:3px; height:3px; background:#9c9e8c; }
+      .bv-track.lit { background:linear-gradient(90deg,#777948,var(--a)); }
+      .bv-track.lit i { background:var(--a); }
+      .bv-release { display:flex; flex-direction:column; align-items:center; justify-content:center; gap:5px; text-align:center; }
+      .bv-release-mark { width:40px; height:40px; display:grid; place-items:center; border:1px solid #ccff0059; background:repeating-linear-gradient(135deg,#ccff000b 0 1px,transparent 1px 5px); box-shadow: 0 0 25px #ccff000c; }
+      .bv-release-mark span { width:17px; height:9px; border-bottom:2px solid var(--a); border-left:2px solid var(--a); transform:rotate(-45deg) translate(1px,-2px); }
+      .bv-release strong { font: 14px var(--mono); }
+      .bv-live { color:var(--a); font-size:9px; display:flex; gap:5px; align-items:center; }
+      .bv-live i { width:5px; height:5px; background:var(--a); }
+      .bv-axis { position:absolute; bottom:10px; left:0; right:0; display:flex; justify-content:space-between; font-size:9px; color:#85857d; }
+      .bv-axis::before { content:""; position:absolute; top:-6px; width:100%; height:1px; background:linear-gradient(90deg,#ffffff1a,#ccff0050); }
+      .bv-fix { display:grid; grid-template-columns:minmax(0,1fr) 32px minmax(0,1.05fr); }
+      .bv-trace, .bv-test, .bv-review { background:#0a0a09; border:1px solid #ffffff20; min-width:0; overflow:hidden; }
+      .bv-trace-label { display:flex; align-items:center; gap:7px; padding:10px; border-bottom:1px solid #ffffff16; color:#e6e6df; font-size:10px; }
+      .bv-trace-label code { color:#797972; font:9px var(--mono); margin-left:auto; overflow:hidden; text-overflow:ellipsis; }
+      .bv-trace-line { display:flex; align-items:center; gap:6px; padding:6px 9px; color:#a6a69e; }
+      .bv-trace-line > span { color:#5e605a; }
+      .bv-trace-line code { font:10px var(--mono); white-space:nowrap; overflow:hidden; text-overflow:ellipsis; }
+      .bv-trace-line.error { background:#f58d9b10; color:#f58d9b; border-left:1px solid #f58d9b; }
+      .bv-trace-line.error b { margin-left:auto; }
+      .bv-trace-note { padding:8px 9px; font-size:9px; display:flex; gap:6px; align-items:center; }
+      .bv-trace-note i { height:10px; width:10px; border-left:1px solid #888; border-bottom:1px solid #888; }
+      .bv-fix-arrow { display:flex; align-items:center; color:var(--a); }
+      .bv-fix-arrow span { width:100%; height:1px; background:linear-gradient(90deg,#f58d9b99,var(--a)); }
+      .bv-fix-arrow b { font-weight:400; font-size:13px; }
+      .bv-diff-code { margin:9px 8px; display:grid; gap:4px; }
+      .bv-diff-code span { display:block; padding:4px; font-size:9px; background:#ffffff06; white-space:nowrap; overflow:hidden; text-overflow:ellipsis; }
+      .bv-test-result { display:flex; align-items:center; gap:5px; padding:7px 9px; border-top:1px solid #ffffff0f; font-size:9px; }
+      .bv-test-result code { margin-left:auto; color:#c5e875; font:9px var(--mono); }
+      .bv-time { flex-direction:column; justify-content:center; }
+      .bv-queue-label { width:100%; display:grid; grid-template-columns:31% 69%; padding:0 12px 9px; font-size:9px; letter-spacing:.1em; color:#818178; }
+      .bv-queue { width:100%; display:grid; grid-template-columns: 24% 11% minmax(0,1fr); align-items:center; }
+      .bv-queue-origin { min-width:0; display:grid; justify-items:center; gap:6px; color:#e4e4dc; }
+      .bv-person { width:30px; height:30px; border:1px solid #ffffff30; display:flex; flex-direction:column; align-items:center; justify-content:center; gap:2px; background:#151611; }
+      .bv-person i:first-child { width:7px; height:7px; border:1px solid #c8c9b9; border-radius:50%; }
+      .bv-person i:last-child { width:13px; height:7px; border:1px solid #c8c9b9; border-radius:7px 7px 0 0; }
+      .bv-branches { position:relative; height:88px; display:grid; grid-template-rows:1fr 1fr 1fr; align-items:center; }
+      .bv-branches::before { content:""; position:absolute; inset:0 0 0 30%; border-block:1px solid #ccff0060; border-left:1px solid #ccff0060; }
+      .bv-branches::after { content:""; position:absolute; left:0; right:0; top:50%; background:#ccff0060; height:1px; }
+      .bv-branches i { display:none; }
+      .bv-agentlist { display:grid; gap:4px; }
+      .bv-agentlist > div { padding:7px 10px; background:#0b0c09; border:1px solid #ffffff20; display:flex; align-items:center; gap:9px; }
+      .bv-agentlist b { display:block; color:#e8e8df; font:500 12px "DM Sans",sans-serif; }
+      .bv-agentlist small { display:block; margin-top:2px; font-size:9px; }
+      .bv-agentlist .bv-check { margin-left:auto; font-size:13px; }
+      .bv-bot { width:22px; height:22px; flex:none; display:flex; align-items:center; justify-content:center; gap:4px; border:1px solid #ccff007a; border-radius:50%; color:var(--a); }
+      .bv-bot i { width:2px; height:5px; border-radius:1px; background:currentColor; transform:translateY(-1px); }
+      .bv-control { display:flex; flex-direction:column; align-items:center; justify-content:center; }
+      .bv-review { width:90%; margin-right:10%; }
+      .bv-review-top { padding:8px 10px; border-bottom:1px solid #ffffff20; display:flex; align-items:center; justify-content:space-between; color:#deded6; }
+      .bv-review-top b { font-weight:400; }
+      .bv-review-code { padding:5px 0; display:grid; color:#b9b9ae; }
+      .bv-review-code > span { padding:3px 8px; font-size:10px; white-space:nowrap; overflow:hidden; text-overflow:ellipsis; }
+      .bv-review-code small { display:inline-block; width:20px; color:#777870; }
+      .bv-review-code em { color:#b8c590; font-style:normal; }
+      .bv-review-code .added { background:#b6ed5211; color:#d2e3b4; }
+      .bv-review-code .removed { background:#ed68791a; color:#f8aeb9; }
+      .bv-checkline { display:flex; align-items:center; gap:6px; padding:7px 10px; border-top:1px solid #ffffff15; font-size:9px; color:#deded6; }
+      .bv-checkline > span:last-child { margin-left:auto; color:#888; }
+      .bv-review-author { background:linear-gradient(115deg,#14170d,#0a0a08); border:1px solid #ccff0060; margin:-6px 0 0 auto; padding:8px 12px; position:relative; width:64%; min-width:200px; display:flex; justify-content:space-between; align-items:center; gap:8px; box-shadow:0 10px 32px #000; }
+      .bv-human { display:flex; gap:8px; align-items:center; min-width:0; }
+      .bv-human .bv-person { width:23px; height:23px; }
+      .bv-human strong { font-size:12px; display:block; }
+      .bv-human small { display:block; font:9px var(--mono); margin-top:3px; }
+      .bv-approval { color:var(--a); font-size:9px; white-space:nowrap; }
+      @media (max-width: 1100px) {
+        .benefit { grid-template-columns: 43px minmax(0,.8fr) minmax(340px,1fr); gap:16px; }
+        .bv-trace-label code { display:none; }
+        .bv-review-author { width:74%; }
+        .bv-buildrail { grid-template-columns:minmax(0,1fr) 15px minmax(0,1fr) 15px minmax(0,.66fr); }
+        .bv-work { padding:10px 8px; }
       }
-      .figmark {
-        display: block;
-        width: 100%;
-        height: auto;
+      @media (max-width: 760px) {
+        .benefits-head { padding-bottom:30px; }
+        .benefit { grid-template-columns:40px minmax(0,1fr); padding:25px var(--x); gap:16px; min-height:0; align-items:start; }
+        .fig { align-self:start; margin-top:5px; }
+        .benefit-visual { grid-column:2; justify-self:start; width:100%; max-width:600px; }
+        .benefit h3 { max-width:unset; text-wrap:pretty; }
+      }
+      @media (max-width: 500px) {
+        .benefit { grid-template-columns:1fr; gap:12px; }
+        .benefit-visual { grid-column:1; height:184px; }
+        .benefit-copy p { font-size:14px; }
+        .bv-buildrail { grid-template-columns:minmax(0,1fr) 14px minmax(0,1fr) 14px minmax(0,.7fr); }
+        .bv-work strong { font-size:12px; }
+        .bv-work small { font-size:8px; }
+        .bv-release small { font-size:8px; }
+        .bv-trace-line code { font-size:9px; }
+        .bv-test-result { font-size:8px; }
+        .bv-fix { grid-template-columns:minmax(0,1fr) 20px minmax(0,1fr); }
+        .bv-review-author { width:80%; }
       }
       details {
         display: none;
@@ -524,15 +619,6 @@
         .trust-lead {
           white-space: normal;
           max-width: 28ch;
-        }
-        .benefit {
-          grid-template-columns: 56px minmax(0, 1fr);
-          row-gap: 10px;
-          padding: 20px var(--x);
-        }
-        .figmark {
-          grid-column: 2;
-          width: min(100%, 380px);
         }
         .trust ul {
           grid-template-columns: repeat(2, minmax(0, 1fr));
@@ -672,56 +758,84 @@
         <p class="trust-lead">Powering more than 500+ software companies</p>
       </section>
       <section class="benefits" id="benefits" aria-labelledby="benefits-title">
-        <p class="benefits-kicker">The work</p>
-        <h2 id="benefits-title">AI does the work.<br />Humans stay in control.</h2>
+        <div class="benefits-head">
+          <p class="benefits-kicker">Built for your team</p>
+          <h2 id="benefits-title">More progress with<br />the team you have.</h2>
+        </div>
         <ol>
           <li class="benefit">
             <span class="fig">[1.0]</span>
-            <div>
-              <h3>Ship features faster.</h3>
-              <p>Tell ReFrame what to build. An agent writes the change. You approve the release.</p>
+            <div class="benefit-copy">
+              <h3>Get features to customers sooner.</h3>
+              <p>Turn requests into working features while your team focuses on the next thing worth building.</p>
             </div>
-                        <svg class="figmark" viewBox="0 0 420 260" aria-hidden="true"><path d="M173.0,171.8 L267.5,226.4 L209.0,260.2 L114.4,205.6 Z" fill="none" stroke="#7d7d86" stroke-width="1.2" stroke-linejoin="round" opacity="0.7"/><path d="M267.5,226.4 L267.5,230.6 L209.0,264.4 L209.0,260.2 Z" fill="none" stroke="#7d7d86" stroke-width="1.2" stroke-linejoin="round" opacity="0.7"/><path d="M173.0,171.8 L114.4,205.6 L114.4,209.8 L173.0,176.0 Z" fill="none" stroke="#7d7d86" stroke-width="1.2" stroke-linejoin="round" opacity="0.7"/><path d="M182.0,143.2 L276.6,197.8 L218.0,231.6 L123.4,177.0 Z" fill="none" stroke="#7d7d86" stroke-width="1.2" stroke-linejoin="round"/><path d="M276.6,197.8 L276.6,202.0 L218.0,235.8 L218.0,231.6 Z" fill="none" stroke="#7d7d86" stroke-width="1.2" stroke-linejoin="round"/><path d="M182.0,143.2 L123.4,177.0 L123.4,181.2 L182.0,147.4 Z" fill="none" stroke="#7d7d86" stroke-width="1.2" stroke-linejoin="round"/><path d="M191.0,112.3 L290.1,169.5 L229.3,204.6 L130.2,147.4 Z" fill="none" stroke="#ececee" stroke-width="1.2" stroke-linejoin="round"/><path d="M290.1,169.5 L290.1,174.7 L229.3,209.8 L229.3,204.6 Z" fill="none" stroke="#ececee" stroke-width="1.2" stroke-linejoin="round"/><path d="M191.0,112.3 L130.2,147.4 L130.2,152.6 L191.0,117.5 Z" fill="none" stroke="#ececee" stroke-width="1.2" stroke-linejoin="round"/><line x1="191.0" y1="112.3" x2="290.1" y2="169.5" stroke="#CCFF00" stroke-width="2" stroke-linecap="round"/><text x="210" y="248" text-anchor="middle" fill="#7d7d86" font-family="DM Mono, ui-monospace, monospace" font-size="11" letter-spacing="1.8">1 CHANGE READY</text></svg>
+            <figure class="benefit-visual bv-ship" aria-label="A customer request moves through a code change into an approved release">
+              <div class="bv-buildrail">
+                <div class="bv-work"><span class="bv-corner"></span><small>REQUEST</small><strong>Add usage limits</strong><div class="bv-request-meta"><span class="bv-dot"></span> Ready to build</div></div>
+                <div class="bv-track"><i></i><i></i><i></i></div>
+                <div class="bv-work bv-pr"><span class="bv-corner"></span><small>CHANGE / #128</small><strong>Workspace limits</strong><div class="bv-request-meta"><span class="bv-up">+42</span><span class="bv-del">−8</span><span class="bv-check">✓</span></div></div>
+                <div class="bv-track lit"><i></i><i></i><i></i></div>
+                <div class="bv-release"><div class="bv-release-mark"><span></span></div><small>PRODUCTION</small><strong>v2.8.2</strong><span class="bv-live"><i></i> Released</span></div>
+              </div>
+              <div class="bv-axis"><span>Idea</span><span>Live software</span></div>
+            </figure>
           </li>
           <li class="benefit">
             <span class="fig">[2.0]</span>
-            <div>
-              <h3>Resolve bugs sooner.</h3>
-              <p>Fix investigates the failure, finds the cause, and writes the patch.</p>
+            <div class="benefit-copy">
+              <h3>Fix bugs before they cost you customers.</h3>
+              <p>Resolve failures sooner, with an agent that traces the cause, prepares a fix and verifies it before release.</p>
             </div>
-                        <svg class="figmark" viewBox="0 0 420 260" aria-hidden="true"><path d="M201.0,67.9 L249.4,95.9 L193.1,128.4 L144.7,100.4 Z" fill="none" stroke="#ececee" stroke-width="1.2" stroke-linejoin="round"/><path d="M249.4,95.9 L249.4,100.0 L193.1,132.5 L193.1,128.4 Z" fill="none" stroke="#ececee" stroke-width="1.2" stroke-linejoin="round"/><path d="M201.0,67.9 L144.7,100.4 L144.7,104.6 L201.0,72.1 Z" fill="none" stroke="#ececee" stroke-width="1.2" stroke-linejoin="round"/><path d="M262.9,103.7 L311.3,131.6 L255.0,164.1 L206.6,136.2 Z" fill="none" stroke="#ececee" stroke-width="1.2" stroke-linejoin="round"/><path d="M311.3,131.6 L311.3,135.8 L255.0,168.3 L255.0,164.1 Z" fill="none" stroke="#ececee" stroke-width="1.2" stroke-linejoin="round"/><path d="M262.9,103.7 L206.6,136.2 L206.6,140.3 L262.9,107.8 Z" fill="none" stroke="#ececee" stroke-width="1.2" stroke-linejoin="round"/><line x1="225.8" y1="118.9" x2="225.8" y2="152.7" stroke="#7d7d86" stroke-width="1.2" stroke-linecap="round" stroke-dasharray="2.5 3.5"/><path d="M201.0,127.2 L295.6,181.8 L247.2,209.8 L152.6,155.2 Z" fill="none" stroke="#ececee" stroke-width="1.2" stroke-linejoin="round"/><path d="M295.6,181.8 L295.6,186.5 L247.2,214.5 L247.2,209.8 Z" fill="none" stroke="#ececee" stroke-width="1.2" stroke-linejoin="round"/><path d="M201.0,127.2 L152.6,155.2 L152.6,159.9 L201.0,131.9 Z" fill="none" stroke="#ececee" stroke-width="1.2" stroke-linejoin="round"/><circle cx="224.6" cy="168.2" r="3.5" fill="#CCFF00"/><text x="210" y="248" text-anchor="middle" fill="#7d7d86" font-family="DM Mono, ui-monospace, monospace" font-size="11" letter-spacing="1.8">PATCH APPLIED</text></svg>
+            <figure class="benefit-visual bv-fix" aria-label="A failing webhook test is traced to retry logic and corrected">
+              <div class="bv-trace">
+                <div class="bv-trace-label"><span class="bv-del">×</span> Failing test <code>retry.test.ts</code></div>
+                <div class="bv-trace-line"><span>01</span><code>deliver(event)</code><i></i></div>
+                <div class="bv-trace-line"><span>02</span><code>retry(event)</code><i></i></div>
+                <div class="bv-trace-line error"><span>03</span><code>duplicate delivery</code><b>×</b></div>
+                <div class="bv-trace-note"><i></i><span>Cause found in retry logic</span></div>
+              </div>
+              <div class="bv-fix-arrow"><span></span><b>→</b></div>
+              <div class="bv-test">
+                <div class="bv-trace-label"><span class="bv-check">✓</span> Patch verified</div>
+                <div class="bv-diff-code"><span class="bv-del">− send(event)</span><span class="bv-up">+ sendOnce(event)</span></div>
+                <div class="bv-test-result"><span class="bv-check">✓</span><span>Duplicate delivery</span><code>PASS</code></div>
+                <div class="bv-test-result"><span class="bv-check">✓</span><span>Retry handling</span><code>PASS</code></div>
+              </div>
+            </figure>
           </li>
           <li class="benefit">
             <span class="fig">[3.0]</span>
-            <div>
-              <h3>Reduce manual engineering work.</h3>
-              <p>Build, review, test, deploy, and release run in one place instead of five tools.</p>
+            <div class="benefit-copy">
+              <h3>Give engineers their time back.</h3>
+              <p>Hand off routine coding, tests and release notes so your team can tackle the work that needs their expertise.</p>
             </div>
-                        <svg class="figmark" viewBox="0 0 420 260" aria-hidden="true"><path d="M66.4,127.5 L89.4,140.8 L66.4,154.1 L43.3,140.8 Z" fill="none" stroke="#7d7d86" stroke-width="1.2" stroke-linejoin="round" opacity="0.35"/><path d="M89.4,140.8 L89.4,160.4 L66.4,173.7 L66.4,154.1 Z" fill="none" stroke="#7d7d86" stroke-width="1.2" stroke-linejoin="round" opacity="0.35"/><path d="M66.4,127.5 L43.3,140.8 L43.3,160.4 L66.4,147.1 Z" fill="none" stroke="#7d7d86" stroke-width="1.2" stroke-linejoin="round" opacity="0.35"/><path d="M94.2,139.4 L117.3,152.7 L94.2,166.0 L71.2,152.7 Z" fill="none" stroke="#7d7d86" stroke-width="1.2" stroke-linejoin="round" opacity="0.47"/><path d="M117.3,152.7 L117.3,172.3 L94.2,185.6 L94.2,166.0 Z" fill="none" stroke="#7d7d86" stroke-width="1.2" stroke-linejoin="round" opacity="0.47"/><path d="M94.2,139.4 L71.2,152.7 L71.2,172.3 L94.2,159.0 Z" fill="none" stroke="#7d7d86" stroke-width="1.2" stroke-linejoin="round" opacity="0.47"/><path d="M122.1,151.3 L145.2,164.6 L122.1,177.9 L99.1,164.6 Z" fill="none" stroke="#7d7d86" stroke-width="1.2" stroke-linejoin="round" opacity="0.59"/><path d="M145.2,164.6 L145.2,184.2 L122.1,197.5 L122.1,177.9 Z" fill="none" stroke="#7d7d86" stroke-width="1.2" stroke-linejoin="round" opacity="0.59"/><path d="M122.1,151.3 L99.1,164.6 L99.1,184.2 L122.1,170.9 Z" fill="none" stroke="#7d7d86" stroke-width="1.2" stroke-linejoin="round" opacity="0.59"/><path d="M150.0,163.2 L173.1,176.5 L150.0,189.8 L127.0,176.5 Z" fill="none" stroke="#7d7d86" stroke-width="1.2" stroke-linejoin="round" opacity="0.71"/><path d="M173.1,176.5 L173.1,196.1 L150.0,209.4 L150.0,189.8 Z" fill="none" stroke="#7d7d86" stroke-width="1.2" stroke-linejoin="round" opacity="0.71"/><path d="M150.0,163.2 L127.0,176.5 L127.0,196.1 L150.0,182.8 Z" fill="none" stroke="#7d7d86" stroke-width="1.2" stroke-linejoin="round" opacity="0.71"/><path d="M177.9,175.1 L200.9,188.4 L177.9,201.7 L154.9,188.4 Z" fill="#fff" stroke="#ececee" stroke-width="1.2" stroke-linejoin="round"/><path d="M200.9,188.4 L200.9,208.0 L177.9,221.3 L177.9,201.7 Z" fill="none" stroke="#ececee" stroke-width="1.2" stroke-linejoin="round"/><path d="M177.9,175.1 L154.9,188.4 L154.9,208.0 L177.9,194.7 Z" fill="none" stroke="#ececee" stroke-width="1.2" stroke-linejoin="round"/><text x="210" y="248" text-anchor="middle" fill="#7d7d86" font-family="DM Mono, ui-monospace, monospace" font-size="11" letter-spacing="1.8">ONE PLACE</text></svg>
+            <figure class="benefit-visual bv-time" aria-label="Three routine engineering tasks are delegated to agents">
+              <div class="bv-queue-label"><span>TEAM</span><span>DELEGATED TO AGENTS</span></div>
+              <div class="bv-queue">
+                <div class="bv-queue-origin"><span class="bv-person"><i></i><i></i></span><span>Developer</span><small>3 tasks</small></div>
+                <div class="bv-branches"><i></i><i></i><i></i></div>
+                <div class="bv-agentlist">
+                  <div><span class="bv-bot"><i></i><i></i></span><span><b>Build agent</b><small>Add quota check</small></span><span class="bv-check">✓</span></div>
+                  <div><span class="bv-bot"><i></i><i></i></span><span><b>Test agent</b><small>Cover retry edge case</small></span><span class="bv-check">✓</span></div>
+                  <div><span class="bv-bot"><i></i><i></i></span><span><b>Release agent</b><small>Draft release notes</small></span><span class="bv-check">✓</span></div>
+                </div>
+              </div>
+            </figure>
           </li>
           <li class="benefit">
             <span class="fig">[4.0]</span>
-            <div>
-              <h3>Maintain code quality and control.</h3>
-              <p>You review the diff. Nothing reaches production without a human approval.</p>
+            <div class="benefit-copy">
+              <h3>Keep the final say on every release.</h3>
+              <p>Review exactly what changed and decide when it goes live. Agents move the work forward, but your team stays in control.</p>
             </div>
-                        <svg class="figmark" viewBox="0 0 420 260" aria-hidden="true"><path d="M173.0,153.2 L216.6,178.4 L166.7,207.2 L123.1,182.0 Z" fill="none" stroke="#ececee" stroke-width="1.2" stroke-linejoin="round"/><path d="M216.6,178.4 L216.6,182.2 L166.7,211.0 L166.7,207.2 Z" fill="none" stroke="#ececee" stroke-width="1.2" stroke-linejoin="round"/><path d="M173.0,153.2 L123.1,182.0 L123.1,185.8 L173.0,157.0 Z" fill="none" stroke="#ececee" stroke-width="1.2" stroke-linejoin="round"/><path d="M253.0,114.4 L258.8,117.8 L253.0,121.1 L247.2,117.8 Z" fill="none" stroke="#ececee" stroke-width="1.2" stroke-linejoin="round"/><path d="M258.8,117.8 L258.8,182.6 L253.0,185.9 L253.0,121.1 Z" fill="none" stroke="#ececee" stroke-width="1.2" stroke-linejoin="round"/><path d="M253.0,114.4 L247.2,117.8 L247.2,182.6 L253.0,179.2 Z" fill="none" stroke="#ececee" stroke-width="1.2" stroke-linejoin="round"/><path d="M182.3,155.2 L188.2,158.6 L182.3,161.9 L176.5,158.6 Z" fill="none" stroke="#ececee" stroke-width="1.2" stroke-linejoin="round"/><path d="M188.2,158.6 L188.2,223.4 L182.3,226.7 L182.3,161.9 Z" fill="none" stroke="#ececee" stroke-width="1.2" stroke-linejoin="round"/><path d="M182.3,155.2 L176.5,158.6 L176.5,223.4 L182.3,220.0 Z" fill="none" stroke="#ececee" stroke-width="1.2" stroke-linejoin="round"/><path d="M250.9,111.8 L263.0,118.7 L183.0,164.9 L170.9,158.0 Z" fill="#CCFF00" stroke="#ececee" stroke-width="1.2" stroke-linejoin="round"/><path d="M263.0,118.7 L263.0,122.6 L183.0,168.8 L183.0,164.9 Z" fill="none" stroke="#ececee" stroke-width="1.2" stroke-linejoin="round"/><path d="M250.9,111.8 L170.9,158.0 L170.9,161.8 L250.9,115.6 Z" fill="none" stroke="#ececee" stroke-width="1.2" stroke-linejoin="round"/><text x="210" y="248" text-anchor="middle" fill="#7d7d86" font-family="DM Mono, ui-monospace, monospace" font-size="11" letter-spacing="1.8">AWAITING YOU</text></svg>
-          </li>
-          <li class="benefit">
-            <span class="fig">[5.0]</span>
-            <div>
-              <h3>Reduce engineering costs.</h3>
-              <p>Specialized agents cover the work of a larger team, without adding headcount.</p>
-            </div>
-                        <svg class="figmark" viewBox="0 0 420 260" aria-hidden="true"><path d="M204.8,201.2 L225.5,213.1 L204.8,225.0 L184.2,213.1 Z" fill="none" stroke="#7d7d86" stroke-width="1.2" stroke-linejoin="round" opacity="0.28"/><path d="M225.5,213.1 L225.5,236.9 L204.8,248.8 L204.8,225.0 Z" fill="none" stroke="#7d7d86" stroke-width="1.2" stroke-linejoin="round" opacity="0.28"/><path d="M204.8,201.2 L184.2,213.1 L184.2,236.9 L204.8,225.0 Z" fill="none" stroke="#7d7d86" stroke-width="1.2" stroke-linejoin="round" opacity="0.28"/><path d="M203.6,172.5 L227.9,186.5 L203.6,200.5 L179.4,186.5 Z" fill="none" stroke="#7d7d86" stroke-width="1.2" stroke-linejoin="round" opacity="0.5"/><path d="M227.9,186.5 L227.9,214.5 L203.6,228.5 L203.6,200.5 Z" fill="none" stroke="#7d7d86" stroke-width="1.2" stroke-linejoin="round" opacity="0.5"/><path d="M203.6,172.5 L179.4,186.5 L179.4,214.5 L203.6,200.5 Z" fill="none" stroke="#7d7d86" stroke-width="1.2" stroke-linejoin="round" opacity="0.5"/><path d="M202.4,142.4 L230.3,158.5 L202.4,174.6 L174.5,158.5 Z" fill="none" stroke="#7d7d86" stroke-width="1.2" stroke-linejoin="round" opacity="0.75"/><path d="M230.3,158.5 L230.3,190.7 L202.4,206.8 L202.4,174.6 Z" fill="none" stroke="#7d7d86" stroke-width="1.2" stroke-linejoin="round" opacity="0.75"/><path d="M202.4,142.4 L174.5,158.5 L174.5,190.7 L202.4,174.6 Z" fill="none" stroke="#7d7d86" stroke-width="1.2" stroke-linejoin="round" opacity="0.75"/><path d="M201.2,106.7 L236.4,127.0 L201.2,147.3 L166.1,127.0 Z" fill="#CCFF00" stroke="#ececee" stroke-width="1.2" stroke-linejoin="round"/><path d="M236.4,127.0 L236.4,169.0 L201.2,189.3 L201.2,147.3 Z" fill="none" stroke="#ececee" stroke-width="1.2" stroke-linejoin="round"/><path d="M201.2,106.7 L166.1,127.0 L166.1,169.0 L201.2,148.7 Z" fill="none" stroke="#ececee" stroke-width="1.2" stroke-linejoin="round"/><text x="210" y="248" text-anchor="middle" fill="#7d7d86" font-family="DM Mono, ui-monospace, monospace" font-size="11" letter-spacing="1.8">1 RUN</text></svg>
-          </li>
-          <li class="benefit">
-            <span class="fig">[6.0]</span>
-            <div>
-              <h3>Spend more time growing the business.</h3>
-              <p>Less time scattered across tools. More time on the company itself.</p>
-            </div>
-                        <svg class="figmark" viewBox="0 0 420 260" aria-hidden="true"><path d="M195.5,150.6 L324.3,225.0 L249.5,268.2 L120.6,193.8 Z" fill="none" stroke="#7d7d86" stroke-width="1.2" stroke-linejoin="round" opacity="0.8"/><path d="M324.3,225.0 L324.3,228.4 L249.5,271.6 L249.5,268.2 Z" fill="none" stroke="#7d7d86" stroke-width="1.2" stroke-linejoin="round" opacity="0.8"/><path d="M195.5,150.6 L120.6,193.8 L120.6,197.2 L195.5,154.0 Z" fill="none" stroke="#7d7d86" stroke-width="1.2" stroke-linejoin="round" opacity="0.8"/><path d="M226.6,143.4 L231.2,146.1 L226.6,148.7 L222.1,146.1 Z" fill="none" stroke="#ececee" stroke-width="1.2" stroke-linejoin="round"/><path d="M231.2,146.1 L231.2,201.3 L226.6,203.9 L226.6,148.7 Z" fill="none" stroke="#ececee" stroke-width="1.2" stroke-linejoin="round"/><path d="M226.6,143.4 L222.1,146.1 L222.1,201.3 L226.6,198.6 Z" fill="none" stroke="#ececee" stroke-width="1.2" stroke-linejoin="round"/><path d="M225.6,127.2 L256.8,145.2 L228.7,161.4 L197.5,143.4 Z" fill="#fff" stroke="#ececee" stroke-width="1.2" stroke-linejoin="round"/><path d="M256.8,145.2 L256.8,148.6 L228.7,164.8 L228.7,161.4 Z" fill="none" stroke="#ececee" stroke-width="1.2" stroke-linejoin="round"/><path d="M225.6,127.2 L197.5,143.4 L197.5,146.8 L225.6,130.6 Z" fill="none" stroke="#ececee" stroke-width="1.2" stroke-linejoin="round"/><circle cx="227.7" cy="143.8" r="3" fill="#CCFF00"/><text x="210" y="248" text-anchor="middle" fill="#7d7d86" font-family="DM Mono, ui-monospace, monospace" font-size="11" letter-spacing="1.8">SHIPPED</text></svg>
+            <figure class="benefit-visual bv-control" aria-label="A code review is approved by a human before the change can be deployed">
+              <div class="bv-review">
+                <div class="bv-review-top"><span>resources.ts</span><span><b class="bv-up">+4</b> <b class="bv-del">−1</b></span></div>
+                <div class="bv-review-code"><span><small>24</small> <em>const</em> usage = <em>await</em> quota(id)</span><span class="removed"><small>25</small> − <em>return</em> create(input)</span><span class="added"><small>25</small> + <em>if</em> (usage &gt;= limit)</span><span class="added"><small>26</small> + &nbsp; <em>return</em> error(403)</span><span><small>27</small> &nbsp; <em>return</em> create(input)</span></div>
+                <div class="bv-checkline"><span class="bv-check">✓</span> All checks passed<span>Ready for review</span></div>
+              </div>
+              <div class="bv-review-author"><div class="bv-human"><span class="bv-person"><i></i><i></i></span><div><strong>Team approval</strong><small>Required before deploy</small></div></div><div class="bv-approval"><span class="bv-check">✓</span> Approved</div></div>
+            </figure>
           </li>
         </ol>
       </section>
