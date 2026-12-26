@@ -16,7 +16,7 @@
     />
     <style>
       :root {
-        --a: #c084fc;
+        --a: #ccff00;
         --ink: #f3f1f4;
         --sub: #b0b0b7;
         --mute: #85858d;
@@ -305,77 +305,6 @@
         height: 100%;
         border: 0;
       }
-      .lab {
-        position: fixed;
-        z-index: 50;
-        top: 50%;
-        right: 0;
-        display: flex;
-        align-items: stretch;
-        transform: translateY(-50%);
-        font-family: var(--mono);
-      }
-      .lab-tab {
-        width: 34px;
-        border: 1px solid #ffffff24;
-        border-right: 0;
-        border-radius: 8px 0 0 8px;
-        background: #0c0c0e;
-        color: #fff;
-        writing-mode: vertical-rl;
-        font: 11px var(--mono);
-        letter-spacing: 0.14em;
-        text-transform: uppercase;
-        padding: 16px 0;
-      }
-      .lab-panel {
-        display: none;
-        width: 292px;
-        max-height: 78vh;
-        overflow: auto;
-        padding: 14px;
-        background: #0c0c0e;
-        border: 1px solid #ffffff24;
-        border-right: 0;
-      }
-      .lab.open .lab-panel {
-        display: block;
-      }
-      .lab-panel p {
-        margin: 0 0 10px;
-        color: #fff;
-        font-size: 11px;
-        letter-spacing: 0.12em;
-        text-transform: uppercase;
-      }
-      .lab-grid {
-        display: grid;
-        grid-template-columns: 1fr 1fr;
-        gap: 6px;
-      }
-      .lab-grid button {
-        display: flex;
-        align-items: center;
-        gap: 8px;
-        height: 32px;
-        padding: 0 8px;
-        border: 1px solid transparent;
-        border-radius: 6px;
-        background: #ffffff08;
-        color: #e8e8ec;
-        font: 11px var(--mono);
-        text-align: left;
-      }
-      .lab-grid button.on {
-        border-color: #fff;
-      }
-      .lab-grid i {
-        width: 14px;
-        height: 14px;
-        border-radius: 50%;
-        flex: none;
-        box-shadow: 0 0 10px currentColor;
-      }
       details {
         display: none;
       }
@@ -506,26 +435,6 @@
         <div class="stage"><iframe src="app.html" title="ReFrame workspace"></iframe></div>
       </div>
     </main>
-    <aside class="lab" id="lab">
-      <div class="lab-panel">
-        <p>Night accents</p>
-        <div class="lab-grid">
-          <button type="button" data-a="#CCFF00"><i style="background:#CCFF00;color:#CCFF00"></i>Lime</button>
-          <button type="button" data-a="#FF1E3A"><i style="background:#FF1E3A;color:#FF1E3A"></i>Red</button>
-          <button type="button" data-a="#FF5A12"><i style="background:#FF5A12;color:#FF5A12"></i>Orange</button>
-          <button type="button" data-a="#FF1AD4"><i style="background:#FF1AD4;color:#FF1AD4"></i>Magenta</button>
-          <button type="button" data-a="#FF4B8A"><i style="background:#FF4B8A;color:#FF4B8A"></i>Pink</button>
-          <button type="button" data-a="#C23BFF"><i style="background:#C23BFF;color:#C23BFF"></i>Violet</button>
-          <button type="button" data-a="#6A4DFF"><i style="background:#6A4DFF;color:#6A4DFF"></i>Indigo</button>
-          <button type="button" data-a="#2F6CFF"><i style="background:#2F6CFF;color:#2F6CFF"></i>Blue</button>
-          <button type="button" data-a="#00A6FF"><i style="background:#00A6FF;color:#00A6FF"></i>Azure</button>
-          <button type="button" data-a="#00E8FF"><i style="background:#00E8FF;color:#00E8FF"></i>Cyan</button>
-          <button type="button" data-a="#00FFC2"><i style="background:#00FFC2;color:#00FFC2"></i>Aqua</button>
-          <button type="button" class="on" data-a="#C084FC"><i style="background:#C084FC;color:#C084FC"></i>Current</button>
-        </div>
-      </div>
-      <button class="lab-tab" type="button">Accent</button>
-    </aside>
     <script>
       const stage = document.querySelector(".stage"),
         app = stage.firstElementChild;
@@ -557,20 +466,6 @@
         l.addEventListener("focus", on);
       });
       nav.addEventListener("mouseleave", () => (g.style.opacity = 0));
-      const lab = document.querySelector("#lab");
-      const paint = (hex) => {
-        document.documentElement.style.setProperty("--a", hex);
-        try {
-          app.contentDocument.documentElement.style.setProperty("--accent", hex);
-        } catch (e) {}
-        lab.querySelectorAll("[data-a]").forEach((b) => b.classList.toggle("on", b.dataset.a === hex));
-      };
-      lab.querySelector(".lab-tab").addEventListener("click", () => lab.classList.toggle("open"));
-      lab.querySelectorAll("[data-a]").forEach((b) => b.addEventListener("click", () => paint(b.dataset.a)));
-      app.addEventListener("load", () => {
-        const hex = document.documentElement.style.getPropertyValue("--a");
-        if (hex) paint(hex.trim());
-      });
     </script>
   </body>
 </html>
