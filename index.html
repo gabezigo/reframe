@@ -403,7 +403,7 @@
       }
       .benefit {
         display: grid;
-        grid-template-columns: 72px minmax(0, 1fr) 300px;
+        grid-template-columns: 72px minmax(0, 1fr) 380px;
         align-items: center;
         column-gap: 24px;
         padding: 22px var(--x);
@@ -433,117 +433,10 @@
         line-height: 1.45;
         text-wrap: balance;
       }
-      .plate {
-        height: 108px;
-        border: 1px solid #ffffff1c;
-        color: #ececee;
-        font: 12px/1 var(--mono);
-        overflow: hidden;
-      }
-      .plate header,
-      .plate footer {
-        display: flex;
-        align-items: center;
-        height: 28px;
-        padding: 0 10px;
-        color: var(--mute);
-      }
-      .plate header {
-        border-bottom: 1px solid #ffffff14;
-      }
-      .plate footer {
-        border-top: 1px solid #ffffff14;
-        color: #fff;
-      }
-      .diff {
-        display: grid;
-        grid-template-columns: 28px 1fr;
-        align-items: center;
-        height: 26px;
-        color: #d8d8dc;
-      }
-      .diff + .diff {
-        border-top: 1px solid #ffffff0e;
-      }
-      .diff i {
-        display: grid;
-        place-items: center;
-        height: 100%;
-        color: var(--mute);
-        font-style: normal;
-        border-right: 1px solid #ffffff12;
-      }
-      .diff b {
-        padding-left: 10px;
-        font-weight: 400;
-      }
-      .diff.add i {
-        color: var(--a);
-      }
-      .diff s {
-        color: var(--mute);
-        text-decoration-thickness: 1px;
-      }
-      .rail {
-        display: flex;
-        flex-direction: column;
-        justify-content: center;
-        gap: 12px;
-        padding: 0 14px;
-      }
-      .nodes {
-        display: grid;
-        grid-template-columns: repeat(5, 1fr);
-        align-items: center;
-        height: 10px;
-        background: linear-gradient(#ffffff22, #ffffff22) center / 100% 1px no-repeat;
-      }
-      .nodes i {
-        width: 9px;
-        height: 9px;
-        justify-self: center;
-        background: #000;
-        border: 1px solid #ffffff55;
-      }
-      .nodes i.on {
-        background: #fff;
-        border-color: #fff;
-      }
-      .names {
-        display: grid;
-        grid-template-columns: repeat(5, 1fr);
-        color: var(--mute);
-        font-size: 10px;
-        letter-spacing: 0.04em;
-        text-align: center;
-      }
-      .names span:last-child {
-        color: #fff;
-      }
-      .count,
-      .ship {
-        display: flex;
-        align-items: center;
-        gap: 14px;
-        padding: 0 16px;
-      }
-      .count b,
-      .ship b {
-        font-weight: 400;
-        font-size: 28px;
-        letter-spacing: -0.04em;
-        color: #fff;
-      }
-      .count span,
-      .ship span {
-        color: var(--mute);
-        line-height: 1.45;
-      }
-      .cursor {
-        width: 8px;
-        height: 16px;
-        margin-left: auto;
-        background: #fff;
+      .figmark {
+        display: block;
+        width: 100%;
+        height: auto;
       }
       details {
         display: none;
@@ -637,9 +530,9 @@
           row-gap: 10px;
           padding: 20px var(--x);
         }
-        .plate {
+        .figmark {
           grid-column: 2;
-          width: 100%;
+          width: min(100%, 380px);
         }
         .trust ul {
           grid-template-columns: repeat(2, minmax(0, 1fr));
@@ -788,12 +681,7 @@
               <h3>Ship features faster.</h3>
               <p>Tell ReFrame what to build. An agent writes the change. You approve the release.</p>
             </div>
-            <div class="plate" aria-hidden="true">
-              <header>invoice.ts</header>
-              <div class="diff add"><i>+</i><b>total due</b></div>
-              <div class="diff"><i>−</i><b><s>open balance</s></b></div>
-              <div class="diff"><i>&nbsp;</i><b>export total()</b></div>
-            </div>
+                        <svg class="figmark" viewBox="0 0 420 260" aria-hidden="true"><path d="M173.0,171.8 L267.5,226.4 L209.0,260.2 L114.4,205.6 Z" fill="none" stroke="#7d7d86" stroke-width="1.2" stroke-linejoin="round" opacity="0.7"/><path d="M267.5,226.4 L267.5,230.6 L209.0,264.4 L209.0,260.2 Z" fill="none" stroke="#7d7d86" stroke-width="1.2" stroke-linejoin="round" opacity="0.7"/><path d="M173.0,171.8 L114.4,205.6 L114.4,209.8 L173.0,176.0 Z" fill="none" stroke="#7d7d86" stroke-width="1.2" stroke-linejoin="round" opacity="0.7"/><path d="M182.0,143.2 L276.6,197.8 L218.0,231.6 L123.4,177.0 Z" fill="none" stroke="#7d7d86" stroke-width="1.2" stroke-linejoin="round"/><path d="M276.6,197.8 L276.6,202.0 L218.0,235.8 L218.0,231.6 Z" fill="none" stroke="#7d7d86" stroke-width="1.2" stroke-linejoin="round"/><path d="M182.0,143.2 L123.4,177.0 L123.4,181.2 L182.0,147.4 Z" fill="none" stroke="#7d7d86" stroke-width="1.2" stroke-linejoin="round"/><path d="M191.0,112.3 L290.1,169.5 L229.3,204.6 L130.2,147.4 Z" fill="none" stroke="#ececee" stroke-width="1.2" stroke-linejoin="round"/><path d="M290.1,169.5 L290.1,174.7 L229.3,209.8 L229.3,204.6 Z" fill="none" stroke="#ececee" stroke-width="1.2" stroke-linejoin="round"/><path d="M191.0,112.3 L130.2,147.4 L130.2,152.6 L191.0,117.5 Z" fill="none" stroke="#ececee" stroke-width="1.2" stroke-linejoin="round"/><line x1="191.0" y1="112.3" x2="290.1" y2="169.5" stroke="#CCFF00" stroke-width="2" stroke-linecap="round"/><text x="210" y="248" text-anchor="middle" fill="#7d7d86" font-family="DM Mono, ui-monospace, monospace" font-size="11" letter-spacing="1.8">1 CHANGE READY</text></svg>
           </li>
           <li class="benefit">
             <span class="fig">[2.0]</span>
@@ -801,12 +689,7 @@
               <h3>Resolve bugs sooner.</h3>
               <p>Fix investigates the failure, finds the cause, and writes the patch.</p>
             </div>
-            <div class="plate" aria-hidden="true">
-              <header>checkout.ts</header>
-              <div class="diff"><i>×</i><b><s>pay timed out</s></b></div>
-              <div class="diff"><i>✓</i><b>42 passed</b></div>
-              <div class="diff"><i>&nbsp;</i><b>patch written</b></div>
-            </div>
+                        <svg class="figmark" viewBox="0 0 420 260" aria-hidden="true"><path d="M201.0,67.9 L249.4,95.9 L193.1,128.4 L144.7,100.4 Z" fill="none" stroke="#ececee" stroke-width="1.2" stroke-linejoin="round"/><path d="M249.4,95.9 L249.4,100.0 L193.1,132.5 L193.1,128.4 Z" fill="none" stroke="#ececee" stroke-width="1.2" stroke-linejoin="round"/><path d="M201.0,67.9 L144.7,100.4 L144.7,104.6 L201.0,72.1 Z" fill="none" stroke="#ececee" stroke-width="1.2" stroke-linejoin="round"/><path d="M262.9,103.7 L311.3,131.6 L255.0,164.1 L206.6,136.2 Z" fill="none" stroke="#ececee" stroke-width="1.2" stroke-linejoin="round"/><path d="M311.3,131.6 L311.3,135.8 L255.0,168.3 L255.0,164.1 Z" fill="none" stroke="#ececee" stroke-width="1.2" stroke-linejoin="round"/><path d="M262.9,103.7 L206.6,136.2 L206.6,140.3 L262.9,107.8 Z" fill="none" stroke="#ececee" stroke-width="1.2" stroke-linejoin="round"/><line x1="225.8" y1="118.9" x2="225.8" y2="152.7" stroke="#7d7d86" stroke-width="1.2" stroke-linecap="round" stroke-dasharray="2.5 3.5"/><path d="M201.0,127.2 L295.6,181.8 L247.2,209.8 L152.6,155.2 Z" fill="none" stroke="#ececee" stroke-width="1.2" stroke-linejoin="round"/><path d="M295.6,181.8 L295.6,186.5 L247.2,214.5 L247.2,209.8 Z" fill="none" stroke="#ececee" stroke-width="1.2" stroke-linejoin="round"/><path d="M201.0,127.2 L152.6,155.2 L152.6,159.9 L201.0,131.9 Z" fill="none" stroke="#ececee" stroke-width="1.2" stroke-linejoin="round"/><circle cx="224.6" cy="168.2" r="3.5" fill="#CCFF00"/><text x="210" y="248" text-anchor="middle" fill="#7d7d86" font-family="DM Mono, ui-monospace, monospace" font-size="11" letter-spacing="1.8">PATCH APPLIED</text></svg>
           </li>
           <li class="benefit">
             <span class="fig">[3.0]</span>
@@ -814,10 +697,7 @@
               <h3>Reduce manual engineering work.</h3>
               <p>Build, review, test, deploy, and release run in one place instead of five tools.</p>
             </div>
-            <div class="plate rail" aria-hidden="true">
-              <div class="nodes"><i></i><i></i><i></i><i></i><i class="on"></i></div>
-              <div class="names"><span>build</span><span>review</span><span>test</span><span>deploy</span><span>release</span></div>
-            </div>
+                        <svg class="figmark" viewBox="0 0 420 260" aria-hidden="true"><path d="M66.4,127.5 L89.4,140.8 L66.4,154.1 L43.3,140.8 Z" fill="none" stroke="#7d7d86" stroke-width="1.2" stroke-linejoin="round" opacity="0.35"/><path d="M89.4,140.8 L89.4,160.4 L66.4,173.7 L66.4,154.1 Z" fill="none" stroke="#7d7d86" stroke-width="1.2" stroke-linejoin="round" opacity="0.35"/><path d="M66.4,127.5 L43.3,140.8 L43.3,160.4 L66.4,147.1 Z" fill="none" stroke="#7d7d86" stroke-width="1.2" stroke-linejoin="round" opacity="0.35"/><path d="M94.2,139.4 L117.3,152.7 L94.2,166.0 L71.2,152.7 Z" fill="none" stroke="#7d7d86" stroke-width="1.2" stroke-linejoin="round" opacity="0.47"/><path d="M117.3,152.7 L117.3,172.3 L94.2,185.6 L94.2,166.0 Z" fill="none" stroke="#7d7d86" stroke-width="1.2" stroke-linejoin="round" opacity="0.47"/><path d="M94.2,139.4 L71.2,152.7 L71.2,172.3 L94.2,159.0 Z" fill="none" stroke="#7d7d86" stroke-width="1.2" stroke-linejoin="round" opacity="0.47"/><path d="M122.1,151.3 L145.2,164.6 L122.1,177.9 L99.1,164.6 Z" fill="none" stroke="#7d7d86" stroke-width="1.2" stroke-linejoin="round" opacity="0.59"/><path d="M145.2,164.6 L145.2,184.2 L122.1,197.5 L122.1,177.9 Z" fill="none" stroke="#7d7d86" stroke-width="1.2" stroke-linejoin="round" opacity="0.59"/><path d="M122.1,151.3 L99.1,164.6 L99.1,184.2 L122.1,170.9 Z" fill="none" stroke="#7d7d86" stroke-width="1.2" stroke-linejoin="round" opacity="0.59"/><path d="M150.0,163.2 L173.1,176.5 L150.0,189.8 L127.0,176.5 Z" fill="none" stroke="#7d7d86" stroke-width="1.2" stroke-linejoin="round" opacity="0.71"/><path d="M173.1,176.5 L173.1,196.1 L150.0,209.4 L150.0,189.8 Z" fill="none" stroke="#7d7d86" stroke-width="1.2" stroke-linejoin="round" opacity="0.71"/><path d="M150.0,163.2 L127.0,176.5 L127.0,196.1 L150.0,182.8 Z" fill="none" stroke="#7d7d86" stroke-width="1.2" stroke-linejoin="round" opacity="0.71"/><path d="M177.9,175.1 L200.9,188.4 L177.9,201.7 L154.9,188.4 Z" fill="#fff" stroke="#ececee" stroke-width="1.2" stroke-linejoin="round"/><path d="M200.9,188.4 L200.9,208.0 L177.9,221.3 L177.9,201.7 Z" fill="none" stroke="#ececee" stroke-width="1.2" stroke-linejoin="round"/><path d="M177.9,175.1 L154.9,188.4 L154.9,208.0 L177.9,194.7 Z" fill="none" stroke="#ececee" stroke-width="1.2" stroke-linejoin="round"/><text x="210" y="248" text-anchor="middle" fill="#7d7d86" font-family="DM Mono, ui-monospace, monospace" font-size="11" letter-spacing="1.8">ONE PLACE</text></svg>
           </li>
           <li class="benefit">
             <span class="fig">[4.0]</span>
@@ -825,12 +705,7 @@
               <h3>Maintain code quality and control.</h3>
               <p>You review the diff. Nothing reaches production without a human approval.</p>
             </div>
-            <div class="plate" aria-hidden="true">
-              <header>diff</header>
-              <div class="diff add"><i>+</i><b>86</b></div>
-              <div class="diff"><i>−</i><b>4</b></div>
-              <footer>awaiting you</footer>
-            </div>
+                        <svg class="figmark" viewBox="0 0 420 260" aria-hidden="true"><path d="M173.0,153.2 L216.6,178.4 L166.7,207.2 L123.1,182.0 Z" fill="none" stroke="#ececee" stroke-width="1.2" stroke-linejoin="round"/><path d="M216.6,178.4 L216.6,182.2 L166.7,211.0 L166.7,207.2 Z" fill="none" stroke="#ececee" stroke-width="1.2" stroke-linejoin="round"/><path d="M173.0,153.2 L123.1,182.0 L123.1,185.8 L173.0,157.0 Z" fill="none" stroke="#ececee" stroke-width="1.2" stroke-linejoin="round"/><path d="M253.0,114.4 L258.8,117.8 L253.0,121.1 L247.2,117.8 Z" fill="none" stroke="#ececee" stroke-width="1.2" stroke-linejoin="round"/><path d="M258.8,117.8 L258.8,182.6 L253.0,185.9 L253.0,121.1 Z" fill="none" stroke="#ececee" stroke-width="1.2" stroke-linejoin="round"/><path d="M253.0,114.4 L247.2,117.8 L247.2,182.6 L253.0,179.2 Z" fill="none" stroke="#ececee" stroke-width="1.2" stroke-linejoin="round"/><path d="M182.3,155.2 L188.2,158.6 L182.3,161.9 L176.5,158.6 Z" fill="none" stroke="#ececee" stroke-width="1.2" stroke-linejoin="round"/><path d="M188.2,158.6 L188.2,223.4 L182.3,226.7 L182.3,161.9 Z" fill="none" stroke="#ececee" stroke-width="1.2" stroke-linejoin="round"/><path d="M182.3,155.2 L176.5,158.6 L176.5,223.4 L182.3,220.0 Z" fill="none" stroke="#ececee" stroke-width="1.2" stroke-linejoin="round"/><path d="M250.9,111.8 L263.0,118.7 L183.0,164.9 L170.9,158.0 Z" fill="#CCFF00" stroke="#ececee" stroke-width="1.2" stroke-linejoin="round"/><path d="M263.0,118.7 L263.0,122.6 L183.0,168.8 L183.0,164.9 Z" fill="none" stroke="#ececee" stroke-width="1.2" stroke-linejoin="round"/><path d="M250.9,111.8 L170.9,158.0 L170.9,161.8 L250.9,115.6 Z" fill="none" stroke="#ececee" stroke-width="1.2" stroke-linejoin="round"/><text x="210" y="248" text-anchor="middle" fill="#7d7d86" font-family="DM Mono, ui-monospace, monospace" font-size="11" letter-spacing="1.8">AWAITING YOU</text></svg>
           </li>
           <li class="benefit">
             <span class="fig">[5.0]</span>
@@ -838,10 +713,7 @@
               <h3>Reduce engineering costs.</h3>
               <p>Specialized agents cover the work of a larger team, without adding headcount.</p>
             </div>
-            <div class="plate count" aria-hidden="true">
-              <b>01</b>
-              <span>agent run<br />no new headcount</span>
-            </div>
+                        <svg class="figmark" viewBox="0 0 420 260" aria-hidden="true"><path d="M204.8,201.2 L225.5,213.1 L204.8,225.0 L184.2,213.1 Z" fill="none" stroke="#7d7d86" stroke-width="1.2" stroke-linejoin="round" opacity="0.28"/><path d="M225.5,213.1 L225.5,236.9 L204.8,248.8 L204.8,225.0 Z" fill="none" stroke="#7d7d86" stroke-width="1.2" stroke-linejoin="round" opacity="0.28"/><path d="M204.8,201.2 L184.2,213.1 L184.2,236.9 L204.8,225.0 Z" fill="none" stroke="#7d7d86" stroke-width="1.2" stroke-linejoin="round" opacity="0.28"/><path d="M203.6,172.5 L227.9,186.5 L203.6,200.5 L179.4,186.5 Z" fill="none" stroke="#7d7d86" stroke-width="1.2" stroke-linejoin="round" opacity="0.5"/><path d="M227.9,186.5 L227.9,214.5 L203.6,228.5 L203.6,200.5 Z" fill="none" stroke="#7d7d86" stroke-width="1.2" stroke-linejoin="round" opacity="0.5"/><path d="M203.6,172.5 L179.4,186.5 L179.4,214.5 L203.6,200.5 Z" fill="none" stroke="#7d7d86" stroke-width="1.2" stroke-linejoin="round" opacity="0.5"/><path d="M202.4,142.4 L230.3,158.5 L202.4,174.6 L174.5,158.5 Z" fill="none" stroke="#7d7d86" stroke-width="1.2" stroke-linejoin="round" opacity="0.75"/><path d="M230.3,158.5 L230.3,190.7 L202.4,206.8 L202.4,174.6 Z" fill="none" stroke="#7d7d86" stroke-width="1.2" stroke-linejoin="round" opacity="0.75"/><path d="M202.4,142.4 L174.5,158.5 L174.5,190.7 L202.4,174.6 Z" fill="none" stroke="#7d7d86" stroke-width="1.2" stroke-linejoin="round" opacity="0.75"/><path d="M201.2,106.7 L236.4,127.0 L201.2,147.3 L166.1,127.0 Z" fill="#CCFF00" stroke="#ececee" stroke-width="1.2" stroke-linejoin="round"/><path d="M236.4,127.0 L236.4,169.0 L201.2,189.3 L201.2,147.3 Z" fill="none" stroke="#ececee" stroke-width="1.2" stroke-linejoin="round"/><path d="M201.2,106.7 L166.1,127.0 L166.1,169.0 L201.2,148.7 Z" fill="none" stroke="#ececee" stroke-width="1.2" stroke-linejoin="round"/><text x="210" y="248" text-anchor="middle" fill="#7d7d86" font-family="DM Mono, ui-monospace, monospace" font-size="11" letter-spacing="1.8">1 RUN</text></svg>
           </li>
           <li class="benefit">
             <span class="fig">[6.0]</span>
@@ -849,11 +721,7 @@
               <h3>Spend more time growing the business.</h3>
               <p>Less time scattered across tools. More time on the company itself.</p>
             </div>
-            <div class="plate ship" aria-hidden="true">
-              <b>v1.4.0</b>
-              <span>shipped</span>
-              <i class="cursor"></i>
-            </div>
+                        <svg class="figmark" viewBox="0 0 420 260" aria-hidden="true"><path d="M195.5,150.6 L324.3,225.0 L249.5,268.2 L120.6,193.8 Z" fill="none" stroke="#7d7d86" stroke-width="1.2" stroke-linejoin="round" opacity="0.8"/><path d="M324.3,225.0 L324.3,228.4 L249.5,271.6 L249.5,268.2 Z" fill="none" stroke="#7d7d86" stroke-width="1.2" stroke-linejoin="round" opacity="0.8"/><path d="M195.5,150.6 L120.6,193.8 L120.6,197.2 L195.5,154.0 Z" fill="none" stroke="#7d7d86" stroke-width="1.2" stroke-linejoin="round" opacity="0.8"/><path d="M226.6,143.4 L231.2,146.1 L226.6,148.7 L222.1,146.1 Z" fill="none" stroke="#ececee" stroke-width="1.2" stroke-linejoin="round"/><path d="M231.2,146.1 L231.2,201.3 L226.6,203.9 L226.6,148.7 Z" fill="none" stroke="#ececee" stroke-width="1.2" stroke-linejoin="round"/><path d="M226.6,143.4 L222.1,146.1 L222.1,201.3 L226.6,198.6 Z" fill="none" stroke="#ececee" stroke-width="1.2" stroke-linejoin="round"/><path d="M225.6,127.2 L256.8,145.2 L228.7,161.4 L197.5,143.4 Z" fill="#fff" stroke="#ececee" stroke-width="1.2" stroke-linejoin="round"/><path d="M256.8,145.2 L256.8,148.6 L228.7,164.8 L228.7,161.4 Z" fill="none" stroke="#ececee" stroke-width="1.2" stroke-linejoin="round"/><path d="M225.6,127.2 L197.5,143.4 L197.5,146.8 L225.6,130.6 Z" fill="none" stroke="#ececee" stroke-width="1.2" stroke-linejoin="round"/><circle cx="227.7" cy="143.8" r="3" fill="#CCFF00"/><text x="210" y="248" text-anchor="middle" fill="#7d7d86" font-family="DM Mono, ui-monospace, monospace" font-size="11" letter-spacing="1.8">SHIPPED</text></svg>
           </li>
         </ol>
       </section>
