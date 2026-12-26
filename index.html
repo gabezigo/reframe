@@ -403,7 +403,7 @@
       }
       .benefit {
         display: grid;
-        grid-template-columns: 72px minmax(0, 1fr) 240px;
+        grid-template-columns: 72px minmax(0, 1fr) 300px;
         align-items: center;
         column-gap: 24px;
         padding: 22px var(--x);
@@ -433,16 +433,117 @@
         line-height: 1.45;
         text-wrap: balance;
       }
-      .rec {
-        margin: 0;
-        padding-left: 20px;
-        border-left: 1px solid #ffffff18;
-        color: var(--mute);
-        font: 12px/1.65 var(--mono);
+      .plate {
+        height: 108px;
+        border: 1px solid #ffffff1c;
+        color: #ececee;
+        font: 12px/1 var(--mono);
+        overflow: hidden;
       }
-      .rec b {
+      .plate header,
+      .plate footer {
+        display: flex;
+        align-items: center;
+        height: 28px;
+        padding: 0 10px;
+        color: var(--mute);
+      }
+      .plate header {
+        border-bottom: 1px solid #ffffff14;
+      }
+      .plate footer {
+        border-top: 1px solid #ffffff14;
         color: #fff;
+      }
+      .diff {
+        display: grid;
+        grid-template-columns: 28px 1fr;
+        align-items: center;
+        height: 26px;
+        color: #d8d8dc;
+      }
+      .diff + .diff {
+        border-top: 1px solid #ffffff0e;
+      }
+      .diff i {
+        display: grid;
+        place-items: center;
+        height: 100%;
+        color: var(--mute);
+        font-style: normal;
+        border-right: 1px solid #ffffff12;
+      }
+      .diff b {
+        padding-left: 10px;
         font-weight: 400;
+      }
+      .diff.add i {
+        color: var(--a);
+      }
+      .diff s {
+        color: var(--mute);
+        text-decoration-thickness: 1px;
+      }
+      .rail {
+        display: flex;
+        flex-direction: column;
+        justify-content: center;
+        gap: 12px;
+        padding: 0 14px;
+      }
+      .nodes {
+        display: grid;
+        grid-template-columns: repeat(5, 1fr);
+        align-items: center;
+        height: 10px;
+        background: linear-gradient(#ffffff22, #ffffff22) center / 100% 1px no-repeat;
+      }
+      .nodes i {
+        width: 9px;
+        height: 9px;
+        justify-self: center;
+        background: #000;
+        border: 1px solid #ffffff55;
+      }
+      .nodes i.on {
+        background: #fff;
+        border-color: #fff;
+      }
+      .names {
+        display: grid;
+        grid-template-columns: repeat(5, 1fr);
+        color: var(--mute);
+        font-size: 10px;
+        letter-spacing: 0.04em;
+        text-align: center;
+      }
+      .names span:last-child {
+        color: #fff;
+      }
+      .count,
+      .ship {
+        display: flex;
+        align-items: center;
+        gap: 14px;
+        padding: 0 16px;
+      }
+      .count b,
+      .ship b {
+        font-weight: 400;
+        font-size: 28px;
+        letter-spacing: -0.04em;
+        color: #fff;
+      }
+      .count span,
+      .ship span {
+        color: var(--mute);
+        line-height: 1.45;
+      }
+      .cursor {
+        width: 8px;
+        height: 16px;
+        margin-left: auto;
+        background: #fff;
       }
       details {
         display: none;
@@ -536,10 +637,9 @@
           row-gap: 10px;
           padding: 20px var(--x);
         }
-        .rec {
+        .plate {
           grid-column: 2;
-          border-left: 0;
-          padding-left: 0;
+          width: 100%;
         }
         .trust ul {
           grid-template-columns: repeat(2, minmax(0, 1fr));
@@ -679,7 +779,7 @@
         <p class="trust-lead">Powering more than 500+ software companies</p>
       </section>
       <section class="benefits" id="benefits" aria-labelledby="benefits-title">
-        <p class="benefits-kicker">Outcomes</p>
+        <p class="benefits-kicker">The work</p>
         <h2 id="benefits-title">AI does the work.<br />Humans stay in control.</h2>
         <ol>
           <li class="benefit">
@@ -688,7 +788,12 @@
               <h3>Ship features faster.</h3>
               <p>Tell ReFrame what to build. An agent writes the change. You approve the release.</p>
             </div>
-            <p class="rec"><b>> build</b><br />src/billing/invoice.ts<br />+184&ensp;−12</p>
+            <div class="plate" aria-hidden="true">
+              <header>invoice.ts</header>
+              <div class="diff add"><i>+</i><b>total due</b></div>
+              <div class="diff"><i>−</i><b><s>open balance</s></b></div>
+              <div class="diff"><i>&nbsp;</i><b>export total()</b></div>
+            </div>
           </li>
           <li class="benefit">
             <span class="fig">[2.0]</span>
@@ -696,7 +801,12 @@
               <h3>Resolve bugs sooner.</h3>
               <p>Fix investigates the failure, finds the cause, and writes the patch.</p>
             </div>
-            <p class="rec"><b>> fix</b><br />api/checkout.ts<br />42 passed</p>
+            <div class="plate" aria-hidden="true">
+              <header>checkout.ts</header>
+              <div class="diff"><i>×</i><b><s>pay timed out</s></b></div>
+              <div class="diff"><i>✓</i><b>42 passed</b></div>
+              <div class="diff"><i>&nbsp;</i><b>patch written</b></div>
+            </div>
           </li>
           <li class="benefit">
             <span class="fig">[3.0]</span>
@@ -704,7 +814,10 @@
               <h3>Reduce manual engineering work.</h3>
               <p>Build, review, test, deploy, and release run in one place instead of five tools.</p>
             </div>
-            <p class="rec"><b>> run</b><br />build · review · test<br />deploy · release</p>
+            <div class="plate rail" aria-hidden="true">
+              <div class="nodes"><i></i><i></i><i></i><i></i><i class="on"></i></div>
+              <div class="names"><span>build</span><span>review</span><span>test</span><span>deploy</span><span>release</span></div>
+            </div>
           </li>
           <li class="benefit">
             <span class="fig">[4.0]</span>
@@ -712,7 +825,12 @@
               <h3>Maintain code quality and control.</h3>
               <p>You review the diff. Nothing reaches production without a human approval.</p>
             </div>
-            <p class="rec"><b>> review</b><br />diff ready<br />awaiting you</p>
+            <div class="plate" aria-hidden="true">
+              <header>diff</header>
+              <div class="diff add"><i>+</i><b>86</b></div>
+              <div class="diff"><i>−</i><b>4</b></div>
+              <footer>awaiting you</footer>
+            </div>
           </li>
           <li class="benefit">
             <span class="fig">[5.0]</span>
@@ -720,7 +838,10 @@
               <h3>Reduce engineering costs.</h3>
               <p>Specialized agents cover the work of a larger team, without adding headcount.</p>
             </div>
-            <p class="rec"><b>> agents</b><br />1 run<br />no new headcount</p>
+            <div class="plate count" aria-hidden="true">
+              <b>01</b>
+              <span>agent run<br />no new headcount</span>
+            </div>
           </li>
           <li class="benefit">
             <span class="fig">[6.0]</span>
@@ -728,7 +849,11 @@
               <h3>Spend more time growing the business.</h3>
               <p>Less time scattered across tools. More time on the company itself.</p>
             </div>
-            <p class="rec"><b>> release</b><br />v1.4.0<br />shipped</p>
+            <div class="plate ship" aria-hidden="true">
+              <b>v1.4.0</b>
+              <span>shipped</span>
+              <i class="cursor"></i>
+            </div>
           </li>
         </ol>
       </section>
