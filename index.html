@@ -237,6 +237,22 @@
           linear-gradient(#000 0 68%, transparent 100%);
         mask-composite: intersect;
       }
+      main::after {
+        content: "";
+        position: absolute;
+        top: 0;
+        right: 0;
+        width: 72%;
+        height: 620px;
+        z-index: 0;
+        pointer-events: none;
+        background: radial-gradient(
+          ellipse 100% 90% at 100% 0%,
+          rgba(255, 255, 255, 0.08) 0%,
+          rgba(192, 132, 252, 0.045) 30%,
+          transparent 68%
+        );
+      }
       .intro,
       .stage-wrap {
         position: relative;
