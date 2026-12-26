@@ -313,11 +313,12 @@
         align-items: flex-start;
         gap: 28px;
         margin-top: 160px;
-        padding: 0 var(--x) 80px;
+        padding: 0 0 140px;
       }
       .trust-lead {
         margin: 0;
         flex: none;
+        padding-left: var(--x);
         color: #fff;
         font: 400 11px var(--mono);
         letter-spacing: 0.14em;
@@ -327,7 +328,8 @@
       .trust-logos {
         position: relative;
         width: 100%;
-        border: 1px solid #ffffff16;
+        border-top: 1px solid #ffffff16;
+        border-bottom: 1px solid #ffffff16;
       }
       .tick {
         position: absolute;
@@ -336,10 +338,10 @@
         pointer-events: none;
         border: 0 solid var(--a);
       }
-      .tick.tl { top: -1px; left: -1px; border-top-width: 1px; border-left-width: 1px; }
-      .tick.tr { top: -1px; right: -1px; border-top-width: 1px; border-right-width: 1px; }
-      .tick.bl { bottom: -1px; left: -1px; border-bottom-width: 1px; border-left-width: 1px; }
-      .tick.br { bottom: -1px; right: -1px; border-bottom-width: 1px; border-right-width: 1px; }
+      .tick.tl { top: -1px; left: 0; border-top-width: 1px; border-left-width: 1px; }
+      .tick.tr { top: -1px; right: 0; border-top-width: 1px; border-right-width: 1px; }
+      .tick.bl { bottom: -1px; left: 0; border-bottom-width: 1px; border-left-width: 1px; }
+      .tick.br { bottom: -1px; right: 0; border-bottom-width: 1px; border-right-width: 1px; }
       .trust ul {
         list-style: none;
         display: grid;
@@ -370,6 +372,74 @@
         display: block;
         height: 22px;
         width: auto;
+      }
+      .benefits {
+        position: relative;
+        z-index: 1;
+        padding: 20px 0 80px;
+      }
+      .benefits h2 {
+        margin: 0;
+        padding: 0 var(--x);
+        max-width: 12ch;
+        font-weight: 500;
+        font-size: clamp(40px, 4.2vw, 64px);
+        line-height: 1.02;
+        letter-spacing: -0.045em;
+        text-wrap: balance;
+      }
+      .benefits ol {
+        list-style: none;
+        margin: 96px 0 0;
+        padding: 0;
+      }
+      .benefit {
+        display: grid;
+        grid-template-columns: minmax(300px, 440px) minmax(0, 1fr);
+        align-items: center;
+        gap: 40px;
+        min-height: 340px;
+        padding: 56px 0;
+        border-top: 1px solid #ffffff16;
+      }
+      .benefit:last-child {
+        border-bottom: 1px solid #ffffff16;
+      }
+      .benefit-copy {
+        padding-left: var(--x);
+      }
+      .fig {
+        display: block;
+        margin: 0 0 20px;
+        color: var(--a);
+        font: 12px var(--mono);
+        letter-spacing: 0.08em;
+      }
+      .benefit h3 {
+        margin: 0;
+        max-width: 16ch;
+        font-size: clamp(26px, 2.2vw, 34px);
+        font-weight: 500;
+        letter-spacing: -0.04em;
+        line-height: 1.15;
+        text-wrap: balance;
+      }
+      .benefit p {
+        margin: 16px 0 0;
+        max-width: 34ch;
+        color: var(--sub);
+        font-size: 17px;
+        line-height: 1.55;
+        text-wrap: balance;
+      }
+      .benefit-art {
+        display: block;
+        width: 112%;
+        height: 260px;
+        margin-right: -12%;
+        justify-self: end;
+        -webkit-mask-image: linear-gradient(to right, #000 0 84%, transparent 100%);
+        mask-image: linear-gradient(to right, #000 0 84%, transparent 100%);
       }
       details {
         display: none;
@@ -457,6 +527,17 @@
         .trust-lead {
           white-space: normal;
           max-width: 28ch;
+        }
+        .benefit {
+          grid-template-columns: 1fr;
+          min-height: 0;
+          gap: 8px;
+          padding: 48px 0 28px;
+        }
+        .benefit-art {
+          width: 100%;
+          height: 200px;
+          margin: 12px 0 0;
         }
         .trust ul {
           grid-template-columns: repeat(2, minmax(0, 1fr));
@@ -594,6 +675,76 @@
           </ul>
         </div>
         <p class="trust-lead">Powering more than 500+ software companies</p>
+      </section>
+      <section class="benefits" id="benefits" aria-labelledby="benefits-title">
+        <h2 id="benefits-title">Keep your attention<br />on the product.</h2>
+        <ol>
+          <li class="benefit">
+            <div class="benefit-copy">
+              <span class="fig">[1.0]</span>
+              <h3>Spend more time building.</h3>
+              <p>Switch between fewer tools, chase fewer updates and focus on solving problems.</p>
+            </div>
+            <svg class="benefit-art" viewBox="0 0 560 280" aria-hidden="true">
+              <defs>
+                <pattern id="pxw" width="4" height="4" patternUnits="userSpaceOnUse"><rect width="1.8" height="1.8" fill="#ececee"/></pattern>
+                <mask id="b1" maskUnits="userSpaceOnUse" x="0" y="0" width="560" height="280">
+                  <path fill="#fff" fill-rule="evenodd" d="M48 36h220v140H48zm18 32h184v86H66z"/>
+                  <rect x="48" y="54" width="220" height="8" fill="#fff"/>
+                  <path fill="#fff" fill-rule="evenodd" d="M168 88h300v156H168zm20 34h260v96H188z"/>
+                  <rect x="168" y="108" width="300" height="8" fill="#fff"/>
+                  <path fill="#fff" d="M214 164l30 22-30 22h-14l22-22-22-22z"/>
+                  <rect x="254" y="198" width="40" height="10" fill="#fff"/>
+                </mask>
+              </defs>
+              <rect width="560" height="280" fill="url(#pxw)" mask="url(#b1)"/>
+            </svg>
+          </li>
+          <li class="benefit">
+            <div class="benefit-copy">
+              <span class="fig">[2.0]</span>
+              <h3>Keep everyone aligned.</h3>
+              <p>Give your team clarity on what matters, who’s doing what and what needs to happen next.</p>
+            </div>
+            <svg class="benefit-art" viewBox="0 0 560 280" aria-hidden="true">
+              <defs>
+                <mask id="b2" maskUnits="userSpaceOnUse" x="0" y="0" width="560" height="280">
+                  <g fill="none" stroke="#fff" stroke-width="8" stroke-linecap="square">
+                    <path d="M118 58h130c48 0 36 82 96 82"/>
+                    <path d="M118 140h226"/>
+                    <path d="M118 222h130c48 0 36-82 96-82"/>
+                  </g>
+                  <g fill="#fff">
+                    <rect x="62" y="40" width="36" height="36"/>
+                    <rect x="62" y="122" width="36" height="36"/>
+                    <rect x="62" y="204" width="36" height="36"/>
+                    <path fill-rule="evenodd" d="M360 140l56 32v64l-56 32-56-32v-64zm0 28l28 16v32l-28 16-28-16v-32z"/>
+                  </g>
+                </mask>
+              </defs>
+              <rect width="560" height="280" fill="url(#pxw)" mask="url(#b2)"/>
+            </svg>
+          </li>
+          <li class="benefit">
+            <div class="benefit-copy">
+              <span class="fig">[3.0]</span>
+              <h3>Deploy faster.</h3>
+              <p>Move from idea to release with fewer handoffs, delays and distractions along the way.</p>
+            </div>
+            <svg class="benefit-art" viewBox="0 0 560 280" aria-hidden="true">
+              <defs>
+                <mask id="b3" maskUnits="userSpaceOnUse" x="0" y="0" width="560" height="280">
+                  <g fill="#fff">
+                    <path d="M36 86h48l92 54-92 54H36l92-54z"/>
+                    <path d="M148 62h56l120 78-120 78h-56l120-78z"/>
+                    <path d="M276 36h64l156 104-156 104h-64l156-104z"/>
+                  </g>
+                </mask>
+              </defs>
+              <rect width="560" height="280" fill="url(#pxw)" mask="url(#b3)"/>
+            </svg>
+          </li>
+        </ol>
       </section>
     </main>
     <script>
