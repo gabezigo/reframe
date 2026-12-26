@@ -11,7 +11,7 @@
     />
     <link rel="icon" href="favicon.svg" type="image/svg+xml" />
     <link
-      href="https://fonts.googleapis.com/css2?family=DM+Mono:wght@400;500&family=DM+Sans:opsz,wght@9..40,400;9..40,500;9..40,600&display=swap"
+      href="https://fonts.googleapis.com/css2?family=DM+Mono:wght@400;500&family=DM+Sans:opsz,wght@9..40,300;9..40,400;9..40,500;9..40,600&display=swap"
       rel="stylesheet"
     />
     <style>
@@ -310,10 +310,10 @@
         z-index: 1;
         display: flex;
         align-items: center;
-        gap: 56px;
-        margin: 72px 0 0;
-        padding: 36px var(--x) 40px;
-        border-top: 1px solid #ffffff0a;
+        gap: 48px;
+        margin-top: 72px;
+        padding: 28px var(--x) 40px;
+        border-top: 1px solid #ffffff0f;
       }
       .trust p {
         margin: 0;
@@ -336,34 +336,80 @@
       }
       .trust li {
         display: flex;
-        align-items: center;
-        gap: 9px;
-        color: #c6c6cb;
-        font-size: 15.5px;
-        font-weight: 500;
-        letter-spacing: -0.02em;
+      }
+      .wm {
+        position: relative;
+        color: #f4f4f5;
+        font-weight: 300;
+        font-size: 17px;
+        letter-spacing: 0.24em;
         line-height: 1;
+        padding-right: 0.02em;
       }
-      .trust svg {
-        display: block;
-        width: 15px;
-        height: 15px;
-        flex: none;
-        color: #a6a6ad;
+      .wm span {
+        position: relative;
+        display: inline-block;
       }
-      @media (max-width: 900px) {
-        .trust {
-          flex-direction: column;
-          align-items: flex-start;
-          gap: 22px;
-          padding-block: 28px;
-        }
-        .trust ul {
-          width: 100%;
-          flex-wrap: wrap;
-          justify-content: flex-start;
-          gap: 18px 28px;
-        }
+      .cut::after {
+        content: "";
+        position: absolute;
+        left: -4px;
+        right: calc(0.24em - 4px);
+        top: 0.52em;
+        height: 1px;
+        background: currentColor;
+      }
+      .rr::after {
+        content: "";
+        position: absolute;
+        left: 0;
+        right: 0.24em;
+        bottom: -4px;
+        height: 1px;
+        background: currentColor;
+      }
+      .drop::after {
+        content: "";
+        position: absolute;
+        left: 0.28em;
+        top: 0.72em;
+        width: 1px;
+        height: 0.48em;
+        background: currentColor;
+      }
+      .reg {
+        margin-left: 8px;
+      }
+      .reg::before,
+      .reg::after {
+        content: "";
+        position: absolute;
+        background: currentColor;
+      }
+      .reg::before {
+        left: -8px;
+        top: -5px;
+        width: 8px;
+        height: 1px;
+      }
+      .reg::after {
+        left: -8px;
+        top: -5px;
+        width: 1px;
+        height: 8px;
+      }
+      .ring {
+        -webkit-mask-image: linear-gradient(90deg, #000 0 70%, transparent 70% 84%, #000 84% 100%);
+        mask-image: linear-gradient(90deg, #000 0 70%, transparent 70% 84%, #000 84% 100%);
+      }
+      .stem::after {
+        content: "";
+        position: absolute;
+        right: 0.24em;
+        bottom: -6px;
+        width: 1.5px;
+        height: 6px;
+        background: currentColor;
       }
       details {
         display: none;
@@ -442,6 +488,22 @@
           height: 720px;
         }
       }
+      @media (max-width: 900px) {
+        .trust {
+          flex-direction: column;
+          align-items: flex-start;
+          gap: 22px;
+          margin-top: 48px;
+          padding-block: 24px 32px;
+        }
+        .trust ul {
+          width: 100%;
+          flex-wrap: wrap;
+          justify-content: flex-start;
+          column-gap: 32px;
+          row-gap: 22px;
+        }
+      }
       @media (prefers-reduced-motion: reduce) {
         * {
           transition: none !important;
@@ -497,30 +559,12 @@
       <section class="trust" aria-label="Teams on ReFrame">
         <p>Trusted by teams at</p>
         <ul>
-          <li>
-            <svg viewBox="0 0 16 16" aria-hidden="true"><path fill="currentColor" d="M1 7.2h14v1.6H1zM7.2 1h1.6v14H7.2z"/></svg>
-            Halyard
-          </li>
-          <li>
-            <svg viewBox="0 0 16 16" aria-hidden="true"><path fill="currentColor" d="M1 3h14v1.6H1zM1 11.4h14V13H1zM4 6.7h8v2.6H4z"/></svg>
-            Northspan
-          </li>
-          <li>
-            <svg viewBox="0 0 16 16" aria-hidden="true"><path fill="currentColor" d="M1 10.5h6V14H1zM9 6h6v4H9zM5 2h6v4H5z"/></svg>
-            Ashlar
-          </li>
-          <li>
-            <svg viewBox="0 0 16 16" aria-hidden="true"><path fill="currentColor" d="M1 8.2 8 2l7 6.2-1.2 1.3L8 4.6 2.2 9.5zM3 11h10v1.6H3z"/></svg>
-            Kestrel
-          </li>
-          <li>
-            <svg viewBox="0 0 16 16" aria-hidden="true"><path fill="none" stroke="currentColor" stroke-width="1.5" d="M8 1.8a6.2 6.2 0 1 0 0 12.4 6.2 6.2 0 0 0 0-12.4zM8 1.8v12.4"/></svg>
-            Meridian
-          </li>
-          <li>
-            <svg viewBox="0 0 16 16" aria-hidden="true"><path fill="currentColor" d="M8 1.5 14.5 13H1.5zM8 5.2 4.4 11.4h7.2z" fill-rule="evenodd"/></svg>
-            Caldera
-          </li>
+          <li><span class="wm">V<span class="cut">A</span>NTIS</span></li>
+          <li><span class="wm">KO<span class="rr">RR</span>EL</span></li>
+          <li><span class="wm">N<span class="drop">Y</span>VRA</span></li>
+          <li><span class="wm reg">FELDR</span></li>
+          <li><span class="wm"><span class="ring">O</span>RRYN</span></li>
+          <li><span class="wm">TAVE<span class="stem">N</span></span></li>
         </ul>
       </section>
     </main>
