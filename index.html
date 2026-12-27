@@ -1500,6 +1500,28 @@
   .rf-pricing-bleed .rf-plan::after{width:85%;height:57%}
 }
 
+/* A final ReFrame wordmark: light on the edge, disappearing into black. */
+.rf-footer-group h3{color:#f3f1f4}
+.rf-footer-top{padding-bottom:clamp(28px,3.4vw,64px)}
+.rf-footer-wordmark{
+  width:100%;container-type:inline-size;overflow:hidden;
+  margin:0 0 clamp(14px,2vw,30px);
+  pointer-events:none;
+}
+.rf-footer-wordmark span{
+  display:block;width:100%;text-align:center;white-space:nowrap;
+  font-family:"DM Sans",system-ui,sans-serif;
+  font-size:clamp(54px,22vw,520px);
+  font-size:25.5cqw;
+  font-weight:600;letter-spacing:-.065em;line-height:1.02;
+  padding:.035em 0 .08em;
+  color:rgba(179,217,87,.46);
+  -webkit-text-fill-color:transparent;
+  -webkit-text-stroke:clamp(.65px,.06vw,1px) currentColor;
+  -webkit-mask-image:linear-gradient(to bottom,#000 0%,#000 19%,rgba(0,0,0,.74) 44%,rgba(0,0,0,.22) 76%,transparent 97%);
+  mask-image:linear-gradient(to bottom,#000 0%,#000 19%,rgba(0,0,0,.74) 44%,rgba(0,0,0,.22) 76%,transparent 97%);
+}
+
 </style>
   </head>
   <body id="top">
@@ -1784,7 +1806,7 @@
           <path d="M2 2v28h28L2 2Zm7 10 15 15H9V12Z" fill="currentColor" fill-rule="evenodd" />
           <path d="M2 20h28v2H2z" fill="#000" /></svg
         >ReFrame</a
-      ><p>Reframe how you build your software.</p></div><nav class="rf-footer-group" aria-label="Product"><h3>Product</h3><a href="#product">Workspace</a><a href="#benefits">Benefits</a><a href="pricing.html">Pricing</a></nav><nav class="rf-footer-group" aria-label="Explore"><h3>Explore</h3><a href="#customers">Customer stories</a><a href="customers.html">All example stories</a><a href="pricing.html#compare">Compare plans</a></nav><nav class="rf-footer-group" aria-label="Get started"><h3>Get started</h3><a href="app.html">Open ReFrame</a><a href="#product">Product preview</a></nav></div><div class="rf-footer-bottom"><span>© 2026 ReFrame</span><a href="#top" aria-label="Back to top">Back to top ↑</a></div></footer>
+      ><p>Reframe how you build your software.</p></div><nav class="rf-footer-group" aria-label="Product"><h3>Product</h3><a href="#product">Workspace</a><a href="#benefits">Benefits</a><a href="pricing.html">Pricing</a></nav><nav class="rf-footer-group" aria-label="Explore"><h3>Explore</h3><a href="#customers">Customer stories</a><a href="customers.html">All example stories</a><a href="pricing.html#compare">Compare plans</a></nav><nav class="rf-footer-group" aria-label="Get started"><h3>Get started</h3><a href="app.html">Open ReFrame</a><a href="#product">Product preview</a></nav></div><div class="rf-footer-wordmark" aria-hidden="true"><span>ReFrame</span></div><div class="rf-footer-bottom"><span>© 2026 ReFrame</span><a href="#top" aria-label="Back to top">Back to top ↑</a></div></footer>
     <script>
       const stage = document.querySelector(".stage"),
         app = stage.firstElementChild;
