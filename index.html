@@ -1117,9 +1117,98 @@
   .product-frame{height:600px;}
 }
 
+
+/* Product preview: just the workspace, dissolving into the page. */
+@media(min-width:761px){.intro h1{font-size:clamp(19px,3.25cqw,40px)}}
+.product-frame iframe{
+  -webkit-mask-image:linear-gradient(to right,transparent,#000 7%,#000 93%,transparent),linear-gradient(to bottom,#000 0 77%,transparent 100%);
+  -webkit-mask-composite:source-in;
+  mask-image:linear-gradient(to right,transparent,#000 7%,#000 93%,transparent),linear-gradient(to bottom,#000 0 77%,transparent 100%);
+  mask-composite:intersect;
+}
+.product-frame{border-bottom:0;}
+/* Shared editorial language for the finished homepage. */
+.rf-section{background:#000;padding:0 0 clamp(84px,9vw,160px);position:relative;}
+.rf-section-head{padding:0 calc(var(--x) + clamp(0px,3.2vw,64px)) clamp(38px,4vw,68px);}
+.rf-kicker{margin:0 0 16px;color:#B3D957;font:400 11px var(--mono);letter-spacing:.14em;text-transform:uppercase;}
+.rf-section-title{
+  display:inline-block;max-width:min(100%,34ch);margin:0;margin-inline-start:-2.6ch;padding-inline:2.6ch;color:#f3f1f4;
+  font:300 clamp(19px,1.9vw,27px)/1.4 var(--mono);text-transform:uppercase;letter-spacing:.35em;text-wrap:balance;
+  -webkit-mask-image:linear-gradient(90deg,transparent 0%,#000 14%,#000 86%,transparent 100%);
+  mask-image:linear-gradient(90deg,transparent 0%,#000 14%,#000 86%,transparent 100%);
+}
+.rf-section-desc{color:var(--sub);font-size:15px;line-height:1.55;max-width:42ch;text-wrap:balance;margin:16px 0 0;}
+.rf-text-link{display:inline-flex;gap:9px;align-items:center;color:#B3D957;font:400 12px var(--mono);text-decoration:none;}
+.rf-text-link:hover{color:#f3f1f4;}
+.rf-stories-frame{border-block:1px solid #ffffff16;}
+.rf-story-slide{display:grid;grid-template-columns:minmax(0,.85fr) minmax(0,1.15fr);min-height:405px;position:relative;}
+.rf-story-slide[hidden]{display:none;}
+.rf-story-copy{padding:clamp(36px,4.5vw,80px) calc(var(--x) + clamp(0px,3.2vw,64px));align-self:center;}
+.rf-story-copy h3{font:400 clamp(22px,2.1vw,30px)/1.22 var(--mono);letter-spacing:-.04em;color:#f3f1f4;margin:14px 0 0;max-width:26ch;text-wrap:balance;}
+.rf-story-industry{font:400 11px var(--mono);color:#B3D957;letter-spacing:.08em;text-transform:uppercase;}
+.rf-story-copy blockquote{padding:0;border:0;margin:21px 0 25px;color:var(--sub);font-size:16px;line-height:1.6;max-width:40ch;text-wrap:balance;}
+.rf-story-person{display:flex;align-items:center;gap:10px;margin:0 0 24px;}
+.rf-story-initials{width:34px;height:34px;border:1px solid #ffffff26;display:grid;place-items:center;color:#bbb;font:400 11px var(--mono);border-radius:50%;}
+.rf-story-person strong,.rf-story-person div span{display:block;font-size:13px;line-height:1.45;font-weight:400;}
+.rf-story-person div span{color:#85858d;font-size:12px;}
+.rf-story-art{min-width:0;position:relative;display:grid;place-items:center;overflow:hidden;border-left:1px solid #ffffff12;isolation:isolate;}
+.story-pixel-mark{position:absolute;inset:0;width:100%;height:100%;max-height:400px;margin:auto;color:#ddd;opacity:.56;
+  -webkit-mask-image:linear-gradient(160deg,transparent 2%,#000 33%,#000 54%,transparent 96%);
+  mask-image:linear-gradient(160deg,transparent 2%,#000 33%,#000 54%,transparent 96%);}
+.rf-story-brand{position:relative;color:#f3f1f4;font:400 clamp(30px,5vw,74px)/1 var(--mono);letter-spacing:-.05em;text-align:center;text-shadow:0 0 24px #000;max-width:100%;overflow-wrap:anywhere;}
+.rf-story-fig{position:absolute;right:var(--x);top:22px;font:500 11px var(--mono);letter-spacing:.13em;color:#B3D957;}
+.rf-story-controls{display:flex;align-items:center;justify-content:space-between;padding:14px var(--x);border-bottom:1px solid #ffffff16;gap:12px;}
+.rf-story-selector{display:flex;gap:6px;flex-wrap:wrap;}
+.rf-story-selector button,.rf-story-arrow,.rf-billing button{background:none;color:#85858d;border:0;font:400 12px var(--mono);cursor:pointer;padding:7px 10px;}
+.rf-story-selector button[aria-pressed=true],.rf-billing button[aria-pressed=true]{color:#B3D957;}
+.rf-story-selector button:hover,.rf-story-arrow:hover,.rf-billing button:hover{color:#fff;}
+.rf-story-pager{display:flex;align-items:center;gap:8px;}
+.rf-story-pos{font:400 11px var(--mono);color:#b3d957;}
+.rf-pricing-layout{display:grid;grid-template-columns:minmax(0,.8fr) minmax(0,1.2fr);border-block:1px solid #ffffff16;}
+.rf-pricing-intro{display:flex;flex-direction:column;justify-content:space-between;gap:36px;padding:clamp(32px,4vw,70px) calc(var(--x) + clamp(0px,3.2vw,64px));position:relative;isolation:isolate;}
+.rf-pricing-intro:before,.rf-cta:before{content:"";position:absolute;inset:auto 0 0;height:65%;z-index:-1;pointer-events:none;background-image:linear-gradient(#ffffff06 1px,transparent 1px),linear-gradient(90deg,#ffffff06 1px,transparent 1px),linear-gradient(#ccff0024 1px,transparent 1px),linear-gradient(90deg,#ccff0024 1px,transparent 1px);background-size:8px 8px,8px 8px,64px 64px,64px 64px;-webkit-mask-image:linear-gradient(to right,#000,transparent 80%),linear-gradient(to top,#000,transparent);-webkit-mask-composite:source-in;mask-image:linear-gradient(to right,#000,transparent 80%),linear-gradient(to top,#000,transparent);mask-composite:intersect;}
+.rf-billing{display:flex;align-items:center;gap:5px;width:max-content;border-bottom:1px solid #ffffff20;}
+.rf-pricing-plans{border-left:1px solid #ffffff16;}
+.rf-plan{display:grid;grid-template-columns:minmax(0,1fr) minmax(120px,.6fr) auto;align-items:center;gap:20px;padding:clamp(24px,3.3vw,52px) var(--x);border-bottom:1px solid #ffffff16;}
+.rf-plan:last-child{border-bottom:0;}
+.rf-plan h3{font:400 24px/1.2 var(--mono);letter-spacing:-.035em;margin:0 0 10px;}
+.rf-plan p{color:var(--sub);font-size:14px;line-height:1.5;margin:0;max-width:34ch;text-wrap:balance;}
+.rf-plan-cost{text-align:right;}
+.rf-plan-cost strong{display:block;font:300 clamp(25px,3vw,42px)/1 var(--mono);letter-spacing:-.07em;color:#f3f1f4;}
+.rf-plan-cost span{font-size:11px;color:#85858d;display:block;margin-top:8px;}
+.rf-plan-link{padding:8px;color:#B3D957;font:400 16px var(--mono);}
+.rf-plan-link:hover{color:#fff;}
+.rf-cta{position:relative;isolation:isolate;border-block:1px solid #ffffff16;background:#000;display:grid;grid-template-columns:1fr auto;gap:24px;align-items:center;padding:clamp(52px,8vw,120px) calc(var(--x) + clamp(0px,3.2vw,64px));}
+.rf-cta:before{height:100%;-webkit-mask-image:linear-gradient(to left,#000 0%,transparent 62%),linear-gradient(to bottom,transparent,#000 75%);mask-image:linear-gradient(to left,#000 0%,transparent 62%),linear-gradient(to bottom,transparent,#000 75%);}
+.rf-cta .row{justify-self:end;}
+.rf-footer{padding:clamp(48px,6vw,95px) calc(var(--x) + clamp(0px,3.2vw,64px)) 25px;background:#000;}
+.rf-footer-top{display:grid;grid-template-columns:minmax(160px,1.4fr) repeat(3,minmax(0,1fr));gap:28px;padding-bottom:64px;}
+.rf-footer-brand .logo{border:0;padding:0;display:inline-flex;}
+.rf-footer-brand p{max-width:27ch;color:var(--mute);font-size:13px;line-height:1.5;}
+.rf-footer-group h3{font:400 11px var(--mono);letter-spacing:.12em;text-transform:uppercase;color:#B3D957;margin:0 0 18px;}
+.rf-footer-group a{display:block;color:#b0b0b7;font-size:14px;margin:0 0 12px;}
+.rf-footer-group a:hover{color:#fff;}
+.rf-footer-bottom{border-top:1px solid #ffffff16;padding-top:20px;display:flex;justify-content:space-between;gap:10px;color:var(--mute);font:400 11px var(--mono);}
+@media(max-width:760px){
+  .rf-section-head,.rf-story-copy,.rf-pricing-intro,.rf-cta,.rf-footer{padding-inline:var(--x)}
+  .rf-section-title{font-size:clamp(17px,4vw,22px);letter-spacing:.23em;}
+  .rf-story-slide,.rf-pricing-layout,.rf-cta{grid-template-columns:1fr}
+  .rf-story-art{min-height:270px;border-left:0;border-top:1px solid #ffffff12}
+  .rf-story-copy{padding-block:34px}
+  .rf-story-controls{align-items:flex-start;}
+  .rf-story-selector{gap:0;}
+  .rf-story-selector button{font-size:10px;padding:7px 5px;}
+  .rf-pricing-plans{border-left:0;border-top:1px solid #ffffff16}
+  .rf-plan{grid-template-columns:minmax(0,1fr) auto 20px;gap:10px;}
+  .rf-plan h3{font-size:22px}
+  .rf-plan-cost{min-width:64px}
+  .rf-cta .row{justify-self:start;}
+  .rf-footer-top{grid-template-columns:repeat(2,minmax(0,1fr));gap:32px 20px;}
+  .rf-footer-bottom{flex-wrap:wrap;}
+}
 </style>
   </head>
-  <body>
+  <body id="top">
     <header>
       <a class="logo" href="#"
         ><svg class="mark" viewBox="0 0 32 32" aria-hidden="true">
@@ -1303,7 +1392,77 @@
         <div class="product-foot"><a class="product-open" href="app.html">Open workspace ↗</a></div>
       </section>
 
-    </main>
+    
+      <section class="rf-section rf-stories" id="customers" aria-labelledby="stories-title">
+        <div class="rf-section-head"><p class="rf-kicker">Customer stories / examples</p><h2 class="rf-section-title" id="stories-title">How teams build with ReFrame.</h2></div>
+        <div class="rf-stories-frame" aria-live="polite"><article class="rf-story-slide" data-story="0" >
+  <div class="rf-story-copy"><div class="rf-story-industry">Cloud infrastructure software</div><h3>Routine fixes: from 3 days to 1.</h3><blockquote>“We can review a fix without asking the team to stop what they’re building.”</blockquote>
+  <div class="rf-story-person"><span class="rf-story-initials" aria-hidden="true">MD</span><div><strong>Matt Dorsey</strong><span>Engineering Manager, UpGrid</span></div></div>
+  <a class="rf-text-link" href="customers.html#upgrid">Read example story <span aria-hidden="true">↗</span></a></div>
+  <div class="rf-story-art"><svg class="story-pixel-mark" viewBox="0 0 320 304" aria-hidden="true" xmlns="http://www.w3.org/2000/svg"><defs><pattern id="story-art-upgrid-pixels" width="5.5" height="5.5" patternUnits="userSpaceOnUse"><rect width="2.5" height="2.5" fill="#dce0d4"/></pattern><mask id="story-art-upgrid-silhouette" maskUnits="userSpaceOnUse" x="0" y="0" width="320" height="304"><rect width="320" height="304" fill="black"/><svg x="34" y="26" width="252" height="252" viewBox="0 0 32 32"><path d="M2 30V20h8V10h10V2h10v28Z" fill="white"/><path d="M10 20h10v10M20 10h10" fill="none" stroke="black" stroke-width="2.4"/></svg></mask></defs><rect width="320" height="304" fill="url(#story-art-upgrid-pixels)" mask="url(#story-art-upgrid-silhouette)"/></svg><span class="rf-story-brand">UpGrid</span><span class="rf-story-fig">FIG 1.0</span></div>
+</article>
+<article class="rf-story-slide" data-story="1" hidden>
+  <div class="rf-story-copy"><div class="rf-story-industry">Developer tools</div><h3>Release prep: 4 hours down to 1.</h3><blockquote>“We can check the changes, tests and release notes before anyone approves a deploy.”</blockquote>
+  <div class="rf-story-person"><span class="rf-story-initials" aria-hidden="true">BF</span><div><strong>Ben Fletcher</strong><span>Co-founder & CTO, ARCHER</span></div></div>
+  <a class="rf-text-link" href="customers.html#archer">Read example story <span aria-hidden="true">↗</span></a></div>
+  <div class="rf-story-art"><svg class="story-pixel-mark" viewBox="0 0 320 304" aria-hidden="true" xmlns="http://www.w3.org/2000/svg"><defs><pattern id="story-art-archer-pixels" width="5.5" height="5.5" patternUnits="userSpaceOnUse"><rect width="2.5" height="2.5" fill="#dce0d4"/></pattern><mask id="story-art-archer-silhouette" maskUnits="userSpaceOnUse" x="0" y="0" width="320" height="304"><rect width="320" height="304" fill="black"/><svg x="34" y="26" width="252" height="252" color="white"  aria-hidden="true" viewBox="0 0 32 32" xmlns="http://www.w3.org/2000/svg">
+                                          <defs>
+                                              <mask id="story-art-archer-archer-mask">
+                                                  <rect width="32" height="32" fill="white"/>
+                                                  <polygon points="16,14 24,28 8,28" fill="black"/>
+                                                  <rect x="0" y="21" width="32" height="3.5" fill="black"/>
+                                              </mask>
+                                          </defs>
+                                          <path d="M 16 1 L 32 29 L 0 29 Z" fill="currentColor" mask="url(#story-art-archer-archer-mask)"/>
+                                      </svg></mask></defs><rect width="320" height="304" fill="url(#story-art-archer-pixels)" mask="url(#story-art-archer-silhouette)"/></svg><span class="rf-story-brand">ARCHER</span><span class="rf-story-fig">FIG 2.0</span></div>
+</article>
+<article class="rf-story-slide" data-story="2" hidden>
+  <div class="rf-story-copy"><div class="rf-story-industry">B2B SaaS</div><h3>6 engineering hours back every week.</h3><blockquote>“The team can spend its time on the work that actually needs them.”</blockquote>
+  <div class="rf-story-person"><span class="rf-story-initials" aria-hidden="true">RK</span><div><strong>Rachel Kim</strong><span>Head of Product, VELLAR</span></div></div>
+  <a class="rf-text-link" href="customers.html#vellar">Read example story <span aria-hidden="true">↗</span></a></div>
+  <div class="rf-story-art"><svg class="story-pixel-mark" viewBox="0 0 320 304" aria-hidden="true" xmlns="http://www.w3.org/2000/svg"><defs><pattern id="story-art-vellar-pixels" width="5.5" height="5.5" patternUnits="userSpaceOnUse"><rect width="2.5" height="2.5" fill="#dce0d4"/></pattern><mask id="story-art-vellar-silhouette" maskUnits="userSpaceOnUse" x="0" y="0" width="320" height="304"><rect width="320" height="304" fill="black"/><svg x="34" y="26" width="252" height="252" color="white"  aria-hidden="true" viewBox="0 0 32 32" xmlns="http://www.w3.org/2000/svg">
+                                          <defs>
+                                              <mask id="story-art-vellar-vellar-mask">
+                                                  <rect width="32" height="32" fill="white"/>
+                                                  <rect x="0" y="14.5" width="32" height="1.5" fill="black"/>
+                                              </mask>
+                                          </defs>
+                                          <g transform="translate(3, 5.5)" mask="url(#story-art-vellar-vellar-mask)">
+                                              <path fill="currentColor" d="M5.07105 9.1772C5.44448 9.76298 6.30109 9.76298 6.67451 9.1772L11.5955 1.45792C11.998 0.826395 11.5436 0 10.7937 0H0.951838C0.201968 0 -0.252477 0.826393 0.15011 1.45791L5.07105 9.1772Z"/>
+                                              <path fill="currentColor" d="M12.6734 20.5607C13.0468 21.1464 13.9035 21.1464 14.2769 20.5607L19.1978 12.8414C19.6004 12.2099 19.146 11.3835 18.3961 11.3835H8.5542C7.80434 11.3835 7.34989 12.2099 7.75248 12.8414L12.6734 20.5607Z"/>
+                                              <path fill="currentColor" d="M19.3255 9.1772C19.6989 9.76298 20.5555 9.76298 20.9289 9.1772L25.8499 1.45792C26.2525 0.826395 25.798 0 25.0482 0H15.2063C14.4564 0 14.002 0.826393 14.4045 1.45791L19.3255 9.1772Z"/>
+                                          </g>
+                                      </svg></mask></defs><rect width="320" height="304" fill="url(#story-art-vellar-pixels)" mask="url(#story-art-vellar-silhouette)"/></svg><span class="rf-story-brand">VELLAR</span><span class="rf-story-fig">FIG 3.0</span></div>
+</article>
+<article class="rf-story-slide" data-story="3" hidden>
+  <div class="rf-story-copy"><div class="rf-story-industry">API infrastructure software</div><h3>Review wait: 2 days down to 1.</h3><blockquote>“We know what changed and what needs checking before review starts.”</blockquote>
+  <div class="rf-story-person"><span class="rf-story-initials" aria-hidden="true">KM</span><div><strong>Kate Morgan</strong><span>Product Manager, POLARIS</span></div></div>
+  <a class="rf-text-link" href="customers.html#polaris">Read example story <span aria-hidden="true">↗</span></a></div>
+  <div class="rf-story-art"><svg class="story-pixel-mark" viewBox="0 0 320 304" aria-hidden="true" xmlns="http://www.w3.org/2000/svg"><defs><pattern id="story-art-polaris-pixels" width="5.5" height="5.5" patternUnits="userSpaceOnUse"><rect width="2.5" height="2.5" fill="#dce0d4"/></pattern><mask id="story-art-polaris-silhouette" maskUnits="userSpaceOnUse" x="0" y="0" width="320" height="304"><rect width="320" height="304" fill="black"/><svg x="34" y="26" width="252" height="252" color="white"  viewBox="0 0 32 32" fill="currentColor" aria-hidden="true"><defs><mask id="story-art-polaris-pol-mark"><rect width="32" height="32" fill="white"/><circle cx="16" cy="16" r="3.3" fill="black"/><path d="M2 16h28M16 2v28" stroke="black" stroke-width="1.15"/></mask></defs><path d="M16 0c1.4 9.6 4.8 13 16 16-11.2 3-14.6 6.4-16 16C14.6 22.4 11.2 19 0 16 11.2 13 14.6 9.6 16 0Z" mask="url(#story-art-polaris-pol-mark)"/><circle cx="16" cy="16" r="1.2"/></svg></mask></defs><rect width="320" height="304" fill="url(#story-art-polaris-pixels)" mask="url(#story-art-polaris-silhouette)"/></svg><span class="rf-story-brand">POLARIS</span><span class="rf-story-fig">FIG 4.0</span></div>
+</article></div>
+        <div class="rf-story-controls"><div class="rf-story-selector" aria-label="Select example story"><button type="button" data-rf-story="0" aria-pressed="true">UpGrid</button><button type="button" data-rf-story="1" aria-pressed="false">ARCHER</button><button type="button" data-rf-story="2" aria-pressed="false">VELLAR</button><button type="button" data-rf-story="3" aria-pressed="false">POLARIS</button></div><div class="rf-story-pager"><button type="button" class="rf-story-arrow" data-story-step="-1" aria-label="Previous story">←</button><span class="rf-story-pos">01 / 04</span><button type="button" class="rf-story-arrow" data-story-step="1" aria-label="Next story">→</button></div></div>
+      </section>
+      <section class="rf-section rf-pricing" id="pricing" aria-labelledby="pricing-title">
+        <div class="rf-pricing-layout">
+          <div class="rf-pricing-intro"><div><p class="rf-kicker">Pricing / example plans</p><h2 class="rf-section-title" id="pricing-title">A plan for every stage of your team.</h2><p class="rf-section-desc">Start with what you need and upgrade as your team grows.</p></div>
+          <div class="rf-billing" aria-label="Billing period"><button type="button" data-rf-bill="monthly" aria-pressed="true">Monthly</button><button type="button" data-rf-bill="annual" aria-pressed="false">Annually</button></div>
+          <a class="rf-text-link" href="pricing.html">Compare all plans <span aria-hidden="true">↗</span></a></div>
+          <div class="rf-pricing-plans"><article class="rf-plan" id="home-plan-free" data-monthly="0" data-annual="0"><div><h3>Free</h3><p>Try the workspace and get familiar with agent-assisted development.</p></div><div class="rf-plan-cost"><strong data-price>$0</strong><span>For exploring ReFrame</span></div><a class="rf-plan-link" href="pricing.html#free" aria-label="See Free plan details">↗</a></article>
+<article class="rf-plan" id="home-plan-team" data-monthly="24" data-annual="20"><div><h3>Team</h3><p>For software teams working together on code, tests and releases.</p></div><div class="rf-plan-cost"><strong data-price>$24</strong><span>Per seat / month</span></div><a class="rf-plan-link" href="pricing.html#team" aria-label="See Team plan details">↗</a></article>
+<article class="rf-plan" id="home-plan-business" data-monthly="48" data-annual="40"><div><h3>Business</h3><p>For growing teams with more requirements around access and releases.</p></div><div class="rf-plan-cost"><strong data-price>$48</strong><span>Per seat / month</span></div><a class="rf-plan-link" href="pricing.html#business" aria-label="See Business plan details">↗</a></article></div>
+        </div>
+      </section>
+      <section class="rf-cta" aria-labelledby="rf-cta-title">
+        <div><p class="rf-kicker">Get started</p><h2 class="rf-section-title" id="rf-cta-title">Build more. Wait less.</h2><p class="rf-section-desc">Give your team more time to build and get changes to customers sooner.</p></div>
+        <div class="row"><a class="go" href="app.html"><span>Try ReFrame</span><i aria-hidden="true">→</i></a><a class="alt fr" href="pricing.html">View plans</a></div>
+      </section>
+</main>
+<footer class="rf-footer"><div class="rf-footer-top"><div class="rf-footer-brand"><a class="logo" href="index.html"
+        ><svg class="mark" viewBox="0 0 32 32" aria-hidden="true">
+          <path d="M2 2v28h28L2 2Zm7 10 15 15H9V12Z" fill="currentColor" fill-rule="evenodd" />
+          <path d="M2 20h28v2H2z" fill="#000" /></svg
+        >ReFrame</a
+      ><p>Software development for teams and agents.</p></div><nav class="rf-footer-group" aria-label="Product"><h3>Product</h3><a href="#product">Workspace</a><a href="#benefits">Benefits</a><a href="pricing.html">Pricing</a></nav><nav class="rf-footer-group" aria-label="Explore"><h3>Explore</h3><a href="#customers">Customer stories</a><a href="customers.html">All example stories</a><a href="pricing.html#compare">Compare plans</a></nav><nav class="rf-footer-group" aria-label="Get started"><h3>Get started</h3><a href="app.html">Open ReFrame</a><a href="#product">Product preview</a></nav></div><div class="rf-footer-bottom"><span>© 2026 ReFrame</span><a href="#top" aria-label="Back to top">Back to top ↑</a></div></footer>
     <script>
       const stage = document.querySelector(".stage"),
         app = stage.firstElementChild;
@@ -1358,7 +1517,7 @@
           if (!d.getElementById('product-embed-style')) {
             const style = d.createElement('style');
             style.id = 'product-embed-style';
-            style.textContent = '.rf-acc{display:none!important}';
+            style.textContent = '.rf-acc,.shell>.sidebar{display:none!important}.shell{display:block!important;width:100%!important;height:100dvh!important}#workspace.canvas{width:100%!important;height:100%!important;min-width:0!important;padding:0!important;max-width:none!important;margin:0!important}';
             d.head.append(style);
           }
           if (typeof w.fGo === 'function') w.fGo(current, data[current][0]);
@@ -1403,5 +1562,19 @@
     })();
     </script>
 
-  </body>
+  
+<script>
+(() => {
+  let current=0;
+  const slides=[...document.querySelectorAll('.rf-story-slide')], choices=[...document.querySelectorAll('[data-rf-story]')];
+  const setStory = n => {current=(n+slides.length)%slides.length;slides.forEach((p,i)=>p.hidden=i!==current);choices.forEach((b,i)=>b.setAttribute('aria-pressed',String(i===current)));document.querySelector('.rf-story-pos').textContent=String(current+1).padStart(2,'0')+' / '+String(slides.length).padStart(2,'0');};
+  choices.forEach(b=>b.addEventListener('click',()=>setStory(+b.dataset.rfStory)));
+  document.querySelectorAll('[data-story-step]').forEach(b=>b.addEventListener('click',()=>setStory(current+Number(b.dataset.storyStep))));
+  const bills=[...document.querySelectorAll('[data-rf-bill]')];
+  bills.forEach(b=>b.addEventListener('click',()=>{const mode=b.dataset.rfBill;bills.forEach(x=>x.setAttribute('aria-pressed',String(x===b)));document.querySelectorAll('.rf-plan').forEach(p=>p.querySelector('[data-price]').textContent='
+</html>
++p.dataset[mode]);}));
+})();
+</script>
+</body>
 </html>
