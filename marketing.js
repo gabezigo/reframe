@@ -33,4 +33,43 @@ const support=document.querySelector("#support-question");if(support){const ques
 const input=document.querySelector("#docs-main-search"),results=document.querySelector("#docs-results");if(input&&results){const links=[...document.querySelectorAll("[data-doc-link][data-search]")];input.addEventListener("input",()=>{const q=input.value.trim().toLowerCase();results.replaceChildren();results.hidden=!q;if(!q)return;const found=links.filter(a=>a.dataset.search.toLowerCase().includes(q));const heading=document.createElement("h2");heading.textContent=found.length?found.length+" matching guides":"No matching guides";results.append(heading);found.forEach(a=>{const link=document.createElement("a");link.href=a.href;link.textContent=a.textContent;results.append(link)});});input.after(results);}
 })();
 
-(()=>{const previews=document.querySelectorAll(".rf-live-product");if(!previews.length)return;const resize=()=>previews.forEach(p=>{const iframe=p.querySelector("iframe");if(iframe&&p.clientWidth)iframe.style.transform="scale("+p.clientWidth/1200+")"});resize();if(typeof ResizeObserver!=="undefined"){const observer=new ResizeObserver(resize);previews.forEach(p=>observer.observe(p))}else window.addEventListener("resize",resize);})();
+(()=>{const previews=document.querySelectorAll(".rf-live-product:not([data-preview-focus])");if(!previews.length)return;const resize=()=>previews.forEach(p=>{const iframe=p.querySelector("iframe");if(iframe&&p.clientWidth)iframe.style.transform="scale("+p.clientWidth/1200+")"});resize();if(typeof ResizeObserver!=="undefined"){const observer=new ResizeObserver(resize);previews.forEach(p=>observer.observe(p))}else window.addEventListener("resize",resize);})();
+;(()=> {
+ const views={Build:['limits','Start with a task.','Describe the outcome and follow the agent’s proposed plan and changes.'],
+ Review:['limits','Inspect the proposed changes.','See affected files, the proposed change and review context together.'],
+ Fix:['quota-fix','Investigate a defect.','Follow the reported issue to the affected files and inspect the proposed patch.'],
+ Test:['tests','Verify the behavior.','Review evidence and investigate checks before deciding whether to approve the change.'],
+ Deploy:['production','Review the deployment.','Keep deployment preparation and approval in view.'],
+ Release:['v2.8.2','Prepare the release.','Review the proposed release notes and decide what ships.']};
+ const apply=preview=>{
+  const frame=preview.querySelector('iframe'),view=preview.dataset.previewView,info=views[view];
+  if(!frame||!info)return;
+  try{
+   const doc=frame.contentDocument,win=frame.contentWindow;
+   if(!doc||!doc.head||doc.URL==='about:blank')return;
+   if(!doc.getElementById('product-embed-style')){
+    const style=doc.createElement('style');style.id='product-embed-style';
+    style.textContent='.rf-acc,.shell>.sidebar{display:none!important}.shell{display:block!important;width:100%!important;height:100dvh!important}#workspace.canvas{width:100%!important;height:100%!important;min-width:0!important;padding:0!important;max-width:none!important;margin:0!important}';
+    doc.head.append(style);
+   }
+   if(typeof win.fGo==='function')win.fGo(view,info[0]);
+   else{doc.querySelector('#rail [data-view="'+view+'"]')?.click();doc.querySelector('[data-session="'+info[0]+'"]')?.click();}
+  }catch(e){console.warn('Preview could not switch views',e);}
+ };
+ const previews=[...document.querySelectorAll('[data-preview-view]')];
+ const resize=()=>previews.forEach(preview=>{
+  const frame=preview.querySelector('iframe'),w=preview.clientWidth;if(!frame||!w)return;
+  const virtual=w<420?680:w<730?920:1200;
+  frame.style.width=virtual+'px';frame.style.height=virtual*10/16+'px';frame.style.transform='scale('+w/virtual+')';
+ });
+ previews.forEach(p=>{const f=p.querySelector('iframe');f?.addEventListener('load',()=>{resize();apply(p)});if(f?.contentDocument?.readyState==='complete')apply(p)});
+ resize();if(previews.length&&typeof ResizeObserver!=='undefined'){const observer=new ResizeObserver(resize);previews.forEach(p=>observer.observe(p))}
+ document.querySelectorAll('[data-preview-group]').forEach(group=>{
+  const preview=group.querySelector('[data-preview-view]'),heading=group.querySelector('[data-preview-heading]'),description=group.querySelector('[data-preview-description]');
+  group.querySelectorAll('[data-preview-tab]').forEach(button=>button.addEventListener('click',()=>{
+   const view=button.dataset.previewTab;if(!views[view]||!preview)return;
+   preview.dataset.previewView=view;group.querySelectorAll('[data-preview-tab]').forEach(b=>b.setAttribute('aria-pressed',String(b===button)));
+   if(heading)heading.textContent=views[view][1];if(description)description.textContent=views[view][2];apply(preview);
+  }));
+ });
+})();
