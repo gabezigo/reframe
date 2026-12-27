@@ -194,6 +194,41 @@ body.rf-view-pricing,body.rf-view-pricing :is(h1,h2,h3,h4,h5,h6,p,li,span,a,butt
  .rf-pricing-page .rf-selected-price{font-size:12px}
  .rf-pricing-page .rf-price-help{padding:48px var(--page-gutter)}
 }
+
+/* Deliberate pricing rhythm: generous section separation, consistent content insets. */
+.rf-view-pricing .rf-pricing-page{--pricing-gap:clamp(136px,11vw,200px);--pricing-inner:clamp(48px,4.5vw,76px);--page-gutter:clamp(28px,5vw,88px)}
+.rf-pricing-page .rf-pricing-masthead{padding-top:clamp(128px,10vw,176px);padding-bottom:var(--pricing-inner);gap:40px}
+.rf-pricing-page .rf-pricing-masthead .rf-intro-text{margin-top:24px}
+.rf-view-pricing .rf-pricing-page .rf-pricing-bleed .rf-plan{padding:clamp(44px,4.5vw,72px)}
+.rf-view-pricing .rf-pricing-page .rf-plan-action{margin-block:30px}
+.rf-view-pricing .rf-pricing-page .rf-plan-includes li{padding-block:15px}
+.rf-pricing-page .rf-price-availability{padding-top:28px;gap:20px}
+.rf-pricing-page .rf-price-matrix-section,.rf-pricing-page .rf-price-faq{padding-top:var(--pricing-gap)}
+.rf-pricing-page .rf-section-head{padding-bottom:var(--pricing-inner)}
+.rf-pricing-page .rf-section-head .rf-kicker{margin-bottom:18px}
+.rf-pricing-page .rf-section-head .rf-section-desc{margin-top:20px}
+.rf-pricing-page .rf-price-questions{gap:20px}
+.rf-pricing-page .rf-price-help{margin-top:var(--pricing-gap);padding-block:clamp(76px,8vw,128px);gap:32px}
+.rf-view-pricing .rf-pricing-page{padding-bottom:var(--pricing-inner)}
+@media(max-width:1199px){
+ .rf-view-pricing .rf-pricing-page{--pricing-gap:136px;--pricing-inner:48px}
+ .rf-pricing-page .rf-compare-selector{padding-bottom:32px}
+ .rf-view-pricing .rf-pricing-page .rf-price-matrix tr{padding-block:18px}
+ .rf-view-pricing .rf-pricing-page .rf-price-matrix tr.rf-compare-group{padding-block:21px}
+}
+@media(max-width:950px){
+ .rf-view-pricing .rf-pricing-page{--pricing-gap:128px;--pricing-inner:44px}
+ .rf-pricing-page .rf-pricing-masthead{padding-top:128px;gap:36px}
+ .rf-view-pricing .rf-pricing-page .rf-pricing-bleed .rf-plan{padding:48px var(--page-gutter)}
+ .rf-pricing-page .rf-price-help{padding-block:72px}
+}
+@media(max-width:700px){
+ .rf-view-pricing .rf-pricing-page{--pricing-gap:120px;--pricing-inner:40px;--page-gutter:clamp(24px,6.5vw,36px)}
+ .rf-pricing-page .rf-pricing-masthead{padding-top:112px;gap:32px}
+ .rf-view-pricing .rf-pricing-page .rf-pricing-bleed .rf-plan{padding:44px var(--page-gutter)}
+ .rf-pricing-page .rf-price-questions{gap:16px}
+ .rf-pricing-page .rf-price-help{padding-block:64px}
+}
 </style>
 </head><body class="rf-subpage rf-view-pricing" id="top"><header><a class="logo" href="index.html"
         ><svg class="mark" viewBox="0 0 32 32" aria-hidden="true">
