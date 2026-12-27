@@ -246,6 +246,11 @@
 .rf-customers-page .rf-story-row .rf-row-identity .rf-row-fig{position:static;left:auto;top:auto;display:block;line-height:1.4}
 .rf-customers-page .rf-story-row .rf-row-identity .rf-row-company{margin:0;align-self:flex-start}
 @media(max-width:700px){.rf-customers-page .rf-story-gallery .rf-story-row{padding-top:var(--rf-card-padding)}}
+@media(max-width:700px){
+.rf-customers-page .rf-story-gallery .rf-story-row{grid-template-areas:"company logo" "industry industry" "title title" "link link"}
+.rf-customers-page .rf-story-gallery .rf-story-row .rf-story-art{align-self:start;justify-content:flex-end;min-height:0;margin:0}
+.rf-customers-page .rf-story-row .rf-row-identity{align-self:start}
+}
 </style></head><body class="rf-subpage rf-view-customers" id="top"><header><a class="logo" href="index.html"
         ><svg class="mark" viewBox="0 0 32 32" aria-hidden="true">
           <path d="M2 2v28h28L2 2Zm7 10 15 15H9V12Z" fill="currentColor" fill-rule="evenodd" />
