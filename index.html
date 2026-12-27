@@ -1608,31 +1608,20 @@
   <div class="rf-story-art"><svg class="rf-story-watermark rf-story-lit rf-story-eclipse" viewBox="0 0 320 304" aria-hidden="true" xmlns="http://www.w3.org/2000/svg"><defs>
  <mask id="rf-lit-upgrid-shape" maskUnits="userSpaceOnUse" x="0" y="0" width="320" height="304"><rect width="320" height="304" fill="black"/><svg x="35" y="12" width="250" height="250" color="#fff"  viewBox="0 0 32 32" aria-hidden="true"><defs><mask id="rf-watermark-upgrid-cut"><rect width="32" height="32" fill="white"/><path d="M10 20h10v10M20 10h10" fill="none" stroke="black" stroke-width="2.4"/></mask></defs><path d="M2 30V20h8V10h10V2h10v28Z" fill="currentColor" mask="url(#rf-watermark-upgrid-cut)"/></svg></mask>
  <filter id="rf-lit-upgrid-edge-filter" x="-20%" y="-20%" width="140%" height="140%" color-interpolation-filters="sRGB">
- <feMorphology in="SourceAlpha" operator="dilate" radius=".85" result="outer"/><feMorphology in="SourceAlpha" operator="erode" radius=".25" result="inner"/>
- <feComposite in="outer" in2="inner" operator="out" result="edge"/><feFlood flood-color="#fff" result="white"/><feComposite in="white" in2="edge" operator="in"/>
+ <feGaussianBlur in="SourceAlpha" stdDeviation=".55" result="softEdge"/><feComposite in="softEdge" in2="SourceAlpha" operator="out" result="outerRim"/><feComponentTransfer in="outerRim" result="edge"><feFuncA type="linear" slope="3.4"/></feComponentTransfer><feFlood flood-color="#fff" result="white"/><feComposite in="white" in2="edge" operator="in"/>
  </filter>
  <mask id="rf-lit-upgrid-edge" maskUnits="userSpaceOnUse" x="0" y="0" width="320" height="304"><g filter="url(#rf-lit-upgrid-edge-filter)"><rect width="320" height="304" fill="#fff" mask="url(#rf-lit-upgrid-shape)"/></g></mask>
  <mask id="rf-lit-upgrid-outside" maskUnits="userSpaceOnUse" x="0" y="0" width="320" height="304"><rect width="320" height="304" fill="#fff"/><rect width="320" height="304" fill="#000" mask="url(#rf-lit-upgrid-shape)"/></mask>
- <radialGradient id="rf-lit-upgrid-rim" cx="258" cy="37" r="163" gradientUnits="userSpaceOnUse">
- <stop offset="0%" stop-color="#f3f9e8" stop-opacity="1"/><stop offset="20%" stop-color="#eaf4d6" stop-opacity=".96"/><stop offset="42%" stop-color="#e4e4e7" stop-opacity=".58"/><stop offset="68%" stop-color="#a1a1aa" stop-opacity=".28"/><stop offset="100%" stop-color="#71717a" stop-opacity=".12"/>
- </radialGradient>
- <radialGradient id="rf-lit-upgrid-scatter" cx="258" cy="37" r="92" gradientUnits="userSpaceOnUse">
- <stop offset="0%" stop-color="#e4efc5" stop-opacity=".83"/><stop offset="12%" stop-color="#e4efc5" stop-opacity=".4"/><stop offset="32%" stop-color="#dce5ce" stop-opacity=".11"/><stop offset="64%" stop-color="#dce5ce" stop-opacity=".025"/><stop offset="100%" stop-color="#dce5ce" stop-opacity="0"/>
- </radialGradient>
- <radialGradient id="rf-lit-upgrid-crest" cx="258" cy="37" r="47" gradientUnits="userSpaceOnUse"><stop stop-color="#fff" stop-opacity="1"/><stop offset=".45" stop-color="#effbdc" stop-opacity=".85"/><stop offset="1" stop-color="#effbdc" stop-opacity="0"/></radialGradient>
- <filter id="rf-lit-upgrid-tight" x="-40%" y="-40%" width="180%" height="180%"><feGaussianBlur stdDeviation="1.6"/></filter>
- <filter id="rf-lit-upgrid-wide" x="-60%" y="-60%" width="220%" height="220%"><feGaussianBlur stdDeviation="8"/></filter>
- <filter id="rf-lit-upgrid-atmosphere" x="-80%" y="-80%" width="260%" height="260%"><feGaussianBlur stdDeviation="16"/></filter>
+ <radialGradient id="rf-lit-upgrid-rim" cx="258" cy="37" r="163" gradientUnits="userSpaceOnUse"><stop offset="0%" stop-color="#f7faef" stop-opacity="1"/><stop offset="20%" stop-color="#eaf1df" stop-opacity=".95"/><stop offset="42%" stop-color="#c6c6c9" stop-opacity=".45"/><stop offset="68%" stop-color="#8d8d93" stop-opacity=".23"/><stop offset="100%" stop-color="#64646b" stop-opacity=".08"/></radialGradient>
+ <filter id="rf-lit-upgrid-wide" x="-60%" y="-60%" width="220%" height="220%"><feGaussianBlur stdDeviation="4"/></filter>
+ <filter id="rf-lit-upgrid-atmosphere" x="-80%" y="-80%" width="260%" height="260%"><feGaussianBlur stdDeviation="10"/></filter>
  <linearGradient id="rf-lit-upgrid-fade-gradient" x1="0%" y1="0%" x2="0%" y2="100%"><stop offset="0%" stop-color="#fff"/><stop offset="62%" stop-color="#fff" stop-opacity=".92"/><stop offset="86%" stop-color="#fff" stop-opacity=".12"/><stop offset="100%" stop-color="#fff" stop-opacity="0"/></linearGradient>
  <mask id="rf-lit-upgrid-fade" maskUnits="userSpaceOnUse" x="0" y="0" width="320" height="304"><rect width="320" height="304" fill="url(#rf-lit-upgrid-fade-gradient)"/></mask>
  </defs>
  <g mask="url(#rf-lit-upgrid-fade)">
- <g mask="url(#rf-lit-upgrid-outside)"><circle cx="258" cy="37" r="73" fill="url(#rf-lit-upgrid-scatter)" filter="url(#rf-lit-upgrid-atmosphere)" opacity=".94"/><circle cx="258" cy="37" r="31" fill="url(#rf-lit-upgrid-scatter)" filter="url(#rf-lit-upgrid-wide)" opacity=".92"/></g>
+ <g mask="url(#rf-lit-upgrid-outside)"><g filter="url(#rf-lit-upgrid-atmosphere)" opacity=".40"><rect width="320" height="304" fill="url(#rf-lit-upgrid-rim)" mask="url(#rf-lit-upgrid-edge)"/></g><g filter="url(#rf-lit-upgrid-wide)" opacity=".72"><rect width="320" height="304" fill="url(#rf-lit-upgrid-rim)" mask="url(#rf-lit-upgrid-edge)"/></g></g>
  <rect width="320" height="304" fill="#050506" mask="url(#rf-lit-upgrid-shape)"/>
- <g filter="url(#rf-lit-upgrid-tight)" opacity=".88"><rect width="320" height="304" fill="url(#rf-lit-upgrid-rim)" mask="url(#rf-lit-upgrid-edge)"/></g>
  <rect width="320" height="304" fill="url(#rf-lit-upgrid-rim)" mask="url(#rf-lit-upgrid-edge)"/>
- <g filter="url(#rf-lit-upgrid-tight)"><rect width="320" height="304" fill="url(#rf-lit-upgrid-crest)" mask="url(#rf-lit-upgrid-edge)"/></g>
- <rect width="320" height="304" fill="url(#rf-lit-upgrid-crest)" mask="url(#rf-lit-upgrid-edge)"/>
  </g></svg><span class="rf-story-brand">UpGrid</span><span class="rf-story-fig">FIG 1.0</span></div>
 </article>
 <article class="rf-story-slide" data-story="1" hidden>
@@ -1650,31 +1639,20 @@
                                           <path d="M 16 1 L 32 29 L 0 29 Z" fill="currentColor" mask="url(#rf-watermark-archer-archer-mask)"/>
                                       </svg></mask>
  <filter id="rf-lit-archer-edge-filter" x="-20%" y="-20%" width="140%" height="140%" color-interpolation-filters="sRGB">
- <feMorphology in="SourceAlpha" operator="dilate" radius=".85" result="outer"/><feMorphology in="SourceAlpha" operator="erode" radius=".25" result="inner"/>
- <feComposite in="outer" in2="inner" operator="out" result="edge"/><feFlood flood-color="#fff" result="white"/><feComposite in="white" in2="edge" operator="in"/>
+ <feGaussianBlur in="SourceAlpha" stdDeviation=".55" result="softEdge"/><feComposite in="softEdge" in2="SourceAlpha" operator="out" result="outerRim"/><feComponentTransfer in="outerRim" result="edge"><feFuncA type="linear" slope="3.4"/></feComponentTransfer><feFlood flood-color="#fff" result="white"/><feComposite in="white" in2="edge" operator="in"/>
  </filter>
  <mask id="rf-lit-archer-edge" maskUnits="userSpaceOnUse" x="0" y="0" width="320" height="304"><g filter="url(#rf-lit-archer-edge-filter)"><rect width="320" height="304" fill="#fff" mask="url(#rf-lit-archer-shape)"/></g></mask>
  <mask id="rf-lit-archer-outside" maskUnits="userSpaceOnUse" x="0" y="0" width="320" height="304"><rect width="320" height="304" fill="#fff"/><rect width="320" height="304" fill="#000" mask="url(#rf-lit-archer-shape)"/></mask>
- <radialGradient id="rf-lit-archer-rim" cx="213" cy="92" r="163" gradientUnits="userSpaceOnUse">
- <stop offset="0%" stop-color="#f3f9e8" stop-opacity="1"/><stop offset="20%" stop-color="#eaf4d6" stop-opacity=".96"/><stop offset="42%" stop-color="#e4e4e7" stop-opacity=".58"/><stop offset="68%" stop-color="#a1a1aa" stop-opacity=".28"/><stop offset="100%" stop-color="#71717a" stop-opacity=".12"/>
- </radialGradient>
- <radialGradient id="rf-lit-archer-scatter" cx="213" cy="92" r="92" gradientUnits="userSpaceOnUse">
- <stop offset="0%" stop-color="#e4efc5" stop-opacity=".83"/><stop offset="12%" stop-color="#e4efc5" stop-opacity=".4"/><stop offset="32%" stop-color="#dce5ce" stop-opacity=".11"/><stop offset="64%" stop-color="#dce5ce" stop-opacity=".025"/><stop offset="100%" stop-color="#dce5ce" stop-opacity="0"/>
- </radialGradient>
- <radialGradient id="rf-lit-archer-crest" cx="213" cy="92" r="47" gradientUnits="userSpaceOnUse"><stop stop-color="#fff" stop-opacity="1"/><stop offset=".45" stop-color="#effbdc" stop-opacity=".85"/><stop offset="1" stop-color="#effbdc" stop-opacity="0"/></radialGradient>
- <filter id="rf-lit-archer-tight" x="-40%" y="-40%" width="180%" height="180%"><feGaussianBlur stdDeviation="1.6"/></filter>
- <filter id="rf-lit-archer-wide" x="-60%" y="-60%" width="220%" height="220%"><feGaussianBlur stdDeviation="8"/></filter>
- <filter id="rf-lit-archer-atmosphere" x="-80%" y="-80%" width="260%" height="260%"><feGaussianBlur stdDeviation="16"/></filter>
+ <radialGradient id="rf-lit-archer-rim" cx="213" cy="92" r="163" gradientUnits="userSpaceOnUse"><stop offset="0%" stop-color="#f7faef" stop-opacity="1"/><stop offset="20%" stop-color="#eaf1df" stop-opacity=".95"/><stop offset="42%" stop-color="#c6c6c9" stop-opacity=".45"/><stop offset="68%" stop-color="#8d8d93" stop-opacity=".23"/><stop offset="100%" stop-color="#64646b" stop-opacity=".08"/></radialGradient>
+ <filter id="rf-lit-archer-wide" x="-60%" y="-60%" width="220%" height="220%"><feGaussianBlur stdDeviation="4"/></filter>
+ <filter id="rf-lit-archer-atmosphere" x="-80%" y="-80%" width="260%" height="260%"><feGaussianBlur stdDeviation="10"/></filter>
  <linearGradient id="rf-lit-archer-fade-gradient" x1="0%" y1="0%" x2="0%" y2="100%"><stop offset="0%" stop-color="#fff"/><stop offset="62%" stop-color="#fff" stop-opacity=".92"/><stop offset="86%" stop-color="#fff" stop-opacity=".12"/><stop offset="100%" stop-color="#fff" stop-opacity="0"/></linearGradient>
  <mask id="rf-lit-archer-fade" maskUnits="userSpaceOnUse" x="0" y="0" width="320" height="304"><rect width="320" height="304" fill="url(#rf-lit-archer-fade-gradient)"/></mask>
  </defs>
  <g mask="url(#rf-lit-archer-fade)">
- <g mask="url(#rf-lit-archer-outside)"><circle cx="213" cy="92" r="73" fill="url(#rf-lit-archer-scatter)" filter="url(#rf-lit-archer-atmosphere)" opacity=".94"/><circle cx="213" cy="92" r="31" fill="url(#rf-lit-archer-scatter)" filter="url(#rf-lit-archer-wide)" opacity=".92"/></g>
+ <g mask="url(#rf-lit-archer-outside)"><g filter="url(#rf-lit-archer-atmosphere)" opacity=".40"><rect width="320" height="304" fill="url(#rf-lit-archer-rim)" mask="url(#rf-lit-archer-edge)"/></g><g filter="url(#rf-lit-archer-wide)" opacity=".72"><rect width="320" height="304" fill="url(#rf-lit-archer-rim)" mask="url(#rf-lit-archer-edge)"/></g></g>
  <rect width="320" height="304" fill="#050506" mask="url(#rf-lit-archer-shape)"/>
- <g filter="url(#rf-lit-archer-tight)" opacity=".88"><rect width="320" height="304" fill="url(#rf-lit-archer-rim)" mask="url(#rf-lit-archer-edge)"/></g>
  <rect width="320" height="304" fill="url(#rf-lit-archer-rim)" mask="url(#rf-lit-archer-edge)"/>
- <g filter="url(#rf-lit-archer-tight)"><rect width="320" height="304" fill="url(#rf-lit-archer-crest)" mask="url(#rf-lit-archer-edge)"/></g>
- <rect width="320" height="304" fill="url(#rf-lit-archer-crest)" mask="url(#rf-lit-archer-edge)"/>
  </g></svg><span class="rf-story-brand">ARCHER</span><span class="rf-story-fig">FIG 2.0</span></div>
 </article>
 <article class="rf-story-slide" data-story="2" hidden>
@@ -1695,31 +1673,20 @@
                                           </g>
                                       </svg></mask>
  <filter id="rf-lit-vellar-edge-filter" x="-20%" y="-20%" width="140%" height="140%" color-interpolation-filters="sRGB">
- <feMorphology in="SourceAlpha" operator="dilate" radius=".85" result="outer"/><feMorphology in="SourceAlpha" operator="erode" radius=".25" result="inner"/>
- <feComposite in="outer" in2="inner" operator="out" result="edge"/><feFlood flood-color="#fff" result="white"/><feComposite in="white" in2="edge" operator="in"/>
+ <feGaussianBlur in="SourceAlpha" stdDeviation=".55" result="softEdge"/><feComposite in="softEdge" in2="SourceAlpha" operator="out" result="outerRim"/><feComponentTransfer in="outerRim" result="edge"><feFuncA type="linear" slope="3.4"/></feComponentTransfer><feFlood flood-color="#fff" result="white"/><feComposite in="white" in2="edge" operator="in"/>
  </filter>
  <mask id="rf-lit-vellar-edge" maskUnits="userSpaceOnUse" x="0" y="0" width="320" height="304"><g filter="url(#rf-lit-vellar-edge-filter)"><rect width="320" height="304" fill="#fff" mask="url(#rf-lit-vellar-shape)"/></g></mask>
  <mask id="rf-lit-vellar-outside" maskUnits="userSpaceOnUse" x="0" y="0" width="320" height="304"><rect width="320" height="304" fill="#fff"/><rect width="320" height="304" fill="#000" mask="url(#rf-lit-vellar-shape)"/></mask>
- <radialGradient id="rf-lit-vellar-rim" cx="232" cy="104" r="163" gradientUnits="userSpaceOnUse">
- <stop offset="0%" stop-color="#f3f9e8" stop-opacity="1"/><stop offset="20%" stop-color="#eaf4d6" stop-opacity=".96"/><stop offset="42%" stop-color="#e4e4e7" stop-opacity=".58"/><stop offset="68%" stop-color="#a1a1aa" stop-opacity=".28"/><stop offset="100%" stop-color="#71717a" stop-opacity=".12"/>
- </radialGradient>
- <radialGradient id="rf-lit-vellar-scatter" cx="232" cy="104" r="92" gradientUnits="userSpaceOnUse">
- <stop offset="0%" stop-color="#e4efc5" stop-opacity=".83"/><stop offset="12%" stop-color="#e4efc5" stop-opacity=".4"/><stop offset="32%" stop-color="#dce5ce" stop-opacity=".11"/><stop offset="64%" stop-color="#dce5ce" stop-opacity=".025"/><stop offset="100%" stop-color="#dce5ce" stop-opacity="0"/>
- </radialGradient>
- <radialGradient id="rf-lit-vellar-crest" cx="232" cy="104" r="47" gradientUnits="userSpaceOnUse"><stop stop-color="#fff" stop-opacity="1"/><stop offset=".45" stop-color="#effbdc" stop-opacity=".85"/><stop offset="1" stop-color="#effbdc" stop-opacity="0"/></radialGradient>
- <filter id="rf-lit-vellar-tight" x="-40%" y="-40%" width="180%" height="180%"><feGaussianBlur stdDeviation="1.6"/></filter>
- <filter id="rf-lit-vellar-wide" x="-60%" y="-60%" width="220%" height="220%"><feGaussianBlur stdDeviation="8"/></filter>
- <filter id="rf-lit-vellar-atmosphere" x="-80%" y="-80%" width="260%" height="260%"><feGaussianBlur stdDeviation="16"/></filter>
+ <radialGradient id="rf-lit-vellar-rim" cx="232" cy="104" r="163" gradientUnits="userSpaceOnUse"><stop offset="0%" stop-color="#f7faef" stop-opacity="1"/><stop offset="20%" stop-color="#eaf1df" stop-opacity=".95"/><stop offset="42%" stop-color="#c6c6c9" stop-opacity=".45"/><stop offset="68%" stop-color="#8d8d93" stop-opacity=".23"/><stop offset="100%" stop-color="#64646b" stop-opacity=".08"/></radialGradient>
+ <filter id="rf-lit-vellar-wide" x="-60%" y="-60%" width="220%" height="220%"><feGaussianBlur stdDeviation="4"/></filter>
+ <filter id="rf-lit-vellar-atmosphere" x="-80%" y="-80%" width="260%" height="260%"><feGaussianBlur stdDeviation="10"/></filter>
  <linearGradient id="rf-lit-vellar-fade-gradient" x1="0%" y1="0%" x2="0%" y2="100%"><stop offset="0%" stop-color="#fff"/><stop offset="62%" stop-color="#fff" stop-opacity=".92"/><stop offset="86%" stop-color="#fff" stop-opacity=".12"/><stop offset="100%" stop-color="#fff" stop-opacity="0"/></linearGradient>
  <mask id="rf-lit-vellar-fade" maskUnits="userSpaceOnUse" x="0" y="0" width="320" height="304"><rect width="320" height="304" fill="url(#rf-lit-vellar-fade-gradient)"/></mask>
  </defs>
  <g mask="url(#rf-lit-vellar-fade)">
- <g mask="url(#rf-lit-vellar-outside)"><circle cx="232" cy="104" r="73" fill="url(#rf-lit-vellar-scatter)" filter="url(#rf-lit-vellar-atmosphere)" opacity=".94"/><circle cx="232" cy="104" r="31" fill="url(#rf-lit-vellar-scatter)" filter="url(#rf-lit-vellar-wide)" opacity=".92"/></g>
+ <g mask="url(#rf-lit-vellar-outside)"><g filter="url(#rf-lit-vellar-atmosphere)" opacity=".40"><rect width="320" height="304" fill="url(#rf-lit-vellar-rim)" mask="url(#rf-lit-vellar-edge)"/></g><g filter="url(#rf-lit-vellar-wide)" opacity=".72"><rect width="320" height="304" fill="url(#rf-lit-vellar-rim)" mask="url(#rf-lit-vellar-edge)"/></g></g>
  <rect width="320" height="304" fill="#050506" mask="url(#rf-lit-vellar-shape)"/>
- <g filter="url(#rf-lit-vellar-tight)" opacity=".88"><rect width="320" height="304" fill="url(#rf-lit-vellar-rim)" mask="url(#rf-lit-vellar-edge)"/></g>
  <rect width="320" height="304" fill="url(#rf-lit-vellar-rim)" mask="url(#rf-lit-vellar-edge)"/>
- <g filter="url(#rf-lit-vellar-tight)"><rect width="320" height="304" fill="url(#rf-lit-vellar-crest)" mask="url(#rf-lit-vellar-edge)"/></g>
- <rect width="320" height="304" fill="url(#rf-lit-vellar-crest)" mask="url(#rf-lit-vellar-edge)"/>
  </g></svg><span class="rf-story-brand">VELLAR</span><span class="rf-story-fig">FIG 3.0</span></div>
 </article>
 <article class="rf-story-slide" data-story="3" hidden>
@@ -1728,31 +1695,20 @@
   <div class="rf-story-art"><svg class="rf-story-watermark rf-story-lit rf-story-eclipse" viewBox="0 0 320 304" aria-hidden="true" xmlns="http://www.w3.org/2000/svg"><defs>
  <mask id="rf-lit-polaris-shape" maskUnits="userSpaceOnUse" x="0" y="0" width="320" height="304"><rect width="320" height="304" fill="black"/><svg x="35" y="12" width="250" height="250" color="#fff"  viewBox="0 0 32 32" fill="currentColor" aria-hidden="true"><defs><mask id="rf-watermark-polaris-pol-mark"><rect width="32" height="32" fill="white"/><circle cx="16" cy="16" r="3.3" fill="black"/><path d="M2 16h28M16 2v28" stroke="black" stroke-width="1.15"/></mask></defs><path d="M16 0c1.4 9.6 4.8 13 16 16-11.2 3-14.6 6.4-16 16C14.6 22.4 11.2 19 0 16 11.2 13 14.6 9.6 16 0Z" mask="url(#rf-watermark-polaris-pol-mark)"/><circle cx="16" cy="16" r="1.2"/></svg></mask>
  <filter id="rf-lit-polaris-edge-filter" x="-20%" y="-20%" width="140%" height="140%" color-interpolation-filters="sRGB">
- <feMorphology in="SourceAlpha" operator="dilate" radius=".85" result="outer"/><feMorphology in="SourceAlpha" operator="erode" radius=".25" result="inner"/>
- <feComposite in="outer" in2="inner" operator="out" result="edge"/><feFlood flood-color="#fff" result="white"/><feComposite in="white" in2="edge" operator="in"/>
+ <feGaussianBlur in="SourceAlpha" stdDeviation=".55" result="softEdge"/><feComposite in="softEdge" in2="SourceAlpha" operator="out" result="outerRim"/><feComponentTransfer in="outerRim" result="edge"><feFuncA type="linear" slope="3.4"/></feComponentTransfer><feFlood flood-color="#fff" result="white"/><feComposite in="white" in2="edge" operator="in"/>
  </filter>
  <mask id="rf-lit-polaris-edge" maskUnits="userSpaceOnUse" x="0" y="0" width="320" height="304"><g filter="url(#rf-lit-polaris-edge-filter)"><rect width="320" height="304" fill="#fff" mask="url(#rf-lit-polaris-shape)"/></g></mask>
  <mask id="rf-lit-polaris-outside" maskUnits="userSpaceOnUse" x="0" y="0" width="320" height="304"><rect width="320" height="304" fill="#fff"/><rect width="320" height="304" fill="#000" mask="url(#rf-lit-polaris-shape)"/></mask>
- <radialGradient id="rf-lit-polaris-rim" cx="213" cy="102" r="163" gradientUnits="userSpaceOnUse">
- <stop offset="0%" stop-color="#f3f9e8" stop-opacity="1"/><stop offset="20%" stop-color="#eaf4d6" stop-opacity=".96"/><stop offset="42%" stop-color="#e4e4e7" stop-opacity=".58"/><stop offset="68%" stop-color="#a1a1aa" stop-opacity=".28"/><stop offset="100%" stop-color="#71717a" stop-opacity=".12"/>
- </radialGradient>
- <radialGradient id="rf-lit-polaris-scatter" cx="213" cy="102" r="92" gradientUnits="userSpaceOnUse">
- <stop offset="0%" stop-color="#e4efc5" stop-opacity=".83"/><stop offset="12%" stop-color="#e4efc5" stop-opacity=".4"/><stop offset="32%" stop-color="#dce5ce" stop-opacity=".11"/><stop offset="64%" stop-color="#dce5ce" stop-opacity=".025"/><stop offset="100%" stop-color="#dce5ce" stop-opacity="0"/>
- </radialGradient>
- <radialGradient id="rf-lit-polaris-crest" cx="213" cy="102" r="47" gradientUnits="userSpaceOnUse"><stop stop-color="#fff" stop-opacity="1"/><stop offset=".45" stop-color="#effbdc" stop-opacity=".85"/><stop offset="1" stop-color="#effbdc" stop-opacity="0"/></radialGradient>
- <filter id="rf-lit-polaris-tight" x="-40%" y="-40%" width="180%" height="180%"><feGaussianBlur stdDeviation="1.6"/></filter>
- <filter id="rf-lit-polaris-wide" x="-60%" y="-60%" width="220%" height="220%"><feGaussianBlur stdDeviation="8"/></filter>
- <filter id="rf-lit-polaris-atmosphere" x="-80%" y="-80%" width="260%" height="260%"><feGaussianBlur stdDeviation="16"/></filter>
+ <radialGradient id="rf-lit-polaris-rim" cx="213" cy="102" r="163" gradientUnits="userSpaceOnUse"><stop offset="0%" stop-color="#f7faef" stop-opacity="1"/><stop offset="20%" stop-color="#eaf1df" stop-opacity=".95"/><stop offset="42%" stop-color="#c6c6c9" stop-opacity=".45"/><stop offset="68%" stop-color="#8d8d93" stop-opacity=".23"/><stop offset="100%" stop-color="#64646b" stop-opacity=".08"/></radialGradient>
+ <filter id="rf-lit-polaris-wide" x="-60%" y="-60%" width="220%" height="220%"><feGaussianBlur stdDeviation="4"/></filter>
+ <filter id="rf-lit-polaris-atmosphere" x="-80%" y="-80%" width="260%" height="260%"><feGaussianBlur stdDeviation="10"/></filter>
  <linearGradient id="rf-lit-polaris-fade-gradient" x1="0%" y1="0%" x2="0%" y2="100%"><stop offset="0%" stop-color="#fff"/><stop offset="62%" stop-color="#fff" stop-opacity=".92"/><stop offset="86%" stop-color="#fff" stop-opacity=".12"/><stop offset="100%" stop-color="#fff" stop-opacity="0"/></linearGradient>
  <mask id="rf-lit-polaris-fade" maskUnits="userSpaceOnUse" x="0" y="0" width="320" height="304"><rect width="320" height="304" fill="url(#rf-lit-polaris-fade-gradient)"/></mask>
  </defs>
  <g mask="url(#rf-lit-polaris-fade)">
- <g mask="url(#rf-lit-polaris-outside)"><circle cx="213" cy="102" r="73" fill="url(#rf-lit-polaris-scatter)" filter="url(#rf-lit-polaris-atmosphere)" opacity=".94"/><circle cx="213" cy="102" r="31" fill="url(#rf-lit-polaris-scatter)" filter="url(#rf-lit-polaris-wide)" opacity=".92"/></g>
+ <g mask="url(#rf-lit-polaris-outside)"><g filter="url(#rf-lit-polaris-atmosphere)" opacity=".40"><rect width="320" height="304" fill="url(#rf-lit-polaris-rim)" mask="url(#rf-lit-polaris-edge)"/></g><g filter="url(#rf-lit-polaris-wide)" opacity=".72"><rect width="320" height="304" fill="url(#rf-lit-polaris-rim)" mask="url(#rf-lit-polaris-edge)"/></g></g>
  <rect width="320" height="304" fill="#050506" mask="url(#rf-lit-polaris-shape)"/>
- <g filter="url(#rf-lit-polaris-tight)" opacity=".88"><rect width="320" height="304" fill="url(#rf-lit-polaris-rim)" mask="url(#rf-lit-polaris-edge)"/></g>
  <rect width="320" height="304" fill="url(#rf-lit-polaris-rim)" mask="url(#rf-lit-polaris-edge)"/>
- <g filter="url(#rf-lit-polaris-tight)"><rect width="320" height="304" fill="url(#rf-lit-polaris-crest)" mask="url(#rf-lit-polaris-edge)"/></g>
- <rect width="320" height="304" fill="url(#rf-lit-polaris-crest)" mask="url(#rf-lit-polaris-edge)"/>
  </g></svg><span class="rf-story-brand">POLARIS</span><span class="rf-story-fig">FIG 4.0</span></div>
 </article></div>
         <div class="rf-story-controls"><div class="rf-story-selector" aria-label="Select example story"><button type="button" data-rf-story="0" aria-pressed="true">UpGrid</button><button type="button" data-rf-story="1" aria-pressed="false">ARCHER</button><button type="button" data-rf-story="2" aria-pressed="false">VELLAR</button><button type="button" data-rf-story="3" aria-pressed="false">POLARIS</button></div><div class="rf-story-pager"><button type="button" class="rf-story-arrow" data-story-step="-1" aria-label="Previous story"><svg viewBox="0 0 24 24" fill="none"><path stroke="currentColor" stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M5 12H18.0587M12.1229 5L18.8261 11.5875C19.058 11.8153 19.058 12.1847 18.8261 12.4125L12.1229 19"/></svg></button><span class="rf-story-pos">01 / 04</span><button type="button" class="rf-story-arrow" data-story-step="1" aria-label="Next story"><svg viewBox="0 0 24 24" fill="none"><path stroke="currentColor" stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M5 12H18.0587M12.1229 5L18.8261 11.5875C19.058 11.8153 19.058 12.1847 18.8261 12.4125L12.1229 19"/></svg></button></div></div>
