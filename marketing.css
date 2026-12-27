@@ -2210,3 +2210,59 @@
 
 /* Keep sticky editorial navigation functional without horizontal overflow. */
 .rf-subpage .rf-page{overflow:clip}
+
+/* Canonical homepage visual system — marketing pages use the same hierarchy and light masks. */
+.rf-subpage .rf-page{--page-pad:calc(var(--x) + clamp(0px,3.2vw,64px));--rule:#ffffff16;--soft:var(--sub);--paper:#000;background:#000;overflow:clip}
+.rf-subpage .rf-page .rf-display-title{
+  display:block;font-family:var(--mono);font-weight:300;font-size:clamp(25px,2.5vw,40px);line-height:1.4;letter-spacing:.35em;text-transform:uppercase;text-wrap:balance;
+  color:var(--ink);background:none;-webkit-text-fill-color:currentColor;
+  max-width:100%;padding-inline:1.4ch;margin:0 0 24px;margin-inline-start:-1.4ch;
+  -webkit-mask-image:linear-gradient(90deg,transparent 0%,#000 12%,#000 88%,transparent 100%);mask-image:linear-gradient(90deg,transparent 0%,#000 12%,#000 88%,transparent 100%);
+}
+.rf-subpage .rf-page .rf-design-intro .rf-kicker,.rf-subpage .rf-page .rf-band-title .rf-kicker,.rf-subpage .rf-page .rf-doc-home-heading .rf-kicker{font:400 12px/1.4 var(--mono);letter-spacing:.14em;text-transform:uppercase;color:#B3D957;margin:0 0 20px}
+.rf-subpage .rf-page .rf-band-title h2,.rf-subpage .rf-page .rf-special-band>h2,.rf-subpage .rf-page .rf-about-manifesto h2,.rf-subpage .rf-page .rf-about-product h2,.rf-subpage .rf-page .rf-about-principles h2,.rf-subpage .rf-page .rf-about-next h2,.rf-subpage .rf-page .rf-career-values h2,.rf-subpage .rf-page .rf-security-disclosure h2,.rf-subpage .rf-page .rf-agent-sequence h2,.rf-subpage .rf-page .rf-agent-more h2,.rf-subpage .rf-page .rf-editorial>h2,.rf-subpage .rf-page .rf-directory-aside h2,.rf-subpage .rf-page .rf-docbody [data-doc-panel="home"]>h2{
+  font:300 clamp(19px,1.9vw,27px)/1.4 var(--mono);letter-spacing:.35em;text-transform:uppercase;text-wrap:balance;color:var(--ink);margin:0 0 24px;
+  padding-inline:1.4ch;margin-inline-start:-1.4ch;
+  -webkit-mask-image:linear-gradient(90deg,transparent 0%,#000 12%,#000 88%,transparent 100%);mask-image:linear-gradient(90deg,transparent 0%,#000 12%,#000 88%,transparent 100%);
+}
+.rf-subpage .rf-page .rf-story-feature h2,.rf-subpage .rf-page .rf-timeline h2,.rf-subpage .rf-page .rf-blog-card h2,.rf-subpage .rf-page .rf-blog-feature-copy h2,.rf-subpage .rf-page .rf-case-narrative h2,.rf-subpage .rf-page .rf-longread h2,.rf-subpage .rf-page .rf-plan h3,.rf-subpage .rf-page .rf-principle-card h3,.rf-subpage .rf-page .rf-step-line h3,.rf-subpage .rf-page .rf-price-featureband h3{
+  font-family:var(--mono);font-weight:400;letter-spacing:-.035em;line-height:1.25;color:var(--ink);
+}
+.rf-subpage .rf-page .rf-principle-card h3,.rf-subpage .rf-page .rf-step-line h3,.rf-subpage .rf-page .rf-price-featureband h3{font-size:clamp(19px,1.5vw,24px);margin-bottom:14px}
+.rf-subpage .rf-page .rf-intro-text,.rf-subpage .rf-page .rf-intro-aside p{font:400 clamp(16px,1.15vw,18px)/1.6 "DM Sans",system-ui,sans-serif;color:var(--sub)}
+.rf-subpage .rf-page .rf-principle-card p,.rf-subpage .rf-page .rf-price-featureband p,.rf-subpage .rf-page .rf-integration p,.rf-subpage .rf-page .rf-docgrid small,.rf-subpage .rf-page .rf-blog-card p,.rf-subpage .rf-page .rf-step-line p{font:400 16px/1.6 "DM Sans",system-ui,sans-serif;color:var(--sub)}
+.rf-subpage .rf-page .rf-text-link{font-size:14px;color:#c5c4cb}
+.rf-subpage .rf-page .rf-text-link:hover{color:#B3D957}
+.rf-subpage .rf-page .rf-note,.rf-subpage .rf-page .rf-scenario-note{font-size:14px;line-height:1.6;color:#a7a7ae}
+.rf-subpage .rf-page .rf-plan-includes li,.rf-subpage .rf-page .rf-compare td{font-size:16px}
+.rf-subpage .rf-page .rf-plan p{color:var(--sub)}
+.rf-subpage .rf-page .rf-plan-cost strong{color:var(--ink)}
+.rf-subpage .rf-page .rf-plan-recommended{color:#B3D957}
+.rf-subpage .rf-page .rf-plan-featured{background:radial-gradient(ellipse at 100% 0%,#b3d9570b,transparent 58%),#000;border-color:#ffffff1a}
+.rf-subpage .rf-page .rf-plan-featured .rf-plan-grid{top:0;right:0;bottom:auto;left:auto;width:70%;height:60%;mask-image:linear-gradient(to left,#000 8%,transparent 88%),linear-gradient(to bottom,#000 0%,#000 25%,transparent 100%);mask-composite:intersect}
+.rf-subpage .rf-page .rf-live-product{
+  position:relative;display:block;container-type:inline-size;width:100%;aspect-ratio:16/10;overflow:hidden;isolation:isolate;background:#000;
+  -webkit-mask-image:linear-gradient(90deg,transparent,#000 9%,#000 93%,transparent),linear-gradient(#000 0 72%,transparent 100%);-webkit-mask-composite:source-in;
+  mask-image:linear-gradient(90deg,transparent,#000 9%,#000 93%,transparent),linear-gradient(#000 0 72%,transparent 100%);mask-composite:intersect;
+}
+.rf-subpage .rf-page .rf-live-product iframe{position:absolute;top:0;left:0;display:block;border:0;background:#000;width:1200px;height:750px;transform-origin:top left;transform:scale(calc(100cqw / 1200px));pointer-events:none}
+.rf-subpage .rf-page .rf-agents-image .rf-live-product,.rf-subpage .rf-page .rf-about-screenshot .rf-live-product{width:112%;max-width:none;transform:translateX(5%)}
+.rf-subpage .rf-page .rf-auth-visual .rf-live-product{opacity:.8}
+.rf-subpage .rf-page .rf-auth-visual-title{position:relative;bottom:auto;margin-top:-28px;margin-bottom:30px;align-self:end}
+.rf-subpage .rf-page .rf-release-feed .rf-live-product{margin-block:30px 40px;border:0}
+.rf-footer-group h3{font:600 18px/1.35 "DM Sans",system-ui,sans-serif;color:#fff;margin-bottom:22px}
+.rf-footer-group a{font:400 16px/1.5 "DM Sans",system-ui,sans-serif;color:#b6b6bc;margin-bottom:15px}
+.rf-footer-bottom,.rf-footer-bottom .rf-social-links a{font:400 16px/1.5 "DM Sans",system-ui,sans-serif;color:#b6b6bc}
+.rf-newsletter .rf-newsletter-note,.rf-newsletter p{font-size:15px;line-height:1.6}
+@media(max-width:1100px){
+ .rf-subpage .rf-page{--page-pad:var(--x)}
+ .rf-subpage .rf-page .rf-display-title{font-size:clamp(25px,3.2vw,35px);letter-spacing:.25em}
+}
+@media(max-width:760px){
+ .rf-subpage .rf-page{--page-pad:max(20px,var(--x))}
+ .rf-subpage .rf-page .rf-display-title{font-size:clamp(22px,5.5vw,31px);letter-spacing:.23em;line-height:1.4;text-wrap:balance;padding-inline:.9ch;margin-inline-start:-.9ch}
+ .rf-subpage .rf-page .rf-band-title h2,.rf-subpage .rf-page .rf-special-band>h2,.rf-subpage .rf-page .rf-about-manifesto h2,.rf-subpage .rf-page .rf-about-product h2,.rf-subpage .rf-page .rf-about-principles h2,.rf-subpage .rf-page .rf-about-next h2,.rf-subpage .rf-page .rf-career-values h2,.rf-subpage .rf-page .rf-security-disclosure h2,.rf-subpage .rf-page .rf-agent-sequence h2,.rf-subpage .rf-page .rf-agent-more h2,.rf-subpage .rf-page .rf-editorial>h2,.rf-subpage .rf-page .rf-directory-aside h2,.rf-subpage .rf-page .rf-docbody [data-doc-panel="home"]>h2{font-size:clamp(17px,4vw,22px);letter-spacing:.23em}
+ .rf-subpage .rf-page .rf-agents-image .rf-live-product,.rf-subpage .rf-page .rf-about-screenshot .rf-live-product{width:100%;transform:none}
+ .rf-footer-group h3{font-size:17px}
+ .rf-footer{padding-top:72px}
+}
