@@ -147,7 +147,7 @@
 .rf-story-result>span{font:400 15px/1.5 var(--sans);color:var(--sub)}
 .rf-story-result small{display:flex;align-items:center;gap:8px;font:400 12px/1.3 var(--mono);color:var(--accent-muted)}
 .rf-story-result small .rf-arrow{width:14px;height:14px}
-.rf-story-result:hover strong{color:var(--accent-muted)}
+
 .rf-customers-page .rf-customer-library{padding-top:var(--rf-section-gap)!important;padding-bottom:0}
 .rf-customers-page .rf-story-gallery{display:block;border:0}
 .rf-customers-page .rf-story-gallery .rf-story-row{display:grid!important;grid-template-columns:minmax(100px,1fr) minmax(190px,1.9fr) minmax(130px,1.15fr) minmax(110px,1fr) max-content;grid-template-areas:"company title logo industry link";gap:var(--rf-content-gap);align-items:center;background:transparent;min-height:112px;padding:var(--rf-content-gap) var(--rf-customer-gutter);border:0;border-top:1px solid var(--rule);transition:background .22s ease}
@@ -196,11 +196,11 @@
 }
 
 /* Customer index refinements: original crisp marks, left-aligned columns, and conversion typography. */
-.rf-customers-page .rf-story-results-intro{gap:var(--rf-content-gap);text-align:left}
+.rf-customers-page .rf-story-results-intro{gap:var(--rf-label-gap,16px);text-align:left}
 @media(min-width:1051px){.rf-customers-page .rf-story-results{align-items:center;padding-block:var(--rf-band-padding)} .rf-customers-page .rf-story-result{align-self:center}}
 .rf-customers-page .rf-story-results-intro h2{font:400 var(--rf-card-size)/1.35 var(--mono);max-inline-size:25ch;text-wrap:balance!important}
-.rf-customers-page .rf-story-results-intro .rf-text-link{color:var(--accent-muted)!important}
-.rf-customers-page .rf-story-result{gap:var(--rf-content-gap);text-align:left}
+.rf-customers-page .rf-story-results-intro .rf-text-link{color:var(--accent-muted)!important;font-size:16px}
+.rf-customers-page .rf-story-result{gap:var(--rf-space-2,8px);text-align:left}
 .rf-customers-page .rf-story-result strong{font-family:"JetBrains Mono",var(--mono);font-weight:400;font-size:clamp(30px,3.4vw,49px);letter-spacing:-.045em;line-height:1.08}
 .rf-customers-page .rf-story-result strong span{font-family:inherit;font-size:.65em;font-weight:400;letter-spacing:-.025em}
 .rf-customers-page .rf-story-result>span{max-inline-size:26ch;text-wrap:balance!important}
