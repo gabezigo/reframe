@@ -159,7 +159,7 @@ body.rf-view-integrations :is(h1,h2,h3,h4,p,a,button,span,label){text-wrap:balan
 /* ReFrame corner brackets and open, full-width mobile directory. */
 .rf-integrations-page .rf-int-request{gap:var(--rf-heading-gap,44px);padding-block:var(--rf-band-padding,80px)}
 .rf-integrations-page .rf-int-request .rf-section-title{display:block;width:auto;max-inline-size:none;overflow:visible;white-space:normal;text-wrap:balance!important;line-height:1.4}
-.rf-int-card .rf-int-logo{position:relative;border:1px solid rgba(255,255,255,.13)!important;border-radius:5px;background:transparent!important;box-shadow:none!important}
+.rf-int-card .rf-int-logo{position:relative;border:1px solid rgba(255,255,255,.23)!important;border-radius:5px;background:transparent!important;box-shadow:none!important}
 .rf-int-card .rf-int-logo::before,.rf-int-card .rf-int-logo::after{content:"";position:absolute;width:12px;height:12px;pointer-events:none;color:var(--accent-muted);opacity:.6}
 .rf-int-card .rf-int-logo::before{top:-1px;left:-1px;border-top:1px solid currentColor;border-left:1px solid currentColor;border-top-left-radius:5px}
 .rf-int-card .rf-int-logo::after{bottom:-1px;right:-1px;border-bottom:1px solid currentColor;border-right:1px solid currentColor;border-bottom-right-radius:5px}
@@ -169,6 +169,12 @@ body.rf-view-integrations :is(h1,h2,h3,h4,p,a,button,span,label){text-wrap:balan
  .rf-integrations-page .rf-int-card:last-child{border-bottom:1px solid var(--rule)}
  .rf-integrations-page .rf-int-request{gap:var(--rf-space-8,32px);padding-block:var(--rf-band-padding,64px)}
 }
+
+.rf-integrations-page .rf-int-request{display:grid;grid-template-columns:minmax(0,1fr);place-items:center;gap:var(--rf-space-10,40px);padding-block:var(--rf-space-16,64px)}
+.rf-integrations-page .rf-int-request>div{display:grid;justify-items:center;width:100%;max-width:none;text-align:center;margin:0;padding:0}
+.rf-integrations-page .rf-int-request .rf-section-title{width:max-content;max-width:100%;max-inline-size:100%;margin:0!important;padding:0!important;text-align:center;font:400 clamp(18px,1.55vw,24px)/1.4 var(--mono)!important;letter-spacing:.17em!important;white-space:nowrap!important;text-wrap:nowrap!important}
+.rf-integrations-page .rf-int-request .go.rf-page-cta-button{justify-self:center;align-self:center;width:max-content;max-width:100%;margin:0 auto!important}
+@media(max-width:700px){.rf-integrations-page .rf-int-request{padding-block:var(--rf-space-12,48px);gap:var(--rf-space-8,32px)}.rf-integrations-page .rf-int-request .rf-section-title{font-size:18px!important;letter-spacing:.1em!important;white-space:normal!important;text-wrap:balance!important}}
 </style></head><body class="rf-subpage rf-view-integrations" id="top"><header><a class="logo" href="index.html"
         ><svg class="mark" viewBox="0 0 32 32" aria-hidden="true">
           <path d="M2 2v28h28L2 2Zm7 10 15 15H9V12Z" fill="currentColor" fill-rule="evenodd" />
