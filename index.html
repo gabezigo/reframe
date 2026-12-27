@@ -1061,6 +1061,62 @@
   .intro h1 {font-size:clamp(24px,5.5vw,31px);letter-spacing:.23em;}
 }
 
+
+/* Product — full-bleed, actual application view. */
+@media (min-width: 761px) {
+  .intro > div:first-child {flex:1 1 0;container-type:inline-size;min-width:0;}
+  .intro .side {flex:none;}
+  .intro h1 {font-size:clamp(20px,4cqw,49px);white-space:nowrap;text-wrap:wrap;max-width:none;width:max-content;}
+  .intro h1 br {display:initial;}
+}
+@media (min-width:761px) and (max-width:1100px) {
+  .intro > div:first-child {width:100%;flex:auto;}
+}
+.product {position:relative;background:#000;padding:0 0 120px;}
+.product-head {padding:0 calc(var(--x) + clamp(0px,3.2vw,64px)) clamp(40px,4vw,70px);}
+.product-kicker {margin:0 0 16px;color:#B3D957;font:400 11px var(--mono);letter-spacing:.14em;text-transform:uppercase;}
+.product h2.hero-lateral-mask {
+  display:inline-block;margin:0;margin-inline-start:-2.6ch;
+  font-family:'JetBrains Mono',var(--mono);font-weight:300;
+  font-size:clamp(19px,1.9vw,27px);text-transform:uppercase;
+  letter-spacing:.35em;line-height:1.4;max-width:min(100%,34ch);
+  text-wrap:balance;color:#f3f1f4;padding-inline:2.6ch;
+  -webkit-mask-image:linear-gradient(90deg,transparent 0%,#000 14%,#000 86%,transparent 100%);
+  mask-image:linear-gradient(90deg,transparent 0%,#000 14%,#000 86%,transparent 100%);
+}
+.product-story {border-top:1px solid #ffffff16;position:relative;padding:clamp(28px,3.4vw,56px) calc(var(--x) + clamp(0px,3.2vw,64px)) clamp(26px,3.2vw,48px);}
+.product-story:before,.product-story:after{content:"";position:absolute;top:-1px;width:5px;height:5px;border-top:1px solid #ffffff52;pointer-events:none;}
+.product-story:before{left:var(--x);border-left:1px solid #ffffff52;}
+.product-story:after{right:var(--x);border-right:1px solid #ffffff52;}
+.product-story h3 {font:400 24px/1.25 var(--mono);letter-spacing:-.035em;color:#f3f1f4;margin:0;max-width:32ch;text-wrap:balance;}
+.product-story p {font:400 clamp(14px,1.05vw,17px)/1.55 "DM Sans",system-ui,sans-serif;color:var(--sub);margin:9px 0 0;max-width:43ch;text-wrap:balance;}
+.product-fig {position:absolute;right:var(--x);top:22px;color:#B3D957;font:500 11px/1.2 var(--mono);letter-spacing:.13em;}
+.product-tabs {display:grid;grid-template-columns:repeat(6,minmax(0,1fr));border-block:1px solid #ffffff16;padding-inline:var(--x);}
+.product-tab {position:relative;border:0;border-right:1px solid #ffffff12;background:transparent;color:#aaa;font:400 13px var(--mono);padding:18px 10px;cursor:pointer;display:flex;align-items:center;justify-content:center;gap:9px;min-width:0;transition:color .15s,background .15s;}
+.product-tab:first-child{border-left:1px solid #ffffff12;}
+.product-tab .tab-number{font:400 10px var(--mono);color:#666;}
+.product-tab[aria-selected=true]{color:#f3f1f4;}
+.product-tab[aria-selected=true] .tab-number{color:#B3D957;}
+.product-tab[aria-selected=true]:after{content:"";position:absolute;height:1px;background:#B3D957;bottom:-1px;left:0;right:0;}
+.product-tab:hover{color:#fff;background:#ffffff06;}
+.product-frame {position:relative;width:100%;height:clamp(520px,51vw,780px);background:#000;border-bottom:1px solid #ffffff16;overflow:hidden;}
+.product-frame iframe {display:block;width:100%;height:100%;border:0;background:#000;}
+.product-foot {display:flex;justify-content:flex-end;align-items:center;padding:16px var(--x);border-bottom:1px solid #ffffff16;}
+.product-open {color:#B3D957;font:400 11px var(--mono);letter-spacing:.06em;}
+.product-open:hover {color:#fff;}
+@media(max-width:760px){
+  .product{padding-bottom:64px;}
+  .product-head,.product-story{padding-inline:var(--x);}
+  .product h2.hero-lateral-mask{font-size:clamp(17px,4vw,22px);letter-spacing:.23em;}
+  .product-story{padding-top:44px;}
+  .product-story h3{font-size:22px;}
+  .product-tabs{grid-template-columns:repeat(3,minmax(0,1fr));}
+  .product-tab{padding:13px 5px;font-size:12px;gap:5px;}
+  .product-tab:nth-child(-n+3){border-bottom:1px solid #ffffff12;}
+  .product-tab:nth-child(4){border-left:1px solid #ffffff12;}
+  .product-frame{height:600px;}
+}
+
 </style>
   </head>
   <body>
@@ -1222,6 +1278,31 @@
           </li>
         </ol>
       </section>
+    
+      <section class="product" id="product" aria-labelledby="product-title">
+        <div class="product-head">
+          <p class="product-kicker">Product</p>
+          <h2 id="product-title" class="hero-lateral-mask">Build, review and ship in one place.</h2>
+        </div>
+        <div class="product-story" aria-live="polite">
+          <span class="product-fig" id="product-fig">FIG 1.0</span>
+          <h3 id="product-feature-title">Build with agents.</h3>
+          <p id="product-feature-description">Give an agent a task and follow its plan, code changes and progress.</p>
+        </div>
+        <div class="product-tabs" role="tablist" aria-label="Product workspaces">
+          <button type="button" class="product-tab" role="tab" id="product-tab-build" aria-controls="product-preview" aria-selected="true" data-product-view="Build"><span class="tab-number">1.0</span>Build</button>
+          <button type="button" class="product-tab" role="tab" id="product-tab-review" aria-controls="product-preview" aria-selected="false" tabindex="-1" data-product-view="Review"><span class="tab-number">2.0</span>Review</button>
+          <button type="button" class="product-tab" role="tab" id="product-tab-fix" aria-controls="product-preview" aria-selected="false" tabindex="-1" data-product-view="Fix"><span class="tab-number">3.0</span>Fix</button>
+          <button type="button" class="product-tab" role="tab" id="product-tab-test" aria-controls="product-preview" aria-selected="false" tabindex="-1" data-product-view="Test"><span class="tab-number">4.0</span>Test</button>
+          <button type="button" class="product-tab" role="tab" id="product-tab-deploy" aria-controls="product-preview" aria-selected="false" tabindex="-1" data-product-view="Deploy"><span class="tab-number">5.0</span>Deploy</button>
+          <button type="button" class="product-tab" role="tab" id="product-tab-release" aria-controls="product-preview" aria-selected="false" tabindex="-1" data-product-view="Release"><span class="tab-number">6.0</span>Release</button>
+        </div>
+        <div class="product-frame" id="product-preview" role="tabpanel" aria-labelledby="product-tab-build">
+          <iframe src="app.html" loading="lazy" title="Interactive ReFrame Build workspace"></iframe>
+        </div>
+        <div class="product-foot"><a class="product-open" href="app.html">Open workspace ↗</a></div>
+      </section>
+
     </main>
     <script>
       const stage = document.querySelector(".stage"),
@@ -1255,5 +1336,72 @@
       });
       nav.addEventListener("mouseleave", () => (g.style.opacity = 0));
     </script>
+  
+    <script>
+    (() => {
+      const root = document.getElementById('product');
+      const frame = root.querySelector('iframe');
+      const tabs = [...root.querySelectorAll('[role="tab"]')];
+      const data = {
+        Build: ['limits','Build with agents.','Give an agent a task and follow its plan, code changes and progress.'],
+        Review: ['limits','Review code changes.','Inspect proposed changes, leave feedback and approve a pull request.'],
+        Fix: ['quota-fix','Find and fix bugs.','Trace an issue to the affected files and inspect the proposed patch.'],
+        Test: ['tests','Check that changes work.','Review test results and investigate failing checks before merging.'],
+        Deploy: ['production','Deploy with control.','Review changes and approve deployment to your chosen environment.'],
+        Release: ['v2.8.2','Prepare your release.','Review the release notes and decide what ships.']
+      };
+      let current = 'Build', ready = false;
+      function showWorkspace() {
+        if (!ready) return;
+        try {
+          const w = frame.contentWindow, d = frame.contentDocument;
+          if (!d.getElementById('product-embed-style')) {
+            const style = d.createElement('style');
+            style.id = 'product-embed-style';
+            style.textContent = '.rf-acc{display:none!important}';
+            d.head.append(style);
+          }
+          if (typeof w.fGo === 'function') w.fGo(current, data[current][0]);
+          else {
+            const rail = d.querySelector('#rail [data-view="' + current + '"]');
+            if (rail) rail.click();
+            const row = d.querySelector('[data-session="' + data[current][0] + '"]');
+            if (row) row.click();
+          }
+        } catch(e) { console.warn('ReFrame product preview unavailable',e); }
+      }
+      function select(tab, focus) {
+        current = tab.dataset.productView;
+        const index = tabs.indexOf(tab);
+        tabs.forEach(t => {
+          const on = t === tab;
+          t.setAttribute('aria-selected', String(on));
+          t.tabIndex = on ? 0 : -1;
+        });
+        root.querySelector('#product-fig').textContent = 'FIG ' + (index+1) + '.0';
+        root.querySelector('#product-feature-title').textContent = data[current][1];
+        root.querySelector('#product-feature-description').textContent = data[current][2];
+        root.querySelector('#product-preview').setAttribute('aria-labelledby',tab.id);
+        frame.title = 'Interactive ReFrame ' + current + ' workspace';
+        if(focus) tab.focus();
+        showWorkspace();
+      }
+      tabs.forEach((tab,index) => {
+        tab.addEventListener('click', () => select(tab,false));
+        tab.addEventListener('keydown', e => {
+          let next;
+          if(e.key==='ArrowRight') next=(index+1)%tabs.length;
+          else if(e.key==='ArrowLeft') next=(index+tabs.length-1)%tabs.length;
+          else if(e.key==='Home') next=0;
+          else if(e.key==='End') next=tabs.length-1;
+          else return;
+          e.preventDefault(); select(tabs[next],true);
+        });
+      });
+      frame.addEventListener('load', () => {ready=true;showWorkspace();});
+      try {if(frame.contentDocument?.getElementById('rail')){ready=true;showWorkspace();}} catch(e) {}
+    })();
+    </script>
+
   </body>
 </html>
