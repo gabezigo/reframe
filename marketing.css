@@ -2896,3 +2896,41 @@ header nav a[aria-current=page]{color:#fff;opacity:1}
 .rf-page .rf-career-art .rf-iso-stage{width:100%;height:100%;aspect-ratio:2;min-height:230px;mask-image:linear-gradient(#000 0 82%,transparent)}
 .rf-page .rf-career-art .iso-wrap{top:52%;transform:translate(-50%,-50%) scale(clamp(.85,calc(100cqw / 670px),1.35))}
 @media(max-width:700px){.rf-page .rf-career-art{height:270px}.rf-page .rf-career-art .iso-wrap{transform:translate(-50%,-50%) scale(.86)}}
+
+/* ReFrame design system — shared semantic spacing, using the established type and palette. */
+:root{
+ --rf-space-1:4px; --rf-space-2:8px; --rf-space-3:12px; --rf-space-4:16px;
+ --rf-space-5:20px; --rf-space-6:24px; --rf-space-7:28px; --rf-space-8:32px;
+ --rf-space-10:40px; --rf-space-12:48px; --rf-space-16:64px; --rf-space-20:80px;
+ --rf-space-24:96px; --rf-space-30:120px;
+ --rf-section-gap:clamp(136px,10vw,176px);
+ --rf-band-padding:clamp(80px,6.5vw,112px);
+ --rf-heading-gap:clamp(40px,3.5vw,56px);
+ --rf-card-padding:clamp(40px,4vw,64px);
+ --rf-grid-gap:var(--rf-space-5);
+ --rf-content-gap:var(--rf-space-6);
+ --rf-label-gap:var(--rf-space-4);
+ --rf-gutter:var(--page-gutter);
+ --rf-surface-radius:10px;
+ --rf-motion-fast:220ms;
+ --rf-motion-expand:450ms;
+ --rf-motion-ease:cubic-bezier(.22,1,.36,1);
+ --rf-text-primary:var(--ink);
+ --rf-text-secondary:var(--sub);
+ --rf-border-subtle:var(--rule);
+ --rf-accent:var(--accent-muted);
+ --section-space:var(--rf-section-gap);
+}
+.rf-subpage{--section-space:var(--rf-section-gap)}
+@media(max-width:1199px){
+ :root{--rf-section-gap:136px;--rf-band-padding:80px;--rf-heading-gap:48px;--rf-card-padding:40px}
+}
+@media(max-width:950px){
+ :root{--rf-section-gap:128px;--rf-band-padding:72px;--rf-heading-gap:44px;--rf-card-padding:40px}
+}
+@media(max-width:700px){
+ :root{--rf-section-gap:120px;--rf-band-padding:64px;--rf-heading-gap:40px;--rf-card-padding:36px;--rf-grid-gap:var(--rf-space-4)}
+}
+/* Full-bleed CTA bands have precisely equal block insets. */
+body:not(.rf-subpage) .rf-cta{padding-block:var(--rf-band-padding)}
+.rf-footer{padding-block-start:var(--rf-band-padding)}
