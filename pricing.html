@@ -96,6 +96,35 @@
  .rf-pricing-page .rf-price-key{flex-direction:column;gap:12px}
  .rf-pricing-page .rf-price-help .row{width:100%;flex-direction:column;align-items:stretch}
 }
+
+body.rf-view-pricing,body.rf-view-pricing :is(h1,h2,h3,h4,h5,h6,p,li,span,a,button,summary,small,th,td,label,legend){text-wrap:balance!important}
+.rf-pricing-page .rf-pricing-masthead .rf-display-title{max-inline-size:29ch;margin-bottom:0}
+.rf-pricing-page .rf-pricing-masthead .rf-intro-text{max-inline-size:40ch;margin-top:24px}
+.rf-pricing-page .rf-plan>p{max-inline-size:32ch}
+.rf-pricing-page .rf-price-help .rf-section-desc{max-inline-size:40ch}
+.rf-view-pricing .rf-pricing-page .rf-plan-cost{display:grid;grid-template-columns:auto minmax(0,1fr);column-gap:14px;row-gap:5px;align-items:baseline;width:100%;min-height:103px;margin:28px 0 20px}
+.rf-view-pricing .rf-pricing-page .rf-plan-cost strong{grid-column:1;grid-row:1}
+.rf-view-pricing .rf-pricing-page .rf-plan-cost span{grid-column:2;grid-row:1;max-inline-size:18ch;margin:0}
+.rf-view-pricing .rf-pricing-page .rf-plan-cost .rf-bill-total{grid-column:1/-1;grid-row:2;margin:0;max-inline-size:none}
+.rf-pricing-page .rf-price-questions{display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:18px;margin:0 var(--page-gutter);align-items:start}
+.rf-pricing-page .rf-price-question{position:relative;isolation:isolate;overflow:hidden;border:1px solid #ffffff12;border-radius:3px 3px 3px 14px;background:radial-gradient(ellipse at 100% 0%,#b3d9570d,transparent 72%),linear-gradient(115deg,#050505,#0b0c08);transition:border-color .35s ease,background-color .35s ease}
+.rf-pricing-page .rf-price-question::before{content:"";position:absolute;inset:0;pointer-events:none;z-index:-1;background-image:linear-gradient(#b3d95713 1px,transparent 1px),linear-gradient(90deg,#b3d95713 1px,transparent 1px);background-size:16px 16px;mask-image:radial-gradient(ellipse at 100% 0%,#000,transparent 65%);opacity:.42}
+.rf-pricing-page .rf-price-question:has(button[aria-expanded=true]){border-color:#b3d95735}
+.rf-pricing-page .rf-price-question h3{margin:0}
+.rf-pricing-page .rf-price-question button{appearance:none;width:100%;display:flex;justify-content:space-between;align-items:center;gap:20px;text-align:left;color:var(--ink);font:500 16px/1.55 var(--sans);padding:25px 28px;min-height:94px;border:0;background:transparent;cursor:pointer}
+.rf-pricing-page .rf-price-question button:focus-visible{outline:1px solid var(--accent-muted);outline-offset:-4px}
+.rf-pricing-page .rf-price-faq-mark{flex:0 0 24px;height:24px;position:relative;color:var(--accent-muted);transition:transform .45s cubic-bezier(.22,1,.36,1),color .25s}
+.rf-pricing-page .rf-price-faq-mark::before,.rf-pricing-page .rf-price-faq-mark::after{content:"";position:absolute;left:5px;right:5px;top:50%;height:1px;background:currentColor;transition:transform .45s cubic-bezier(.22,1,.36,1),opacity .3s}
+.rf-pricing-page .rf-price-faq-mark::after{transform:rotate(90deg)}
+.rf-pricing-page button[aria-expanded=true] .rf-price-faq-mark{transform:rotate(180deg);color:var(--ink)}
+.rf-pricing-page button[aria-expanded=true] .rf-price-faq-mark::after{transform:rotate(0);opacity:0}
+.rf-pricing-page .rf-price-answer{display:grid;grid-template-rows:0fr;opacity:0;transition:grid-template-rows .45s cubic-bezier(.22,1,.36,1),opacity .3s ease}
+.rf-pricing-page .rf-price-answer>div{overflow:hidden;min-height:0}
+.rf-pricing-page .rf-price-answer p{padding:0 28px 26px;margin:0;max-inline-size:51ch;font:400 16px/1.7 var(--sans);color:var(--sub)}
+.rf-pricing-page .rf-price-question:has(button[aria-expanded=true]) .rf-price-answer{grid-template-rows:1fr;opacity:1}
+@media(max-width:950px){.rf-view-pricing .rf-pricing-page .rf-plan-cost{min-height:0}.rf-pricing-page .rf-price-question button{padding:22px;min-height:88px}.rf-pricing-page .rf-price-answer p{padding:0 22px 22px}}
+@media(max-width:700px){.rf-pricing-page .rf-price-questions{grid-template-columns:1fr;gap:12px}.rf-pricing-page .rf-price-question button{min-height:80px;padding:20px;font-size:16px}.rf-pricing-page .rf-price-answer p{padding:0 20px 22px}.rf-pricing-page .rf-pricing-masthead .rf-display-title{max-inline-size:100%}}
+@media(prefers-reduced-motion:reduce){.rf-pricing-page :is(.rf-price-question,.rf-price-answer,.rf-price-faq-mark,.rf-price-faq-mark::before,.rf-price-faq-mark::after){transition:none}}
 </style>
 </head><body class="rf-subpage rf-view-pricing" id="top"><header><a class="logo" href="index.html"
         ><svg class="mark" viewBox="0 0 32 32" aria-hidden="true">
@@ -111,8 +140,8 @@
 <section class="rf-pricing-masthead" aria-labelledby="pricing-heading">
  <div class="rf-design-intro">
   <p class="rf-kicker">Pricing</p>
-  <h1 class="rf-display-title" id="pricing-heading">Room to grow with <br>your team.</h1>
-  <p class="rf-intro-text">Give your team the right tools to build, review and release software with agents.</p>
+  <h1 class="rf-display-title" id="pricing-heading">Room to grow with your team.</h1>
+  <p class="rf-intro-text">Build, review and release software with the right plan for your team.</p>
  </div>
  <div class="rf-pricing-choice">
   <span class="rf-kicker">Billing period</span>
@@ -158,7 +187,7 @@
   <p class="rf-kicker">FAQ</p>
   <h2 class="rf-section-title" id="pricing-questions">Questions about pricing.</h2>
  </div>
- <div class="rf-faq"><details><summary>Can I explore ReFrame without paying?</summary><p>Yes. The Free preview lets you explore the six development views, sample agent sessions, code changes, test results and release notes. No account or payment details are required.</p></details><details><summary>What is a seat?</summary><p>A seat refers to a member of a team's workspace. Team and Business pricing is shown per member, rather than per agent.</p></details><details><summary>How much does annual billing cost?</summary><p>Team is planned at $20 per seat per month, or $240 per seat per year. Business is planned at $40 per seat per month, or $480 per seat per year. Monthly rates are $24 and $48 respectively.</p></details><details><summary>What is included in Team?</summary><p>Team is intended to bring agent-assisted development, repository context, code review, testing, deployment and release preparation into a shared workspace.</p></details><details><summary>What does Business add?</summary><p>Business adds the team access, member roles and approval policies represented in ReFrame's settings: who can access the workspace and who must approve code changes, production deployments and release notes.</p></details><details><summary>Do agents merge, deploy or release changes without approval?</summary><p>ReFrame's development experience keeps human review in the loop. The workspace shows proposed code changes, test evidence and the approval steps before merging, deploying and releasing.</p></details><details><summary>Do I need to connect a repository to try ReFrame?</summary><p>No. The interactive preview uses sample repositories, branches and agent sessions. External repository authentication is not connected in the preview.</p></details><details><summary>Can I subscribe to a paid plan now?</summary><p>Not yet. The prices describe the planned offering. Account registration, live repository connections and paid billing are not connected to the current prototype.</p></details><details><summary>Where can I get help choosing a plan?</summary><p>Explore the <a href="app.html">interactive product</a>, read the <a href="docs.html">documentation</a> or get in touch through the <a href="contact.html">contact page</a>.</p></details></div>
+ <div class="rf-price-questions"><article class="rf-price-question"><h3><button type="button" aria-expanded="false" aria-controls="rf-price-answer-1"><span>Can I try ReFrame for free?</span><span class="rf-price-faq-mark" aria-hidden="true"></span></button></h3><div class="rf-price-answer" id="rf-price-answer-1" aria-hidden="true"><div><p>Yes. Explore the six development views, sample agent sessions, code changes, test results and release notes in the interactive preview without paying.</p></div></div></article><article class="rf-price-question"><h3><button type="button" aria-expanded="false" aria-controls="rf-price-answer-2"><span>Should I choose Team or Business?</span><span class="rf-price-faq-mark" aria-hidden="true"></span></button></h3><div class="rf-price-answer" id="rf-price-answer-2" aria-hidden="true"><div><p>Team is designed for shared agent-assisted development and review. Business adds member roles, workspace permissions and approval policies for code changes, production deployment and release notes.</p></div></div></article><article class="rf-price-question"><h3><button type="button" aria-expanded="false" aria-controls="rf-price-answer-3"><span>What counts as a seat?</span><span class="rf-price-faq-mark" aria-hidden="true"></span></button></h3><div class="rf-price-answer" id="rf-price-answer-3" aria-hidden="true"><div><p>A seat is a member of your team’s workspace, not an agent. Paid plans are priced per member.</p></div></div></article><article class="rf-price-question"><h3><button type="button" aria-expanded="false" aria-controls="rf-price-answer-4"><span>What is the difference between monthly and annual billing?</span><span class="rf-price-faq-mark" aria-hidden="true"></span></button></h3><div class="rf-price-answer" id="rf-price-answer-4" aria-hidden="true"><div><p>Team is planned at $24 per seat monthly or $20 per seat per month billed annually. Business is $48 monthly or $40 annually.</p></div></div></article><article class="rf-price-question"><h3><button type="button" aria-expanded="false" aria-controls="rf-price-answer-5"><span>Do I need a repository to try ReFrame?</span><span class="rf-price-faq-mark" aria-hidden="true"></span></button></h3><div class="rf-price-answer" id="rf-price-answer-5" aria-hidden="true"><div><p>No. The Free preview includes sample projects, so you can explore the workflows before connecting a repository.</p></div></div></article><article class="rf-price-question"><h3><button type="button" aria-expanded="false" aria-controls="rf-price-answer-6"><span>Can I subscribe to a paid plan now?</span><span class="rf-price-faq-mark" aria-hidden="true"></span></button></h3><div class="rf-price-answer" id="rf-price-answer-6" aria-hidden="true"><div><p>Paid billing is not live yet. You can explore the product preview and compare the proposed plans before choosing.</p></div></div></article></div>
 </section>
 <section class="rf-price-help" aria-labelledby="pricing-help">
  <div class="benefit-grid" aria-hidden="true"></div><div>
@@ -181,5 +210,10 @@ document.addEventListener('DOMContentLoaded',()=>{
   };
   document.querySelectorAll('[data-sub-bill]').forEach(btn=>btn.addEventListener('click',()=>update(btn.dataset.subBill==='annual')));
   update(false);
+  document.querySelectorAll('.rf-price-question button').forEach(btn=>btn.addEventListener('click',()=>{
+    const expanded=btn.getAttribute('aria-expanded')==='true';
+    btn.setAttribute('aria-expanded',String(!expanded));
+    document.getElementById(btn.getAttribute('aria-controls')).setAttribute('aria-hidden',String(expanded));
+  }));
 });
 </script></body></html>
