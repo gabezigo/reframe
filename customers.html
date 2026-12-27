@@ -25,16 +25,7 @@
 .rf-customers-page .rf-story-feature p{color:var(--sub);width:min(100%,40ch);max-width:40ch;margin:0 0 var(--rf-content-gap,24px)}
 .rf-customers-page .rf-story-feature .rf-text-link{color:#fff!important;margin-top:auto;display:inline-flex;align-items:center;gap:var(--rf-space-3,12px);align-self:flex-start}
 .rf-customers-page .rf-story-feature .rf-text-link:hover{color:var(--accent-muted)!important}
-@media(min-width:951px){
- .rf-customers-page .rf-story-gallery .rf-story-feature:first-child{grid-column:1/-1;display:grid;grid-template-columns:minmax(0,.9fr) minmax(0,1.1fr);grid-template-rows:auto auto auto auto;align-items:start;column-gap:var(--rf-heading-gap,44px);border-right:0;padding-block:var(--rf-band-padding,80px)}
- .rf-customers-page .rf-story-feature:first-child .rf-story-meta{grid-column:1;grid-row:1;margin-bottom:var(--rf-heading-gap,44px);max-width:380px}
- .rf-customers-page .rf-story-feature:first-child .rf-story-art{grid-column:2;grid-row:1/5;height:100%;min-height:clamp(280px,24vw,400px);margin:0;align-self:stretch}
- .rf-customers-page .rf-story-feature:first-child h2{grid-column:1;grid-row:2}
- .rf-customers-page .rf-story-feature:first-child p{grid-column:1;grid-row:3}
- .rf-customers-page .rf-story-feature:first-child .rf-text-link{grid-column:1;grid-row:4}
- .rf-customers-page .rf-story-gallery .rf-story-feature:last-child:nth-child(odd){grid-column:auto}
- .rf-customers-page .rf-story-gallery .rf-story-feature:last-child:nth-child(odd) .rf-story-art{max-width:none;align-self:auto}
-}
+
 @media(max-width:950px){
  .rf-customers-page .rf-story-gallery{grid-template-columns:1fr}
  .rf-customers-page .rf-story-feature{border-inline:0;padding:var(--rf-card-padding,40px) var(--rf-customer-gutter)}
@@ -51,7 +42,15 @@
  .rf-customers-page .rf-story-feature h2{margin-bottom:var(--rf-label-gap,16px)}
  .rf-customers-page .rf-story-feature p{margin-bottom:var(--rf-content-gap,24px)}
 }
-@media(max-width:700px){.rf-customers-page .rf-design-intro .rf-display-title br{display:none}}</style></head><body class="rf-subpage rf-view-customers" id="top"><header><a class="logo" href="index.html"
+@media(max-width:700px){.rf-customers-page .rf-design-intro .rf-display-title br{display:none}}
+@media(min-width:951px){
+ .rf-customers-page .rf-story-gallery .rf-story-feature{display:flex;flex-direction:column;grid-column:auto;grid-row:auto}
+ .rf-customers-page .rf-story-gallery .rf-story-feature:nth-child(odd){border-right:1px solid var(--rule)}
+ .rf-customers-page .rf-story-gallery .rf-story-feature:nth-child(even){border-right:0}
+ .rf-customers-page .rf-story-gallery .rf-story-feature:last-child:nth-child(odd){grid-column:auto}
+ .rf-customers-page .rf-story-gallery .rf-story-feature:last-child:nth-child(odd) .rf-story-art{max-width:none;align-self:auto}
+}
+</style></head><body class="rf-subpage rf-view-customers" id="top"><header><a class="logo" href="index.html"
         ><svg class="mark" viewBox="0 0 32 32" aria-hidden="true">
           <path d="M2 2v28h28L2 2Zm7 10 15 15H9V12Z" fill="currentColor" fill-rule="evenodd" />
           <path d="M2 20h28v2H2z" fill="#000" /></svg
