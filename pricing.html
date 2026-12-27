@@ -20,12 +20,12 @@
 .rf-pricing-page .rf-plan-top{display:flex;align-items:center;justify-content:space-between;gap:12px;min-height:34px}
 .rf-pricing-page .rf-plan h2{font:400 var(--rf-card-size)/1.3 var(--mono);letter-spacing:-.035em;color:var(--ink);margin:0}
 .rf-pricing-page .rf-plan-recommended{font:400 11px/1.5 var(--mono);letter-spacing:.08em;color:var(--accent-muted);text-transform:uppercase}
-.rf-view-pricing .rf-pricing-page .rf-plan-cost{margin:28px 0 22px;min-height:146px}
+.rf-view-pricing .rf-pricing-page .rf-plan-cost{margin:28px 0 22px;min-height:126px}
 .rf-view-pricing .rf-pricing-page .rf-plan-cost strong{font:300 clamp(45px,4.3vw,66px)/1.1 var(--mono);letter-spacing:-.075em;color:var(--ink)}
 .rf-view-pricing .rf-pricing-page .rf-plan-cost span{font:400 12px/1.6 var(--mono);color:var(--sub);margin-top:8px}
 .rf-pricing-page .rf-plan-cost .rf-bill-total{margin-top:4px;color:var(--accent-muted)}
 .rf-pricing-page [hidden]{display:none!important}
-.rf-pricing-page .rf-plan>p{font:400 16px/1.65 var(--sans);color:#bcbcc2;min-height:4.95em;margin:0;text-wrap:balance}
+.rf-pricing-page .rf-plan>p{font:400 16px/1.65 var(--sans);color:#bcbcc2;min-height:3.3em;margin:0;text-wrap:balance}
 .rf-view-pricing .rf-pricing-page .rf-plan-action{margin:28px 0 28px;max-width:none;width:100%;min-height:54px}
 .rf-view-pricing .rf-pricing-page .rf-plan-includes{margin:0;row-gap:0;flex:0 0 auto;width:100%;padding:0}
 .rf-pricing-page .rf-plan-includes li{font:400 15px/1.55 var(--sans);color:#d5d5db;padding:13px 0;min-height:48px;display:flex;align-items:flex-start;gap:12px;border-top:1px solid var(--rule);border-bottom:0;text-wrap:balance}
@@ -35,6 +35,7 @@
 .rf-pricing-page .rf-text-link{flex-shrink:0}
 .rf-pricing-page .rf-price-matrix-section,.rf-pricing-page .rf-price-faq{padding:var(--pricing-gap) 0 0;scroll-margin-top:84px}
 .rf-pricing-page .rf-section-head{padding:0 var(--page-gutter) var(--pricing-inner)}
+.rf-pricing-page .rf-section-head .rf-section-title{max-width:100%}
 .rf-pricing-page .rf-compare-wrap{border:0;border-top:1px solid var(--rule);overflow:visible;width:100%;margin:0}
 .rf-pricing-page .rf-price-matrix{width:100%;min-width:0;display:table;table-layout:fixed;border-collapse:separate;border-spacing:0;text-align:center}
 .rf-pricing-page .rf-price-matrix col.rf-feature-col{width:43%}
@@ -54,6 +55,7 @@
 .rf-pricing-page .rf-price-key span{display:flex;align-items:center;gap:8px}
 .rf-pricing-page .rf-price-key svg{width:18px;height:18px;color:var(--accent-muted)}
 .rf-pricing-page .rf-price-faq .rf-faq summary{padding-inline:var(--page-gutter);font:500 16px/1.5 var(--mono);min-height:80px}
+.rf-pricing-page .rf-price-faq .rf-faq details summary::after{content:none!important}
 .rf-pricing-page .rf-price-faq .rf-faq details p{padding-inline:var(--page-gutter);max-width:80ch;font:400 16px/1.7 var(--sans)}
 .rf-pricing-page .rf-price-faq .rf-faq a{color:var(--ink);text-decoration:underline;text-underline-offset:3px}
 .rf-pricing-page .rf-price-help{position:relative;isolation:isolate;overflow:hidden;display:flex;align-items:center;justify-content:space-between;gap:32px;border-block:1px solid var(--rule);margin:var(--pricing-gap) 0 0;padding:clamp(64px,7vw,112px) var(--page-gutter);background:radial-gradient(ellipse at 100% 0%,#b3d95708,transparent 64%)}
@@ -61,6 +63,8 @@
 .rf-pricing-page .rf-price-help .rf-section-desc{margin-top:20px;max-width:48ch}
 .rf-pricing-page .rf-price-help .row{display:flex;gap:14px;flex-wrap:wrap;align-items:center}
 .rf-pricing-page .rf-price-help .rf-page-cta-button{white-space:nowrap;min-height:54px}
+@media(min-width:951px) and (max-width:1300px){.rf-pricing-page .rf-plan>p{min-height:4.95em}.rf-view-pricing .rf-pricing-page .rf-plan-cost{min-height:135px}}
+@media(min-width:701px){.rf-pricing-page .rf-price-matrix thead th{position:sticky;top:64px;z-index:3;background:#080809}.rf-pricing-page .rf-price-matrix .rf-matrix-team{background:#0a0b08}}
 @media(max-width:950px){
  .rf-view-pricing .rf-pricing-page{--pricing-gap:112px;--pricing-inner:44px}
  .rf-pricing-page .rf-pricing-masthead{padding-top:112px;flex-direction:column;align-items:flex-start;gap:32px}
