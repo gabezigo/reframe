@@ -142,8 +142,7 @@
 @media(max-width:700px){.pv-workspace .pv-summary{display:none}.pv-workspace .pv-body{padding-block:18px}.pv-workspace .pv-detail{width:100%;}.cl-illustrated .cl-figure{margin-top:6px}}
 
 /* The corner marks sit immediately beside the first and last characters, even when the note wraps. */
-.cl-page .cl-post-notes li{text-wrap:balance;padding-block:4px}
-.cl-note-text{display:inline;position:static;padding:0;line-height:1.75}
-.cl-note-text::before,.cl-note-text::after{display:inline-block;position:static;width:1.35em;height:1.35em;vertical-align:middle;color:var(--a);opacity:.72;transform:none}
-.cl-note-text::before{border-top:1px solid var(--a);border-left:1px solid var(--a);margin-right:12px}
-.cl-note-text::after{border-bottom:1px solid var(--a);border-right:1px solid var(--a);margin-left:12px}
+.cl-page .cl-post-notes li{display:grid;grid-template-columns:6px minmax(0,1fr);gap:13px;align-items:start;text-wrap:balance;padding-block:4px}
+.cl-page .cl-post-notes li::before{content:"";display:block;position:static;width:5px;height:5px;margin-top:.7em;border:0;border-radius:50%;background:#fff;opacity:1}
+.cl-note-text{display:block;position:static;padding:0;line-height:1.75;text-wrap:balance}
+.cl-note-text::before,.cl-note-text::after{content:none!important;display:none!important}
