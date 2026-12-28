@@ -1,0 +1,169 @@
+<!doctype html><html lang="en"><head><meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1"><meta name="theme-color" content="#000"><title>Investigate bugs before applying a fix | ReFrame Changelog</title><meta name="description" content="Investigate bugs before applying a fix. ReFrame product update."><link rel="icon" href="favicon.svg"><link
+      href="https://fonts.googleapis.com/css2?family=DM+Mono:wght@400;500&family=JetBrains+Mono:wght@200;300;400;500&family=DM+Sans:opsz,wght@9..40,300;9..40,400;9..40,500;9..40,600&display=swap"
+      rel="stylesheet"
+    /><link rel="stylesheet" href="marketing.css?v=20261227-polished">
+<style>
+.cl-page{--cl-pad:var(--page-gutter,5vw);--cl-accent:var(--accent-muted,#b3d957);--cl-rule:rgba(255,255,255,.12);--cl-sub:#aaaab2;--cl-panel:#080809;width:100%;max-width:none!important;padding-inline:0!important}
+.cl-page [hidden]{display:none!important}
+.cl-page :is(h1,h2,p,ul,figure){margin:0;text-wrap:balance}
+.cl-page a{text-decoration:none}
+.cl-page a:focus-visible,.cl-page button:focus-visible,.cl-page input:focus-visible{outline:1px solid var(--cl-accent);outline-offset:5px}
+.cl-hero{display:grid;grid-template-columns:minmax(0,1.15fr) minmax(0,.7fr);align-items:end;gap:clamp(40px,9vw,164px);padding:var(--rf-band-padding,96px) var(--cl-pad);border-bottom:1px solid var(--cl-rule)}
+.cl-page .cl-kicker{margin-bottom:24px}
+
+.cl-hero-right{display:grid;gap:28px;min-width:0;max-width:460px}
+.cl-hero-right p{font-size:var(--rf-copy-size);line-height:1.65;color:var(--cl-sub);max-width:42ch}
+.cl-search{display:flex;align-items:center;gap:12px;border:1px solid #ffffff26;border-radius:5px;background:#0b0b0c;padding:14px 16px;color:var(--cl-sub);min-width:0;width:100%}
+.cl-search svg{flex:none}
+.cl-search:focus-within{border-color:var(--cl-accent)}
+.cl-search input{font:inherit;background:transparent;border:0;outline:none!important;min-width:0;width:100%;color:#f5f5f5}
+.cl-search input::placeholder{color:#91919b}
+.cl-filter{background:#080809;display:flex;flex-wrap:wrap;align-items:center;gap:10px clamp(14px,2.5vw,44px);padding:18px var(--cl-pad);border-bottom:1px solid var(--cl-rule)}
+.cl-filter button{font:400 var(--rf-link-size)/1.5 var(--mono);color:#a9a9b0;background:transparent;border:1px solid transparent;border-radius:4px;min-height:40px;padding:8px 11px;cursor:pointer;white-space:nowrap}
+.cl-filter button[aria-pressed=true]{color:var(--cl-accent);border-color:#b3d9573b;background:#b3d95708}
+.cl-filter button:hover{color:#fff}
+.cl-journal{width:100%}
+.cl-post{display:grid;grid-template-columns:minmax(0,.78fr) minmax(0,1fr);gap:clamp(40px,6.5vw,124px);align-items:center;min-width:0;padding:var(--rf-band-padding,96px) var(--cl-pad);border-bottom:1px solid var(--cl-rule);scroll-margin-top:90px}
+.cl-post-lead{max-width:620px;min-width:0}
+.cl-meta{display:flex;align-items:center;flex-wrap:wrap;gap:12px 22px;color:var(--sub);margin-bottom:24px}
+.cl-type{color:var(--cl-accent);border-left:1px solid #b3d95755;padding-left:20px}
+
+
+
+.cl-intro{font-size:var(--rf-copy-size);line-height:1.65;color:#b7b7be;max-width:55ch;margin-top:24px!important}
+.cl-post-notes{display:grid;gap:28px;align-content:start;min-width:0}
+.cl-illustrated .cl-post-notes{margin-top:30px}
+.cl-post-notes ul{display:grid;gap:13px;list-style:none;padding:0;max-width:55ch}
+
+
+
+
+
+.cl-figure{display:grid;gap:14px;min-width:0}
+
+
+
+
+.cl-text{grid-template-columns:minmax(0,.78fr) minmax(0,1fr);align-items:start;background:#060607}
+.cl-text .cl-post-notes{border-left:1px solid var(--cl-rule);padding-left:clamp(28px,4vw,72px);align-self:center}
+.cl-text .cl-post-notes ul{gap:18px}
+.cl-launch{background:radial-gradient(ellipse at 75% 45%,#b3d95709,transparent 63%),#080809}
+.cl-launch 
+.cl-empty{padding:var(--rf-band-padding,96px) var(--cl-pad);display:flex;gap:18px;align-items:center;flex-wrap:wrap;font:400 16px/1.6 var(--sans);color:var(--cl-sub)}
+.cl-empty button{border:0;padding:0;background:none;color:var(--cl-accent);font:400 14px/1.6 var(--mono);cursor:pointer}
+@media(max-width:1000px){.cl-hero{gap:48px}.cl-post{grid-template-columns:1fr;gap:40px}.cl-post-lead{max-width:760px}.cl-text .cl-post-notes{padding-left:0;border-left:0;margin-top:0}.cl-text .cl-post-notes ul{max-width:70ch}.cl-figure{max-width:100%}.cl-illustrated .cl-post-notes{margin-top:24px}}
+@media(max-width:700px){.cl-hero{grid-template-columns:1fr;gap:32px;padding-block:64px}.cl-page .cl-kicker{margin-bottom:24px}.cl-hero-right{gap:20px;max-width:none}.cl-hero-right p{font-size:16px}.cl-filter{gap:7px 12px;padding-block:14px}.cl-filter button{font-size:12px;padding:7px 9px;min-height:38px}.cl-post{padding-block:64px;gap:32px;scroll-margin-top:94px}.cl-meta{font-size:11px;gap:10px 15px;margin-bottom:20px}.cl-type{padding-left:15px}.cl-intro{font-size:16px;line-height:1.65;margin-top:20px!important}.cl-post-notes{gap:22px}.cl-figure{gap:12px}.cl-illustrated .cl-post-notes{margin-top:24px}.cl-text .cl-post-notes ul{gap:14px}}
+@media(max-width:360px){.cl-filter{gap:6px 8px}.cl-meta{gap:8px 12px}.cl-type{padding-left:12px}}
+/* Shared ReFrame type roles; do not redefine heading fonts locally. */
+.cl-page :is(.rf-display-title,.rf-section-title){display:block;max-width:100%;margin:0;padding:0;mask:none;-webkit-mask:none}
+.cl-page .cl-post-notes ul{gap:12px;max-width:none}
+
+
+
+
+.cl-page 
+
+@media(max-width:1000px){.cl-page }
+@media(max-width:700px){.cl-page }
+
+/* Full-bleed static product excerpts. No app runtime is loaded. */
+.cl-illustrated{align-items:start;gap:48px clamp(40px,6.5vw,124px);padding-bottom:0}
+.cl-illustrated .cl-post-notes{margin-top:0;align-self:end}
+.cl-illustrated .cl-post-lead{max-width:700px}
+.cl-illustrated .cl-figure{grid-column:1/-1;margin-inline:calc(-1 * var(--cl-pad));max-width:none;gap:0}
+.cl-page .cl-post-notes ul{gap:12px}
+.cl-page .cl-post-notes li{list-style:none;border:0;background:none;padding:0;color:var(--sub);font:400 var(--rf-copy-size)/1.65 var(--sans)}
+.cl-note-text{display:inline-block;position:relative;padding:7px 11px;text-wrap:balance;max-width:100%}
+.cl-note-text::before,.cl-note-text::after{position:absolute;content:"";width:9px;height:10px;color:var(--accent-muted);pointer-events:none;opacity:.7}
+.cl-note-text::before{top:0;left:0;border-top:1px solid currentColor;border-left:1px solid currentColor;border-top-left-radius:2px}
+.cl-note-text::after{bottom:0;right:0;border-bottom:1px solid currentColor;border-right:1px solid currentColor;border-bottom-right-radius:2px}
+.cl-page .cl-view-post{color:var(--accent-muted);display:inline-flex;align-items:center;gap:9px;min-height:40px;justify-self:start}
+.cl-page .cl-view-post:hover{color:var(--ink)}
+.cl-product{min-width:0;width:100%;border-block:1px solid #ffffff18;background:#08090a;pointer-events:none!important;user-select:none;overflow:hidden;isolation:isolate;font:400 13px/1.5 var(--sans);color:#e9e8ec}
+.cl-product *{box-sizing:border-box;pointer-events:none!important;min-width:0}
+.cl-product svg{width:16px;height:16px;flex:none;display:inline-block}
+.cl-product code,.cl-product pre{font:400 12px/1.65 var(--mono);color:#b8b8bf}
+.cl-product strong{font-weight:600}
+.pv-accent{color:var(--a)!important}.pv-muted{color:#919199!important}.pv-green{color:#86efac!important}.pv-red{color:#fecdd3!important}
+.pv-top,.pv-tabs{display:flex;align-items:center;justify-content:space-between;padding:11px var(--cl-pad);border-bottom:1px solid #ffffff13;gap:18px}
+.pv-top>div,.pv-tabs>div,.pv-person,.pv-file,.pv-env,.pv-detail-head{display:flex;align-items:center;gap:10px}
+.pv-top strong{font-size:15px;color:#f3f3f4;overflow-wrap:anywhere}
+.pv-action{border:1px solid #ccff0066;padding:6px 12px;border-radius:5px;white-space:nowrap;font:400 12px/1.5 var(--mono);color:#f0f0f3;background:#141417}
+.pv-tabs{padding-block:9px}
+.pv-tabs>div{gap:13px}
+.pv-tabs span{display:flex;align-items:center;gap:8px;color:#a9a9b2;white-space:nowrap;font:400 12px/1.4 var(--mono);padding:6px 8px}
+.pv-tabs .pv-selected{background:#ffffff12;color:#f4f4f6;border-radius:5px}
+.pv-body{display:grid;grid-template-columns:minmax(0,1fr) minmax(0,1fr);gap:clamp(28px,5vw,84px);padding:clamp(26px,3vw,44px) var(--cl-pad) clamp(30px,3vw,46px);align-items:center}
+.pv-summary{display:grid;gap:15px}
+.pv-notice{padding:10px 13px;border:1px solid #ffffff17;border-radius:7px;color:#b8b8bf;font-size:12px}
+.pv-notice strong{color:#eee}
+.pv-title{font-size:clamp(19px,2vw,30px);font-weight:600;letter-spacing:-.035em;line-height:1.25;color:#f4f4f5}
+.pv-state{display:block}
+.pv-person{color:#b6b6c0;flex-wrap:wrap;font:400 12px/1.5 var(--mono)}
+.pv-statuses{display:flex;gap:clamp(15px,2vw,35px);flex-wrap:wrap}
+.pv-statuses small{display:block;color:#8e8e98;margin-bottom:5px}
+.pv-statuses span{display:flex;align-items:center;gap:6px;font:400 12px/1.5 var(--mono)}
+.pv-lead{font-size:14px;color:#c0c0ca;line-height:1.6}
+.pv-detail{border:1px solid #ffffff14;border-radius:7px;overflow:hidden;background:#0b0b0e}
+.pv-detail-head{justify-content:space-between;flex-wrap:wrap;border-bottom:1px solid #ffffff15;padding:13px 16px;color:#eee;font-weight:500}
+.pv-detail-head code{color:#91919c}
+.pv-code-grid{display:grid;grid-template-columns:1fr 1fr}
+.pv-code-grid pre{margin:0;padding:15px;white-space:pre-wrap;overflow-wrap:anywhere}
+.pv-code-grid pre+pre{border-left:1px solid #ffffff15}
+.pv-file,.pv-env{padding:13px 15px;border-bottom:1px solid #ffffff12;flex-wrap:wrap}
+.pv-file:last-child,.pv-env:last-child{border:0}
+.pv-file>span,.pv-env>span:nth-child(2){flex:1;overflow-wrap:anywhere}
+.pv-env>span:nth-child(2) code{display:block;color:#81818c}
+.pv-diff{padding:8px 0}
+.pv-diff pre{margin:0;padding:7px 13px;white-space:pre-wrap;overflow-wrap:anywhere}
+.pv-add{background:#27a64418;color:#baf5cf!important;border-left:2px solid #86efac}
+.pv-del{background:#eb575718;color:#fecdd3!important;border-left:2px solid #fecdd3}
+.pv-home{display:grid;place-items:center;background:radial-gradient(ellipse at 50% 24%,#10120d,transparent 60%),#030303;padding:36px var(--cl-pad) 44px}
+.pv-home-center{width:min(100%,780px);position:relative}
+.pv-watermark{text-align:center;line-height:0;color:#ffffff27}
+.pv-watermark svg{width:80px;height:80px}
+.pv-home-title{font-size:clamp(20px,2.25vw,32px);font-weight:600;text-align:center;letter-spacing:-.04em;margin-top:-11px;margin-bottom:25px;color:#f5f5f6;position:relative}
+.pv-command{border:1px solid #ffffff22;border-top-color:#ccff0060;border-radius:12px;background:linear-gradient(135deg,#141414,#0a0a0b 52%,#111112);padding:18px}
+.pv-placeholder{min-height:72px;color:#8a8991;font-size:16px}
+.pv-command-tools{display:flex;gap:16px;align-items:center;color:#b9b9c2;font:400 12px/1.5 var(--mono)}
+.pv-command-tools>span{display:flex;align-items:center;gap:8px}
+.pv-command-arrow{margin-left:auto;display:grid!important;place-items:center;background:var(--a);color:#14180a;width:32px;height:32px;border-radius:6px;font-size:18px}
+.pv-workflows{display:grid;grid-template-columns:repeat(6,1fr);gap:10px;margin-top:21px}
+.pv-workflows span{display:flex;align-items:center;justify-content:center;gap:8px;border-right:1px solid #ffffff14;color:#bdbcc5;font:400 12px/1.5 var(--mono);padding:8px 3px}
+.pv-workflows span:last-child{border:0}
+.cl-detail-nav{padding:24px var(--cl-pad) 0}
+.cl-detail-nav a{color:var(--accent-muted)}
+.cl-detail-page .cl-post{border-bottom:0}
+.cl-detail-page .cl-post-lead{max-width:750px}
+.cl-detail-page .cl-post h1{margin:0!important}
+.cl-detail-page .cl-detail-extra{padding:var(--rf-band-padding,96px) var(--cl-pad);border-top:1px solid var(--cl-rule);display:grid;gap:18px}
+.cl-detail-extra p{max-width:74ch;text-wrap:pretty}
+@media(max-width:1000px){.cl-illustrated{gap:32px}.cl-illustrated .cl-post-notes{align-self:start}.cl-illustrated .cl-figure{margin-top:12px}.pv-body{gap:24px}.pv-code-grid{grid-template-columns:1fr}.pv-code-grid pre+pre{border-left:0;border-top:1px solid #ffffff15}}
+@media(max-width:700px){.cl-illustrated{padding-bottom:0;gap:26px}.cl-post-notes{gap:18px}.pv-top,.pv-tabs{padding:10px var(--cl-pad);gap:8px}.pv-top strong{font-size:13px}.pv-top code,.pv-action,.pv-modes{display:none!important}.pv-top>div{gap:7px}.pv-body{grid-template-columns:1fr;padding-block:24px;gap:24px}.pv-summary{gap:12px}.pv-notice{display:none}.pv-statuses{gap:14px}.pv-detail-head,.pv-file,.pv-env{padding:10px 12px}.pv-env{gap:7px}.pv-file>span{font-size:12px}.pv-code-grid{grid-template-columns:1fr 1fr}.pv-code-grid pre{font-size:10px;padding:9px}.pv-code-grid pre+pre{border-top:0;border-left:1px solid #ffffff15}.pv-home{padding-block:25px 28px}.pv-watermark svg{width:62px;height:62px}.pv-command{padding:13px}.pv-command-tools{gap:8px;flex-wrap:wrap}.pv-command-tools>span{gap:4px;font-size:10px}.pv-workflows{grid-template-columns:repeat(3,1fr);gap:7px}.pv-workflows span:nth-child(3){border:0}.pv-workflows span{font-size:11px}.pv-placeholder{min-height:55px;font-size:14px}.cl-detail-nav{padding-top:18px}}
+@media(max-width:380px){.pv-code-grid{grid-template-columns:1fr}.pv-code-grid pre+pre{border-left:0;border-top:1px solid #ffffff15}}
+
+/* On phones, focus the visual on the relevant product surface rather than shrinking the whole app. */
+@media(max-width:700px){.pv-workspace .pv-summary{display:none}.pv-workspace .pv-body{padding-block:18px}.pv-workspace .pv-detail{width:100%;}.cl-illustrated .cl-figure{margin-top:6px}}
+
+/* The corner marks sit immediately beside the first and last characters, even when the note wraps. */
+.cl-page .cl-post-notes li{text-wrap:balance;padding-block:4px}
+.cl-note-text{display:inline;position:static;padding:0;line-height:1.75}
+.cl-note-text::before,.cl-note-text::after{display:inline-block;position:static;width:8px;height:9px;vertical-align:baseline}
+.cl-note-text::before{transform:translateY(-.38em);margin-right:9px}
+.cl-note-text::after{transform:translateY(.15em);margin-left:9px}
+</style></head><body class="rf-subpage rf-view-changelog" id="top"><header><a class="logo" href="index.html"
+        ><svg class="mark" viewBox="0 0 32 32" aria-hidden="true">
+          <path d="M2 2v28h28L2 2Zm7 10 15 15H9V12Z" fill="currentColor" fill-rule="evenodd" />
+          <path d="M2 20h28v2H2z" fill="#000" /></svg
+        >ReFrame</a
+      ><nav class="links" aria-label="Main"><a href="index.html#product">Product</a><a href="integrations.html">Integrations</a><a href="customers.html">Customers</a><a href="pricing.html">Pricing</a><a href="docs.html">Docs</a><a href="changelog.html" aria-current="page">Changelog</a><b class="glide"></b></nav><div class="end">
+        <a class="log" href="login.html">Log in</a
+        ><a class="go" href="signup.html"><span>Start free trial</span><i aria-hidden="true"><svg viewBox="0 0 24 24" fill="none"><path stroke="currentColor" stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M5 12H18.0587M12.1229 5L18.8261 11.5875C19.058 11.8153 19.058 12.1847 18.8261 12.4125L12.1229 19"/></svg></i></a>
+        <details><summary aria-label="Open navigation"><span class="rf-menu-glyph" aria-hidden="true"></span><span class="rf-menu-label">Menu</span></summary><nav><a href="index.html#product">Product</a><a href="integrations.html">Integrations</a><a href="customers.html">Customers</a><a href="pricing.html">Pricing</a><a href="docs.html">Docs</a><a href="changelog.html" aria-current="page">Changelog</a><a href="blog.html">Blog</a><a href="support.html">Support</a><a href="login.html">Log in</a><a href="signup.html">Start free trial</a></nav></details>
+      </div>
+    </header><main class="rf-page cl-page cl-detail-page" id="changelog-main"><nav class="cl-detail-nav" aria-label="Changelog"><a class="rf-text-link" href="changelog.html#debug-concurrent-requests">← Back to changelog</a></nav><article id="debug-concurrent-requests" class="cl-post cl-illustrated" data-cl-types="features"><div class="cl-post-lead"><div class="cl-meta rf-meta"><time datetime="2026-12-25">December 25, 2026</time><span class="cl-type">New features</span></div><h1 class="rf-display-title">Investigate bugs before applying a fix</h1><p class="cl-intro">The Fix workspace brings the failing behavior and its proposed patch together. Follow the investigation to understand what went wrong before applying a change.</p></div><div class="cl-post-notes"><ul><li><span class="cl-note-text">Inspect the request sequence that caused the failure.</span></li><li><span class="cl-note-text">Compare the proposed patch with the original behavior.</span></li><li><span class="cl-note-text">Apply the fix when the change is ready.</span></li></ul></div><figure class="cl-figure"><div class="cl-product pv-workspace" inert role="img" aria-label="Fix the quota race condition in the ReFrame workspace"><div class="pv-top"><div><svg class="" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.5" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M6 21V9C6.16667 12 8.2 18 15 18M6 9C7.65685 9 9 7.65685 9 6C9 4.34315 7.65685 3 6 3C4.34315 3 3 4.34315 3 6C3 7.65685 4.34315 9 6 9ZM18 21C19.6569 21 21 19.6569 21 18C21 16.3431 19.6569 15 18 15C16.3431 15 15 16.3431 15 18C15 19.6569 16.3431 21 18 21Z"/></svg><strong>Fix the quota race condition</strong><code><span class="pv-green">+84</span> <span class="pv-red">-12</span></code></div><span class="pv-action">Apply fix</span></div><div class="pv-tabs"><div><span class="pv-selected">Overview</span><span>Diff</span><span>Activity</span></div><div class="pv-modes"><span><svg class="" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.5" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M12 2L12 18M4 10L20 10M4 22L20 22" fill="none"/></svg>Change</span><span><svg class="" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.5" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M6 3L18 3C19.6569 3 21 4.3431 21 6L21 18C21 19.6569 19.6569 21 18 21L6 21C4.3431 21 3 19.6569 3 18L3 6C3 4.3431 4.3431 3 6 3ZM7 11L10.0571 13.6204C10.1679 13.7154 10.2317 13.854 10.2317 14C10.2317 14.146 10.1679 14.2846 10.0571 14.3796L7 17M14 17L17 17"/><path d="M8 7C8 7.5523 7.5523 8 7 8C6.4477 8 6 7.5523 6 7C6 6.4477 6.4477 6 7 6C7.5523 6 8 6.4477 8 7ZM12 7C12 7.5523 11.5523 8 11 8C10.4477 8 10 7.5523 10 7C10 6.4477 10.4477 6 11 6C11.5523 6 12 6.4477 12 7ZM16 7C16 7.5523 15.5523 8 15 8C14.4477 8 14 7.5523 14 7C14 6.4477 14.4477 6 15 6C15.5523 6 16 6.4477 16 7Z" fill="currentColor" fill-rule="evenodd" clip-rule="evenodd" stroke="none"/></svg>Terminal</span><span><svg class="" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.5" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M6 3H18C19.6569 3 21 4.34315 21 6V18C21 19.6569 19.6569 21 18 21H6C4.34315 21 3 19.6569 3 18V6C3 4.34315 4.34315 3 6 3ZM3 9H21"/></svg>Preview</span></div></div><div class="pv-body"><div class="pv-summary"><div class="pv-notice"><strong>Since you left</strong> 1 check failed, the test site is waiting, 2 decisions logged</div><div class="pv-title">Fix the quota race condition</div><code class="pv-state">Concurrent requests <span class="pv-muted">→</span> <span class="pv-red">Quota exceeded</span></code><div class="pv-person"><svg class="" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.5" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M12 2C17.5228 2 22 6.47715 22 12C22 17.5228 17.5228 22 12 22C6.47715 22 2 17.5228 2 12C2 6.47715 6.47715 2 12 2Z"/>       <path d="M12 7.60279L12.4521 10.5685M15.9543 7L16.4064 9.96574"/></svg> Daniel Roth <code>main ← feat/workspace-limits</code></div><div class="pv-statuses"><div><small>Status</small><span><svg class="pv-accent" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.5" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M6 21V9C6.16667 12 8.2 18 15 18M6 9C7.65685 9 9 7.65685 9 6C9 4.34315 7.65685 3 6 3C4.34315 3 3 4.34315 3 6C3 7.65685 4.34315 9 6 9ZM18 21C19.6569 21 21 19.6569 21 18C21 16.3431 19.6569 15 18 15C16.3431 15 15 16.3431 15 18C15 19.6569 16.3431 21 18 21Z"/></svg>Open</span></div><div><small>Checks</small><span><svg class="pv-red" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.5" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M6 3H18C19.6569 3 21 4.34315 21 6V18C21 19.6569 19.6569 21 18 21H6C4.34315 21 3 19.6569 3 18V6C3 4.34315 4.34315 3 6 3Z"/><path d="M9 9L15 15M15 9L9 15"/></svg>1 failing</span></div><div><small>Review</small><span><svg class="pv-accent" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.5" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M11 21H6a3 3 0 0 1-3-3V6a3 3 0 0 1 3-3h12a3 3 0 0 1 3 3v5M7 8h8M7 12h3"/><circle cx="17" cy="17" r="5"/><path d="M17 14.5V17l1.7 1"/></svg>Waiting</span></div><div><small>Risk</small><span><svg class="pv-muted" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.5" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M8 12L10.667 15L16 9M5.183 5.168C7.83 4.854 9.83 3.532 11.024 2.373C11.537 1.876 12.463 1.876 12.976 2.373C14.17 3.532 16.17 4.854 18.817 5.168C19.467 5.246 20 5.751 20 6.383V12.571C20 14.345 19.711 16.151 18.612 17.573C17.41 19.128 15.503 20.87 12.83 21.852C12.294 22.049 11.706 22.049 11.17 21.852C8.497 20.87 6.59 19.128 5.388 17.573C4.289 16.151 4 14.345 4 12.571V6.383C4 5.751 4.533 5.246 5.183 5.168Z"/></svg>High</span></div></div><div class="pv-lead">Two requests that arrive together can both pass the limit check. The read and the write need to share a lock.</div></div><div class="pv-detail"><div class="pv-detail-head">How the two requests collide <code>trace 4f9a</code></div><div class="pv-file"><code>0ms</code><span>Request A</span><code>SELECT used → 99</code></div><div class="pv-file"><code>4ms</code><span>Request B</span><code>SELECT used → 99</code></div><div class="pv-file"><code>9ms</code><span>Request A</span><code class="pv-green">INSERT res_8Kq1</code></div><div class="pv-file"><code>11ms</code><span>Request B</span><code class="pv-red">INSERT res_8Kq2 → used 101</code></div><div class="pv-detail-head">Patch <code>resources.ts:24</code></div><div class="pv-diff"><pre class="pv-del">− const status = await checkQuota(workspaceId)</pre><pre class="pv-add">+ const status = await checkQuota(workspaceId, { lock: true })</pre></div></div></div></div></figure></article><section class="cl-detail-extra"><h2 class="rf-section-title">Understand the failure</h2><p>A fix should address the cause, not just the visible symptom. The workspace presents the investigation and the proposed change alongside the task, so you can review the reasoning before proceeding.</p></section></main><footer class="rf-footer"><div class="rf-footer-top"><div class="rf-footer-brand"><a class="logo" href="index.html"
+        ><svg class="mark" viewBox="0 0 32 32" aria-hidden="true">
+          <path d="M2 2v28h28L2 2Zm7 10 15 15H9V12Z" fill="currentColor" fill-rule="evenodd" />
+          <path d="M2 20h28v2H2z" fill="#000" /></svg
+        >ReFrame</a
+      ><p>reframe how you build your software</p></div><nav class="rf-footer-group" aria-label="Product"><h3>Product</h3><a href="agents.html">Agents</a><a href="pricing.html">Pricing</a><a href="integrations.html">Integrations</a><a href="customers.html">Customers</a><a href="security.html">Security</a></nav><nav class="rf-footer-group" aria-label="Resources"><h3>Resources</h3><a href="docs.html">Documentation</a><a href="changelog.html">Changelog</a><a href="blog.html">Blog</a><a href="support.html">Support</a><a href="community.html">Community</a></nav><nav class="rf-footer-group" aria-label="Company"><h3>Company</h3><a href="about.html">About</a><a href="careers.html">Careers</a><a href="contact.html">Contact</a><a href="status.html">Status</a></nav></div><div class="rf-footer-wordmark" aria-hidden="true"><svg viewBox="0 0 1200 285" xmlns="http://www.w3.org/2000/svg"><defs><filter id="rf-footer-outline" filterUnits="userSpaceOnUse" x="0" y="0" width="1200" height="285" color-interpolation-filters="sRGB"><feMorphology in="SourceAlpha" operator="dilate" radius=".72" result="outer"/><feComposite in="outer" in2="SourceAlpha" operator="out" result="edge"/><feFlood flood-color="#b3d957" flood-opacity=".84" result="ink"/><feComposite in="ink" in2="edge" operator="in"/></filter><linearGradient id="rf-footer-fade" x1="0" y1="0" x2="0" y2="285" gradientUnits="userSpaceOnUse"><stop offset="0" stop-color="white"/><stop offset=".30" stop-color="white"/><stop offset=".53" stop-color="#aaa"/><stop offset=".76" stop-color="#333"/><stop offset=".89" stop-color="black"/><stop offset="1" stop-color="black"/></linearGradient><mask id="rf-footer-wordmark-fade" x="0" y="0" width="1200" height="285" maskUnits="userSpaceOnUse"><rect width="1200" height="285" fill="url(#rf-footer-fade)"/></mask></defs><g mask="url(#rf-footer-wordmark-fade)"><text x="600" y="265" text-anchor="middle" textLength="1160" lengthAdjust="spacingAndGlyphs" font-family="DM Sans, Arial, sans-serif" font-size="295" font-weight="600" letter-spacing="5" fill="#fff" filter="url(#rf-footer-outline)">ReFrame</text></g></svg></div><section class="rf-newsletter" aria-labelledby="newsletter-title"><div><h3 id="newsletter-title">Stay up to date.</h3><p>Product updates and what's new at ReFrame.</p></div><form class="rf-newsletter-form" data-endpoint=""><label class="rf-sr-only" for="newsletter-email">Email address</label><div class="rf-newsletter-input"><input id="newsletter-email" name="email" type="email" autocomplete="email" placeholder="Your email address" required><button type="submit">Subscribe <span class="rf-arrow"><svg viewBox="0 0 24 24" fill="none" aria-hidden="true"><path stroke="currentColor" stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M5 12H18.0587M12.1229 5L18.8261 11.5875C19.058 11.8153 19.058 12.1847 18.8261 12.4125L12.1229 19"/></svg></span></button></div><p class="rf-newsletter-status" role="status" aria-live="polite" hidden></p></form><p class="rf-newsletter-note">By subscribing, you agree to receive ReFrame product updates. See our <a href="privacy.html">Privacy information</a>.</p></section><div class="rf-footer-bottom"><nav aria-label="Legal"><a href="terms.html">Terms</a><a href="privacy.html">Privacy</a><a href="dpa.html">DPA</a><a href="accessibility.html">Accessibility</a></nav><nav class="rf-social-links" aria-label="Social links"><a href="https://github.com/gabezigo/reframe" target="_blank" rel="noopener">GitHub</a><a href="https://x.com/intent/post?text=ReFrame" data-share="x" target="_blank" rel="noopener" aria-label="Share ReFrame on X">X</a><a href="https://www.linkedin.com/sharing/share-offsite/" data-share="linkedin" target="_blank" rel="noopener" aria-label="Share ReFrame on LinkedIn">LinkedIn</a></nav><span>© 2026 ReFrame</span></div></footer><script src="marketing.js?v=20261227-polished" defer></script></body></html>
