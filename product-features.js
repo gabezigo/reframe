@@ -1,7 +1,7 @@
 (()=>{"use strict";
 const header=document.querySelector("body>header"),nav=document.querySelector(".rf-product-nav");
 if(header&&nav){const size=()=>{const h=header.getBoundingClientRect().height;nav.style.top=h+"px";nav.style.setProperty("--feature-header-height",h+"px")};size();if(window.ResizeObserver)new ResizeObserver(size).observe(header);const active=nav.querySelector('[aria-current="page"]');if(active&&nav.scrollWidth>nav.clientWidth)nav.scrollLeft=Math.max(0,active.offsetLeft-nav.clientWidth/2+active.offsetWidth/2);}
-document.querySelectorAll('.rf-feature-hero canvas').forEach(c => {
+document.querySelectorAll('.rf-feature-hero canvas, .rf-feature-cta canvas').forEach(c => {
   const x = c.getContext('2d'); if(!x) return;
   let cols=0, rows=0, gap=0, size=0, seen=true;
   function dot(i,j){
@@ -10,7 +10,7 @@ document.querySelectorAll('.rf-feature-hero canvas').forEach(c => {
     let a=r<.05*e*e?.32:r<.2*e?.17:Math.random()*.09;
     if(e<.45)a*=.5;
     x.clearRect(i*gap+size,j*gap+size,size,size);
-    x.fillStyle=`rgba(235,235,245,${a})`;
+    x.fillStyle=`rgba(${c.closest('.rf-feature-cta')?'204,255,0':'235,235,245'},${a})`;
     x.fillRect(i*gap+size,j*gap+size,size,size);
   }
   function resize(){

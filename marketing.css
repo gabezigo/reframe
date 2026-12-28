@@ -2934,3 +2934,15 @@ header nav a[aria-current=page]{color:#fff;opacity:1}
 /* Full-bleed CTA bands have precisely equal block insets. */
 body:not(.rf-subpage) .rf-cta{padding-block:var(--rf-band-padding)}
 .rf-footer{padding-block-start:var(--rf-band-padding)}
+
+/* Shared five-column marketing footer */
+.rf-footer-top{grid-template-columns:minmax(0,1.35fr) repeat(4,minmax(0,1fr));gap:clamp(22px,3vw,56px)}
+.rf-footer-brand p{margin:10px 0 0;font-size:15px}
+.rf-footer-group h3{font-size:16px;margin-bottom:20px}
+.rf-footer-group a{font-size:14px;margin-bottom:13px}
+.rf-footer-bottom .rf-social-links{align-items:center;gap:17px}
+.rf-footer-bottom .rf-social-links a{display:inline-flex;align-items:center;justify-content:center;min-width:32px;min-height:32px;color:#b6b6bc}
+.rf-footer-bottom .rf-social-links svg{width:18px;height:18px;display:block;flex:none}
+.rf-footer-bottom .rf-social-links a:hover{color:var(--a)}
+@media(max-width:1050px){.rf-footer-top{grid-template-columns:repeat(4,minmax(0,1fr));gap:30px}.rf-footer-brand{grid-column:1/-1}}
+@media(max-width:700px){.rf-footer-top{grid-template-columns:repeat(2,minmax(0,1fr));gap:30px 22px}.rf-footer-group h3{font-size:15px;margin-bottom:16px}.rf-footer-group a{font-size:14px;margin-bottom:12px}}
