@@ -80,6 +80,10 @@
 .rf-view-about .rf-page .rf-company-hero-copy>h1.rf-display-title{max-width:100%;text-wrap:balance;mask-image:none;-webkit-mask-image:none}
 @media(max-width:1199px){.rf-view-about .rf-company-hero-art>img{height:clamp(400px,46vw,550px);aspect-ratio:auto;object-fit:cover;object-position:center}.rf-view-about .rf-page .rf-company-hero-copy>h1.rf-display-title{max-width:35ch}}
 @media(max-width:700px){.rf-view-about .rf-company-hero-art>img{height:clamp(370px,76vw,460px)}.rf-view-about .rf-company-hero-copy{padding:20px var(--page-gutter) 32px}.rf-view-about .rf-page .rf-company-hero-copy>h1.rf-display-title{max-width:24ch}}
+/* The supplied banner replaces the standard page hero texture. */
+.rf-subpage.rf-view-about .rf-page{padding-top:0}
+.rf-view-about main.rf-page::before{content:none;display:none}
+.rf-view-about .rf-company-hero-art::before{content:none;display:none}
 </style></head><body class="rf-subpage rf-view-about" id="top"><header><a class="logo" href="index.html"
         ><svg class="mark" viewBox="0 0 32 32" aria-hidden="true">
           <path d="M2 2v28h28L2 2Zm7 10 15 15H9V12Z" fill="currentColor" fill-rule="evenodd" />
