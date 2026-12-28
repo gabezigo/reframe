@@ -19,19 +19,24 @@
 .rf-view-contact .rf-contact-routes .rf-resource-links small{font-size:15px;margin-top:10px;color:var(--sub)}
 .rf-view-contact .rf-contact-routes .rf-resource-links a:hover strong{color:#fff;text-decoration:underline;text-underline-offset:5px}
 .rf-view-contact .rf-contact-routes a:focus-visible{outline:1px solid #fff;outline-offset:-3px}
-.rf-view-contact .rf-contact-form-band{padding:clamp(40px,4vw,72px) var(--page-gutter);border-bottom:1px solid var(--rule)}
-.rf-view-contact .rf-contact-layout .rf-form-panel{position:relative;width:min(100%,680px);max-width:680px;margin:0 auto;padding:clamp(24px,3.2vw,40px);background:#080809;border:1px solid var(--rule)}
-.rf-view-contact .rf-form-panel::before,.rf-view-contact .rf-form-panel::after{content:"";position:absolute;width:clamp(34px,4vw,50px);height:clamp(34px,4vw,50px);border-color:var(--accent-muted);border-style:solid;pointer-events:none;opacity:.8}
-.rf-view-contact .rf-form-panel::before{top:-1px;left:-1px;border-width:1px 0 0 1px}
-.rf-view-contact .rf-form-panel::after{bottom:-1px;right:-1px;border-width:0 1px 1px 0}
-.rf-view-contact .rf-form-panel>h2{margin:0 0 clamp(28px,3vw,36px);max-width:100%}
-.rf-view-contact .rf-form{gap:26px}
-.rf-view-contact .rf-form-grid{gap:22px}
-.rf-view-contact .rf-form label{font:400 14px/1.5 var(--mono);gap:12px;color:#fff}
+.rf-view-contact .rf-contact-form-band{padding:0;border-bottom:1px solid var(--rule)}
+.rf-view-contact .rf-contact-layout .rf-form-panel{position:relative;display:grid;grid-template-columns:repeat(3,minmax(0,1fr));align-items:stretch;width:100%;max-width:none;margin:0;padding:0;background:#080809;border:0;scroll-margin-top:72px}
+.rf-view-contact .rf-form-panel::before,.rf-view-contact .rf-form-panel::after{content:"";position:absolute;width:clamp(34px,4vw,50px);height:clamp(34px,4vw,50px);border-color:var(--accent-muted);border-style:solid;pointer-events:none;opacity:.8;z-index:2}
+.rf-view-contact .rf-form-panel::before{top:0;left:calc(100% / 3);border-width:1px 0 0 1px}
+.rf-view-contact .rf-form-panel::after{bottom:0;right:0;border-width:0 1px 1px 0}
+.rf-view-contact .rf-form-panel>h2{grid-column:1;margin:0;max-width:100%;padding:clamp(34px,4vw,64px) var(--page-gutter);align-self:start}
+.rf-view-contact .rf-form{grid-column:2/-1;display:grid;gap:0;min-width:0;padding:clamp(30px,3.5vw,54px) var(--page-gutter);border-left:1px solid var(--rule);--field-label:minmax(96px,22%);--field-gap:24px}
+.rf-view-contact .rf-form-grid{display:contents}
+.rf-view-contact .rf-form label{display:grid;grid-template-columns:var(--field-label) minmax(0,1fr);gap:var(--field-gap);align-items:center;font:400 14px/1.5 var(--mono);color:#fff;padding:16px 0;border-bottom:1px solid var(--rule)}
+.rf-view-contact .rf-form-grid>label:first-child{padding-top:0}
+.rf-view-contact .rf-form>label:has(textarea){align-items:start}
 .rf-view-contact .rf-form :is(input,select,textarea){background:#030303;border-radius:0;min-height:48px;padding:12px 14px}
 .rf-view-contact .rf-form textarea{min-height:136px}
-.rf-view-contact .rf-form>.go{justify-self:start;border:0;cursor:pointer;font-family:var(--sans);font-weight:600}
-.rf-view-contact .rf-form .rf-note{margin:0;font-size:13px;text-wrap:pretty}
+.rf-view-contact .rf-form>.go{justify-self:start;border:0;cursor:pointer;font-family:var(--sans);font-weight:600;margin-top:26px}
+.rf-view-contact .rf-form .rf-note{margin:18px 0 0;font-size:13px;text-wrap:pretty}
+.rf-view-contact .rf-form>[data-prepared-result]:not([hidden]){margin-top:24px}
+@media(max-width:1000px){.rf-view-contact .rf-contact-layout .rf-form-panel{grid-template-columns:1fr}.rf-view-contact .rf-form-panel>h2{grid-column:1;padding-bottom:28px}.rf-view-contact .rf-form-panel::before{left:0}.rf-view-contact .rf-form{grid-column:1;border-left:0;padding-top:0}}
+@media(max-width:700px){.rf-view-contact .rf-contact-layout .rf-form-panel>h2{padding-bottom:24px}.rf-view-contact .rf-form label{grid-template-columns:1fr;gap:10px;padding:17px 0}.rf-view-contact .rf-form>.go{margin-top:24px}.rf-view-contact .rf-form .rf-note{margin-top:16px}}
 .rf-view-contact .rf-contact-resources{padding:var(--section-space) 0 0}
 .rf-view-contact .rf-contact-resources>.rf-section-title{display:block;margin:0 0 clamp(28px,4vw,52px);padding-inline:var(--page-gutter);max-width:none;mask:none}
 .rf-view-contact .rf-contact-resource-grid{display:grid;grid-template-columns:repeat(3,minmax(0,1fr));border-block:1px solid var(--rule)}
@@ -42,7 +47,7 @@
 .rf-view-contact .rf-contact-resource-link{display:flex;align-items:center;gap:12px;margin-top:12px;font:400 14px/1.5 var(--mono);color:#fff}
 .rf-view-contact .rf-contact-resource-grid a:hover .rf-contact-resource-link{text-decoration:underline;text-underline-offset:5px}
 @media(max-width:1000px){.rf-view-contact .rf-contact-routes .rf-resource-links{grid-template-columns:repeat(2,minmax(0,1fr))}.rf-view-contact .rf-contact-routes .rf-resource-links a:nth-child(n){border-right:1px solid var(--rule);border-bottom:1px solid var(--rule)}.rf-view-contact .rf-contact-routes .rf-resource-links a:nth-child(2n){border-right:0}.rf-view-contact .rf-contact-routes .rf-resource-links a:nth-last-child(-n+2){border-bottom:0}.rf-view-contact .rf-contact-resource-grid>a{padding-inline:clamp(20px,3vw,40px)}}
-@media(max-width:700px){.rf-view-contact .rf-contact-routes .rf-resource-links,.rf-view-contact .rf-contact-resource-grid{grid-template-columns:1fr}.rf-view-contact .rf-contact-routes .rf-resource-links a:nth-child(n),.rf-view-contact .rf-contact-resource-grid>a{border-right:0;border-bottom:1px solid var(--rule);padding:28px var(--page-gutter)}.rf-view-contact .rf-contact-routes .rf-resource-links a:last-child,.rf-view-contact .rf-contact-resource-grid>a:last-child{border-bottom:0}.rf-view-contact .rf-form,.rf-view-contact .rf-form-grid{gap:25px}.rf-view-contact .rf-form-grid{grid-template-columns:1fr}.rf-view-contact .rf-form :is(input,select,textarea){font-size:16px}.rf-view-contact .rf-contact-resource-grid{gap:0}}
+@media(max-width:700px){.rf-view-contact .rf-contact-routes .rf-resource-links,.rf-view-contact .rf-contact-resource-grid{grid-template-columns:1fr}.rf-view-contact .rf-contact-routes .rf-resource-links a:nth-child(n),.rf-view-contact .rf-contact-resource-grid>a{border-right:0;border-bottom:1px solid var(--rule);padding:28px var(--page-gutter)}.rf-view-contact .rf-contact-routes .rf-resource-links a:last-child,.rf-view-contact .rf-contact-resource-grid>a:last-child{border-bottom:0}.rf-view-contact .rf-form :is(input,select,textarea){font-size:16px}.rf-view-contact .rf-contact-resource-grid{gap:0}}
 </style></head><body class="rf-subpage rf-view-contact" id="top"><header><a class="logo" href="index.html"
         ><svg class="mark" viewBox="0 0 32 32" aria-hidden="true">
           <path d="M2 2v28h28L2 2Zm7 10 15 15H9V12Z" fill="currentColor" fill-rule="evenodd" />
