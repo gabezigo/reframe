@@ -5,13 +5,12 @@
 <style>
 .rf-view-careers .rf-page [hidden]{display:none!important}
 .rf-view-careers .rf-page p{text-wrap:balance}
-.rf-view-careers .rf-page .rf-career-masthead{display:grid;grid-template-columns:minmax(0,1.15fr) minmax(0,.85fr);align-items:stretch;min-height:0;border-bottom:1px solid var(--rule)}
-.rf-view-careers .rf-career-logo-art{display:grid;place-items:center;min-width:0;padding:clamp(26px,4vw,64px) var(--page-gutter) clamp(26px,4vw,64px) 0;pointer-events:none;overflow:hidden}
-.rf-view-careers .rf-career-logo-art svg{display:block;width:min(100%,440px);height:auto;aspect-ratio:1;overflow:visible}
-@media(max-width:700px){.rf-view-careers .rf-page .rf-career-masthead{grid-template-columns:1fr}.rf-view-careers .rf-career-logo-art{padding:0 var(--page-gutter) 36px}.rf-view-careers .rf-career-logo-art svg{width:min(64%,250px)}}
-.rf-view-careers .rf-page .rf-career-masthead>.rf-design-intro{padding:var(--section-space) var(--page-gutter);max-width:none}
-.rf-view-careers .rf-career-masthead .rf-display-title{max-width:100%;white-space:normal}
-.rf-view-careers .rf-career-masthead .rf-intro-text{max-width:52ch;margin-bottom:32px}
+.rf-view-careers .rf-page .rf-career-masthead{position:relative;isolation:isolate;display:grid;grid-template-columns:1fr;justify-items:center;min-height:0;border-bottom:1px solid var(--rule);overflow:hidden}
+.rf-view-careers .rf-career-logo-art{position:absolute;inset:clamp(20px,3vw,42px) 0 auto;display:grid;place-items:center;pointer-events:none;z-index:0}
+.rf-view-careers .rf-career-logo-art svg{display:block;width:min(78vw,clamp(300px,35vw,440px));height:auto;aspect-ratio:1;overflow:visible}
+.rf-view-careers .rf-page .rf-career-masthead>.rf-design-intro{position:relative;z-index:1;display:grid;justify-items:center;text-align:center;padding:clamp(230px,24vw,340px) var(--page-gutter) clamp(54px,6vw,96px);max-width:780px;align-self:auto}
+.rf-view-careers .rf-career-masthead .rf-display-title{max-width:100%;white-space:normal;margin-inline:0}
+.rf-view-careers .rf-career-masthead .rf-intro-text{max-width:52ch;margin-inline:auto;margin-bottom:32px;text-wrap:balance}
 .rf-view-careers .rf-career-masthead .go{margin-top:4px}
 .rf-view-careers .rf-career-directory{scroll-margin-top:72px;padding:var(--section-space) 0 0}
 .rf-view-careers .rf-career-directory-head{display:flex;align-items:end;justify-content:space-between;gap:24px;padding:0 var(--page-gutter) clamp(30px,4vw,56px)}
@@ -61,9 +60,11 @@
 .rf-view-careers .rf-career-apply-title{border-right:1px solid var(--rule)}
 .rf-view-careers .rf-career-apply-title .rf-section-title{padding:0;margin:0;mask:none}
 .rf-view-careers .rf-career-apply-copy{display:grid;gap:28px;justify-items:start;align-content:start}
-.rf-view-careers .rf-career-apply-copy p{max-width:62ch;color:var(--sub)}
+.rf-view-careers .rf-career-apply-copy p{max-width:34ch;font-size:clamp(18px,1.6vw,22px);line-height:1.6;color:var(--sub);text-wrap:balance;overflow-wrap:anywhere}
+.rf-view-careers .rf-career-apply-copy .rf-career-link{font-size:clamp(16px,1.3vw,18px);font-weight:500;gap:16px}
+.rf-view-careers .rf-career-apply-copy .rf-career-link .rf-arrow{width:20px;height:20px}
 @media(max-width:1000px){.rf-view-careers .rf-career-group{grid-template-columns:minmax(0,1fr) minmax(0,2.4fr)}.rf-view-careers .rf-career-group>h3,.rf-view-careers .rf-career-row{padding-inline:clamp(24px,3vw,40px)}.rf-view-careers .rf-career-culture-grid article{padding-inline:clamp(22px,3vw,38px)}}
-@media(max-width:700px){.rf-view-careers .rf-page .rf-career-masthead>.rf-design-intro{padding:52px var(--page-gutter) 42px}.rf-view-careers .rf-career-directory-head,.rf-view-careers .rf-career-culture-head{display:grid;grid-template-columns:1fr;align-items:start;gap:24px}.rf-view-careers .rf-career-filter select{width:100%;font-size:16px;min-width:0}.rf-view-careers .rf-career-group{grid-template-columns:1fr}.rf-view-careers .rf-career-group>h3{border-right:0;border-bottom:1px solid var(--rule);padding:22px var(--page-gutter)}.rf-view-careers .rf-career-row{grid-template-columns:1fr;gap:20px;padding:26px var(--page-gutter)}.rf-view-careers .rf-career-row .rf-career-link{justify-self:start}.rf-view-careers .rf-career-culture-grid,.rf-view-careers .rf-career-detail-grid,.rf-view-careers .rf-career-apply{grid-template-columns:1fr}.rf-view-careers .rf-career-culture-grid article,.rf-view-careers .rf-career-detail-grid>aside{border-right:0;border-bottom:1px solid var(--rule);padding:28px var(--page-gutter)}.rf-view-careers .rf-career-culture-grid article:last-child{border-bottom:0}.rf-view-careers .rf-career-apply-title{border-right:0;padding-bottom:0}.rf-view-careers .rf-career-apply-copy{padding-top:26px}}
+@media(max-width:700px){.rf-view-careers .rf-career-logo-art{top:20px}.rf-view-careers .rf-career-logo-art svg{width:min(68vw,258px)}.rf-view-careers .rf-page .rf-career-masthead>.rf-design-intro{padding:clamp(174px,48vw,205px) var(--page-gutter) 48px}.rf-view-careers .rf-career-directory-head,.rf-view-careers .rf-career-culture-head{display:grid;grid-template-columns:1fr;align-items:start;gap:24px}.rf-view-careers .rf-career-filter select{width:100%;font-size:16px;min-width:0}.rf-view-careers .rf-career-group{grid-template-columns:1fr}.rf-view-careers .rf-career-group>h3{border-right:0;border-bottom:1px solid var(--rule);padding:22px var(--page-gutter)}.rf-view-careers .rf-career-row{grid-template-columns:1fr;gap:20px;padding:26px var(--page-gutter)}.rf-view-careers .rf-career-row .rf-career-link{justify-self:start}.rf-view-careers .rf-career-culture-grid,.rf-view-careers .rf-career-detail-grid,.rf-view-careers .rf-career-apply{grid-template-columns:1fr}.rf-view-careers .rf-career-culture-grid article,.rf-view-careers .rf-career-detail-grid>aside{border-right:0;border-bottom:1px solid var(--rule);padding:28px var(--page-gutter)}.rf-view-careers .rf-career-culture-grid article:last-child{border-bottom:0}.rf-view-careers .rf-career-apply-title{border-right:0;padding-bottom:0}.rf-view-careers .rf-career-apply-copy{padding-top:26px}}
 </style></head><body class="rf-subpage rf-view-careers" id="top"><header><a class="logo" href="index.html"
         ><svg class="mark" viewBox="0 0 32 32" aria-hidden="true">
           <path d="M2 2v28h28L2 2Zm7 10 15 15H9V12Z" fill="currentColor" fill-rule="evenodd" />
