@@ -144,6 +144,6 @@
 /* The corner marks sit immediately beside the first and last characters, even when the note wraps. */
 .cl-page .cl-post-notes li{text-wrap:balance;padding-block:4px}
 .cl-note-text{display:inline;position:static;padding:0;line-height:1.75}
-.cl-note-text::before,.cl-note-text::after{display:inline-block;position:static;width:8px;height:9px;vertical-align:baseline}
-.cl-note-text::before{transform:translateY(-.38em);margin-right:9px}
-.cl-note-text::after{transform:translateY(.15em);margin-left:9px}
+.cl-note-text::before,.cl-note-text::after{display:inline-block;position:static;width:14px;height:1.35em;vertical-align:middle;color:var(--a);opacity:1;transform:none}
+.cl-note-text::before{border-top:1px solid var(--a);border-left:1px solid var(--a);margin-right:12px}
+.cl-note-text::after{border-bottom:1px solid var(--a);border-right:1px solid var(--a);margin-left:12px}
