@@ -140,3 +140,10 @@
 
 /* On phones, focus the visual on the relevant product surface rather than shrinking the whole app. */
 @media(max-width:700px){.pv-workspace .pv-summary{display:none}.pv-workspace .pv-body{padding-block:18px}.pv-workspace .pv-detail{width:100%;}.cl-illustrated .cl-figure{margin-top:6px}}
+
+/* The corner marks sit immediately beside the first and last characters, even when the note wraps. */
+.cl-page .cl-post-notes li{text-wrap:balance;padding-block:4px}
+.cl-note-text{display:inline;position:static;padding:0;line-height:1.75}
+.cl-note-text::before,.cl-note-text::after{display:inline-block;position:static;width:8px;height:9px;vertical-align:baseline}
+.cl-note-text::before{transform:translateY(-.38em);margin-right:9px}
+.cl-note-text::after{transform:translateY(.15em);margin-left:9px}
