@@ -123,3 +123,15 @@
 @media(max-width:800px){.rf-product-nav{gap:0;overflow-x:auto;scrollbar-width:none}.rf-product-nav-label{display:none}.rf-product-nav-items{min-width:max-content;width:100%;justify-content:space-between;gap:20px}.rf-product-nav-items a{font-size:12px}.rf-feature-hero{grid-template-columns:1fr;gap:32px;padding-block:48px}.rf-feature-hero.is-center .rf-feature-hero-art{grid-template-columns:1fr 1fr;gap:12px}.rf-feature-hero .rf-feature-copy h1.rf-display-title{max-width:22ch}.rf-feature-tile{grid-column:span 6}.rf-feature-hero-art .pv-panel:nth-child(2){width:100%}.pv-panel .P-r{gap:6px}}
 @media(max-width:600px){.rf-product-nav,.rf-product-nav-items{min-height:46px}.rf-product-nav-items{gap:20px}.rf-feature-hero,.rf-feature-hero.is-center{padding-block:42px 26px;gap:30px}.rf-view-product .rf-feature-copy h1.rf-display-title{font-size:clamp(25px,6.7vw,33px);letter-spacing:.14em;line-height:1.35}.rf-feature-copy .rf-kicker{margin-bottom:10px}.rf-view-product .rf-feature-copy .rf-intro-text{margin-top:21px;font-size:16px;max-width:34ch}.rf-feature-actions{margin-top:30px;gap:12px 18px}.rf-feature-actions .rf-page-cta-button{font-size:13px;min-height:44px}.rf-feature-actions .rf-feature-demo{font-size:12px}.rf-feature-hero.is-center .rf-feature-hero-art{grid-template-columns:1fr;gap:10px}.rf-feature-hero.is-center .rf-feature-hero-art .pv-panel:nth-child(2){transform:none}.rf-feature-tile{grid-column:span 12;border-right:0;padding:28px var(--page-gutter) 0}.rf-feature-tile:nth-last-child(2){border-bottom:1px solid var(--feature-border)}.rf-tile-copy h2{font-size:19px;margin-bottom:9px}.rf-tile-copy p{font-size:15px}.rf-tile-art{padding-top:25px;padding-bottom:22px}.pv-panel .pv-panel-head,.pv-panel .P-t,.pv-panel .L-ch{padding:11px 12px;font-size:12px}.pv-panel .pv-panel-body,.pv-panel .P{padding-inline:12px}.pv-panel .P-t{margin-inline:-12px}.pv-panel .P-x{gap:10px}.pv-panel .P-x>div+div{padding-left:8px}.pv-panel .pv-row,.pv-panel .L-row{gap:7px;padding-block:10px; font-size:12px}.pv-panel .pv-meta{font-size:10px}.pv-panel .P-r{font-size:10px;gap:5px}.pv-panel .pv-prompt-text{font-size:13px}.pv-panel .pv-prompt-tools{gap:7px;padding:9px}.pv-panel .pv-prompt-tools>span:not(.pv-send){font-size:10px}.pv-panel .L-code>div{grid-template-columns:20px minmax(0,1fr);gap:5px;padding-inline:7px}.rf-feature-next.compact .rf-feature-link{font-size:12px}}
 @media(prefers-reduced-motion:reduce){.rf-view-product *{scroll-behavior:auto!important;transition:none!important}}
+
+/* Prevent the shared masthead's lateral-mask padding from offsetting feature titles. */
+.rf-view-product .rf-feature-copy h1.rf-display-title{padding:0!important}
+.rf-feature-hero.is-center .rf-feature-hero-art .pv-panel:first-child{align-self:center}
+@media(min-width:1001px){
+ .pv-panel{font-size:clamp(13px,1vw,15px)}
+ .pv-panel .pv-panel-head,.pv-panel .L-ch,.pv-panel .P-t{font-size:14px}
+ .pv-panel .P-r{font-size:clamp(12px,.91vw,14px)}
+ .pv-panel .L-code,.pv-panel .P pre,.pv-panel .L-term{font-size:clamp(11px,.88vw,14px)}
+ .pv-panel .pv-comment p,.pv-panel .pv-thread p{font-size:14px}
+ .rf-feature-hero.is-center{gap:clamp(38px,4.3vw,64px)}
+}
