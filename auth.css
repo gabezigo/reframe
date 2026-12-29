@@ -65,3 +65,8 @@ html[data-auth-layout=full] .auth-field input{background:#09090bea}
 }
 @media(max-width:350px){.auth-side{padding-inline:18px}.auth-back{font-size:11px}.auth-heading{letter-spacing:.12em}}
 @media(prefers-reduced-motion:reduce){.auth-field input,.auth-submit{transition:none}}
+
+/* A faint engraved scanline finish makes the standalone auth emblem distinct. */
+.auth-etch-fill{opacity:.85}
+html[data-auth-layout=full] .auth-etch-fill{display:none}
+@media(max-width:700px){.auth-etch-fill{opacity:.4}}
