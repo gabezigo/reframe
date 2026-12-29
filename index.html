@@ -18,10 +18,34 @@
 
   <style>.product-foot{display:flex;align-items:center;justify-content:space-between;gap:16px;flex-wrap:wrap}.product-foot #product-feature-link{color:var(--accent-muted);margin-right:auto}</style>
 <style id="rf-home-mobile-hero">
-@media (max-width:700px){
- body:not(.rf-subpage) .stage-wrap{margin:44px 0 0 var(--page-gutter)}
- body:not(.rf-subpage) .stage{width:100%;height:auto;aspect-ratio:1.12;min-height:0;max-height:410px;overflow:hidden;border-left-color:#ffffff80;border-radius:8px 0 0 8px;-webkit-mask-image:linear-gradient(to bottom,#000 0 78%,transparent 100%);mask-image:linear-gradient(to bottom,#000 0 78%,transparent 100%)}
- body:not(.rf-subpage) .stage iframe{display:block;width:100%;height:100%;min-width:0;transform-origin:top left}
+/* Match Nodal's mobile composition: a fixed desktop-sized canvas,
+   scaled proportionally and cropped at the viewport edge. */
+@media (max-width:920px){
+ body:not(.rf-subpage) .stage-wrap{
+   --hero-preview-scale:.78;position:relative;margin:48px 0 0 var(--page-gutter);
+   width:calc(100% - var(--page-gutter));min-width:0;overflow:hidden;
+   -webkit-mask-image:linear-gradient(to right,#000 0 calc(100% - 96px),transparent 100%),linear-gradient(to bottom,#000 0 82%,transparent 100%);
+   -webkit-mask-composite:source-in;
+   mask-image:linear-gradient(to right,#000 0 calc(100% - 96px),transparent 100%),linear-gradient(to bottom,#000 0 82%,transparent 100%);
+   mask-composite:intersect;
+ }
+ body:not(.rf-subpage) .stage{
+   width:calc(1320px * var(--hero-preview-scale));height:calc(680px * var(--hero-preview-scale));
+   aspect-ratio:auto;max-height:none;max-width:none;min-height:0;overflow:hidden;
+   border:1px solid #ffffff24;border-left-color:#ffffffb8;border-radius:11px;
+   -webkit-mask-image:none;mask-image:none;
+ }
+ body:not(.rf-subpage) .stage iframe{
+   display:block;width:1320px!important;height:680px!important;min-width:0;max-width:none;
+   transform:scale(var(--hero-preview-scale))!important;transform-origin:top left;
+ }
+}
+@media (max-width:520px){
+ body:not(.rf-subpage) .stage-wrap{
+   --hero-preview-scale:.67;margin-top:47px;
+   -webkit-mask-image:linear-gradient(to right,#000 0 calc(100% - 38px),transparent 100%),linear-gradient(to bottom,#000 0 84%,transparent 100%);
+   mask-image:linear-gradient(to right,#000 0 calc(100% - 38px),transparent 100%),linear-gradient(to bottom,#000 0 84%,transparent 100%);
+ }
 }
 </style>
 </head>
@@ -55,7 +79,7 @@
       </section>
       <div class="stage-wrap">
         <div class="stage"><iframe src="app.html" title="ReFrame workspace"></iframe></div>
-      </div><div class="rf-mobile-preview-link"><a class="rf-text-link" href="app.html">Explore the interactive product <span aria-hidden="true">→</span></a></div>
+      </div>
       <section class="trust" aria-label="Teams on ReFrame">
         <div class="trust-logos">
           <span class="tick tl" aria-hidden="true"></span>
