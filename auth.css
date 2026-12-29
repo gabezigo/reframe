@@ -1,0 +1,68 @@
+/* Standalone ReFrame simulated authentication. Shared marketing tokens and CTA style. */
+body.rf-auth-screen{min-height:100vh;min-height:100svh;background:#000;color:var(--ink);isolation:isolate}
+.rf-auth-screen .auth-shell{display:grid;grid-template-columns:minmax(0,1fr) minmax(0,1fr);min-height:100vh;min-height:100svh;position:relative;isolation:isolate}
+.rf-auth-screen .auth-shell::before{display:none}
+.auth-side{min-width:0;display:grid;grid-template-rows:auto 1fr auto;position:relative;z-index:2;padding:clamp(25px,3.6vw,64px);gap:36px;background:#030303}
+.auth-top{display:flex;align-items:center;justify-content:space-between;gap:18px}
+.auth-top .logo{display:inline-flex;align-items:center;gap:10px;border:0;padding:0;font:600 19px/1.2 var(--sans);letter-spacing:-.025em}
+.auth-top .mark{width:23px;height:28px}
+.auth-back{font:400 12px/1.5 var(--mono);color:var(--sub);white-space:nowrap}
+.auth-back:hover{color:var(--ink)}
+.auth-center{width:min(100%,410px);justify-self:center;align-self:center;padding-block:24px}
+.auth-heading{font:300 clamp(23px,2.25vw,32px)/1.45 var(--mono);letter-spacing:.20em;text-transform:uppercase;color:var(--ink);margin:0 0 34px;text-wrap:balance}
+.auth-form{display:grid;gap:20px}
+.auth-field{display:grid;gap:10px;min-width:0}
+.auth-field label{font:400 13px/1.45 var(--mono);color:var(--ink)}
+.auth-input-wrap{position:relative;min-width:0}
+.auth-field input{appearance:none;display:block;width:100%;min-height:53px;border:1px solid #ffffff24;background:#0a0a0b;color:var(--ink);border-radius:0;padding:14px 16px;font:400 15px/1.45 var(--sans);outline:none;transition:border-color .18s,background .18s}
+.auth-field input::placeholder{color:#77777e}
+.auth-field input:focus{border-color:#b3d957;background:#0c0e08;outline:1px solid #b3d95755;outline-offset:2px}
+.auth-input-wrap input{padding-right:52px}
+.auth-field input:-webkit-autofill{-webkit-text-fill-color:var(--ink);-webkit-box-shadow:0 0 0 1000px #0a0a0b inset}
+.auth-password-toggle{position:absolute;right:9px;top:50%;transform:translateY(-50%);width:36px;height:36px;display:grid;place-items:center;background:none;border:0;color:var(--sub);cursor:pointer}
+.auth-password-toggle:hover,.auth-password-toggle[aria-pressed=true]{color:var(--a)}
+.auth-password-toggle svg{width:19px;height:19px}
+.auth-form .go.auth-submit{width:100%;height:52px;padding:0 7px 0 17px;justify-content:space-between;border:0;cursor:pointer;font:600 15px/1.35 var(--sans);margin-top:8px}
+.auth-form .go.auth-submit i{width:37px;height:37px}
+.auth-form .go.auth-submit:hover i{width:42px}
+.auth-form .auth-submit:disabled{cursor:wait;opacity:.7}
+.auth-switch{font:400 14px/1.6 var(--sans);color:var(--sub);margin:24px 0 0;text-align:center}
+.auth-switch a{color:#b3d957;font-weight:500}
+.auth-switch a:hover{text-decoration:underline}
+.auth-foot{display:flex;align-items:center;justify-content:space-between;gap:12px;flex-wrap:wrap;font:400 12px/1.5 var(--sans);color:#77777f}
+.auth-foot p{margin:0}
+.auth-visual{position:relative;isolation:isolate;display:grid;place-items:center;overflow:hidden;min-width:0;border-left:1px solid #ffffff15;background:radial-gradient(ellipse at 34% 38%,#101405 0%,#080908 35%,#000 76%)}
+.auth-visual::before{content:"";position:absolute;inset:0;z-index:0;pointer-events:none;background:linear-gradient(#ccff0010 1px,transparent 1px),linear-gradient(90deg,#ccff0010 1px,transparent 1px);background-size:76px 76px;mask-image:radial-gradient(ellipse at 65% 40%,#000 0%,#0006 45%,transparent 75%);-webkit-mask-image:radial-gradient(ellipse at 65% 40%,#000 0%,#0006 45%,transparent 75%)}
+.auth-visual::after{content:"";position:absolute;inset:0;pointer-events:none;background:linear-gradient(180deg,transparent 40%,#000 100%);opacity:.75}
+.auth-dots{position:absolute;inset:0;width:100%;height:100%;pointer-events:none;opacity:.8;mask-image:radial-gradient(ellipse at 55% 45%,transparent 8%,#000 70%);-webkit-mask-image:radial-gradient(ellipse at 55% 45%,transparent 8%,#000 70%)}
+.auth-art-mark{width:min(84%,580px);height:auto;position:relative;z-index:1;display:block;transform:translateY(-2%);filter:drop-shadow(0 0 26px #ccff0015)}
+/* Alternate full-bleed layout: same form, uninterrupted backdrop and a quiet central reading area. */
+html[data-auth-layout=full] .rf-auth-screen .auth-shell{grid-template-columns:1fr}
+html[data-auth-layout=full] .auth-side{background:transparent}
+html[data-auth-layout=full] .auth-visual{position:absolute;inset:0;z-index:0;border:0;background:radial-gradient(ellipse at 68% 40%,#121805 0%,#040504 45%,#000 80%)}
+html[data-auth-layout=full] .auth-visual::after{background:radial-gradient(ellipse at 50% 50%,#000 0%,#000e 22%,#000b 37%,transparent 68%);opacity:1;z-index:2}
+html[data-auth-layout=full] .auth-art-mark{width:min(66vw,880px);justify-self:end;margin-right:clamp(25px,7vw,130px);opacity:.56;transform:translateY(4%)}
+html[data-auth-layout=full] .auth-center{position:relative;z-index:2;width:min(100%,410px)}
+html[data-auth-layout=full] .auth-field input{background:#09090bea}
+@media(max-width:900px){
+ .rf-auth-screen .auth-shell{grid-template-columns:minmax(0,1.1fr) minmax(0,.9fr)}
+ .auth-side{padding:30px;gap:25px}
+ .auth-art-mark{width:96%}
+}
+@media(max-width:700px){
+ .rf-auth-screen .auth-shell{grid-template-columns:1fr;min-height:100svh}
+ .auth-side{padding:24px var(--page-gutter,24px) 23px;gap:28px;background:transparent;min-height:100svh}
+ .auth-top .logo{font-size:17px}
+ .auth-center{padding-block:20px}
+ .auth-heading{font-size:clamp(22px,5.5vw,27px);letter-spacing:.15em;margin-bottom:28px}
+ .auth-form{gap:18px}
+ .auth-field input{font-size:16px;min-height:49px}
+ .auth-foot{font-size:11px}
+ .auth-visual{position:absolute;inset:0;z-index:0;border:0;background:#000}
+ .auth-visual::after{background:radial-gradient(ellipse at 50% 50%,#000 0%,#000e 32%,#000b 48%,transparent 100%);opacity:1;z-index:2}
+ .auth-art-mark,html[data-auth-layout=full] .auth-art-mark{width:min(90vw,510px);justify-self:end;align-self:start;margin:12vh -22% 0 0;opacity:.17;transform:none}
+ .auth-dots{opacity:.44}
+ html[data-auth-layout=full] .auth-visual{background:#000}
+}
+@media(max-width:350px){.auth-side{padding-inline:18px}.auth-back{font-size:11px}.auth-heading{letter-spacing:.12em}}
+@media(prefers-reduced-motion:reduce){.auth-field input,.auth-submit{transition:none}}
