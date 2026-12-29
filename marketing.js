@@ -114,7 +114,7 @@ const input=document.querySelector("#docs-main-search"),results=document.querySe
   for(const box of frames){
    const f=box.querySelector('iframe');if(!f||!box.clientWidth)continue;
    if(!compact.matches){f.style.width='';f.style.height='';f.style.transform='';}
-   else{const w=box.clientWidth,virtual=Math.max(w,520),scale=w/virtual;f.style.width=virtual+'px';f.style.height=box.clientHeight/scale+'px';f.style.transform='scale('+scale+')';}
+   else{const w=box.clientWidth,virtual=Math.max(w,box.classList.contains('stage')&&w<700?400:520),scale=w/virtual;f.style.width=virtual+'px';f.style.height=box.clientHeight/scale+'px';f.style.transform='scale('+scale+')';}
    if(box.classList.contains('stage'))try{
     const d=f.contentDocument;if(!d?.head)continue;
     let style=d.getElementById('rf-compact-hero');
