@@ -114,13 +114,13 @@ const input=document.querySelector("#docs-main-search"),results=document.querySe
   for(const box of frames){
    const f=box.querySelector('iframe');if(!f||!box.clientWidth)continue;
    if(!compact.matches){f.style.width='';f.style.height='';f.style.transform='';}
-   else{const w=box.clientWidth,virtual=Math.max(w,box.classList.contains('stage')&&w<700?400:520),scale=w/virtual;f.style.width=virtual+'px';f.style.height=box.clientHeight/scale+'px';f.style.transform='scale('+scale+')';}
-   if(box.classList.contains('stage'))try{
-    const d=f.contentDocument;if(!d?.head)continue;
-    let style=d.getElementById('rf-compact-hero');
-    if(!style){style=d.createElement('style');style.id='rf-compact-hero';d.head.append(style)}
-    style.textContent=compact.matches?'.shell>.sidebar{width:48px!important;flex:0 0 48px!important}.shell>.sidebar .column{display:none!important}#workspace.canvas{min-width:0!important;flex:1!important}':'';
-   }catch{}
+   else if(box.classList.contains('stage')){
+    // Preserve the original desktop sidebar, session, review and agent panels.
+    // Reserve at least 730 logical pixels on typical phones, not a tiny mobile app viewport.
+    const w=box.clientWidth,virtual=1240,scale=Math.max(.43,Math.min(.90,w/730));
+    f.style.width=virtual+'px';f.style.height=Math.ceil(box.clientHeight/scale)+'px';f.style.transform='scale('+scale+')';
+   }
+   else{const w=box.clientWidth,virtual=Math.max(w,520),scale=w/virtual;f.style.width=virtual+'px';f.style.height=box.clientHeight/scale+'px';f.style.transform='scale('+scale+')';}
   }
  }
  fit();compact.addEventListener('change',fit);frames.forEach(box=>box.querySelector('iframe')?.addEventListener('load',fit));
